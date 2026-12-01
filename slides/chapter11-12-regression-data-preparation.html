@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="chapter11-12-regression-data-preparation_files/libs/clipboard/clipboard.min.js"></script>
+<script src="chapter11-12-regression-data-preparation_files/libs/quarto-html/tabby.min.js"></script>
+<script src="chapter11-12-regression-data-preparation_files/libs/quarto-html/popper.min.js"></script>
+<script src="chapter11-12-regression-data-preparation_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="chapter11-12-regression-data-preparation_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="chapter11-12-regression-data-preparation_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="chapter11-12-regression-data-preparation_files/libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.24">
+
+  <meta name="author" content="Mohammed Ali Sharafuddin">
+  <title>Chapters 11 and 12: Simple Linear Regression and Data Preparation</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="chapter11-12-regression-data-preparation_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="chapter11-12-regression-data-preparation_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="chapter11-12-regression-data-preparation_files/libs/revealjs/dist/theme/quarto-0fde88a82f0356838740f155f1088782.css">
+  <link href="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <style>
+    .demo-box { border: 1px solid #cfcfcf; border-radius: 12px; padding: 14px 18px; background: #fafafa; }
+    .small-note { font-size: 0.8em; }
+    .nb { display:inline-block; width:1.35em; height:1.35em; line-height:1.35em; border-radius:50%;
+          background:#D9A441; color:#23415A; text-align:center; font-weight:700; margin-right:0.3em; font-size:0.85em; }
+    .nb.t { background:#2A7F7F; color:#fff; } .nb.g { background:#8A97A3; color:#fff; }
+    .shot { display:block; margin:0 auto; max-width:100%; max-height:450px; border:1px solid #cfcfcf; border-radius:8px; }
+    .reveal { font-size: 38px; }   /* week 1 standard (owner, 2026-11-20) */
+    .reveal table { font-size: 0.85em; }
+    .reveal .slides section div.callout { font-size: 1em; }   /* div matches Quarto's own 0.7em rule, which wins otherwise */
+    .reveal .slides section div.callout .callout-body-container { font-size: 1em; }
+    .reveal ul li, .reveal ol li { margin-bottom: 0.15em; }
+    /* Activity-card opener, as in the Digital Marketing decks */
+    .reveal .lp-grid { display:grid; gap:0.6rem; }
+    .reveal .lp-grid.lp-5 { grid-template-columns:repeat(5,1fr); margin:1rem auto 0; }
+    .reveal .lp-card { background:#fff; border:1px solid #d1d9e6; border-top:5px solid #0063b2; border-radius:4px;
+                       padding:0.6rem 0.7rem; font-size:0.62em; line-height:1.4; text-align:left; }
+    .reveal .lp-card p { margin:0 0 0.3em; }
+    .reveal .badge { display:inline-block; font-size:0.75em; font-weight:700; padding:0.1em 0.45em; border-radius:3px;
+                     text-transform:uppercase; letter-spacing:0.04em; }
+    .reveal .bg-discussion { background:#fcd34d; color:#78350f; } .reveal .bg-acquisition { background:#34d399; color:#064e3b; }
+    .reveal .bg-practice { background:#60a5fa; color:#1e3a8a; } .reveal .bg-assessment { background:#f87171; color:#7f1d1d; }
+    .reveal .bg-investigation { background:#22d3ee; color:#164e63; } .reveal .bg-production { background:#fb923c; color:#7c2d12; }
+    .reveal .act-num { display:inline-flex; align-items:center; justify-content:center; width:1.5em; height:1.5em; border-radius:50%;
+                       background:#0063b2; color:#fff; font-weight:800; font-size:0.8em; margin-right:0.25em; }
+    .reveal .act-time { font-size:0.85em; color:#555f70; font-weight:600; }
+    /* Chapter decks (2026-11-19): 4-card lecture grid, CLO and objective tags, module arc, title slide. */
+    .reveal .lp-grid.lp-4 { grid-template-columns:repeat(4,1fr); margin:1rem auto 0; }
+    .reveal .clo-tag { display:inline-block; margin-left:0.35em; padding:0.02em 0.45em; border-radius:0.7em;
+                       background:#2A7F7F; color:#fff; font-weight:700; font-size:0.62em; vertical-align:0.12em; white-space:nowrap; }
+    .reveal .obj-tag { display:inline-block; padding:0.05em 0.5em; border-radius:3px; background:#eef3f2;
+                       color:#1F3347; border-left:4px solid #2A7F7F; font-size:0.6em; font-weight:700; }
+    .reveal .arc { display:flex; gap:0.3rem; margin:0.6rem 0 1rem; }
+    .reveal .arc > div { flex:1; background:#f4f6f9; color:#23415A; border:2px solid #d1d9e6; border-radius:8px;
+                         padding:0.45em 0.3em; font-size:0.6em; line-height:1.3; text-align:center; }
+    .reveal .arc > div.here { background:#2A7F7F; color:#fff; border-color:#2A7F7F; font-weight:700; }
+    /* Text-only slides (SLIDE_STYLE.md section 2), added 2026-11-19 for session 2. */
+    .reveal .slides section.big > p, .reveal .slides section.big ul, .reveal .slides section.big ol { font-size: 1.2em; }
+    .reveal .slides section.big table { font-size: 1.1em; }
+    .reveal .slides section.big div.callout { font-size: 1.25em; }
+    .reveal .work-time { font-size:1.6em; font-weight:800; color:#2A7F7F; text-align:center; margin:0.2em 0; }
+    /* Phone scroll view: show every bullet at once in place of stepping through them. */
+    .reveal-scroll .reveal .fragment { opacity: 1 !important; visibility: inherit !important; transform: none !important; }
+  </style>
+  <script>
+    // Reveal's template blocks pinch-zoom (user-scalable=no). Students reading a
+    // deck on a phone need to zoom into tables and screenshots, so allow it.
+    document.addEventListener("DOMContentLoaded", function () {
+      var m = document.querySelector('meta[name="viewport"]');
+      if (m) m.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes");
+    });
+  </script>
+  <!-- slides/_chapter-style.html: chapter decks only (week*-slides.qmd), included after _session-style.html.
+       The chapter deck standard from slides/SLIDE_STYLE.md, approved by the owner on 2026-11-19 with the
+       chapter 1 decks. The session decks never include this file. -->
+  <style>
+    /* Title over the dark book cover, in the empty band at the top right. */
+    .reveal .slides section#title-slide { text-align:left; top:14px !important; }
+    .reveal #title-slide h1, .reveal #title-slide p, .reveal #title-slide .quarto-title-author-name { text-shadow:0 1px 3px rgba(0,0,0,0.6); }
+    .reveal #title-slide .title, .reveal #title-slide .subtitle,
+    .reveal #title-slide .quarto-title-author-name, .reveal #title-slide .quarto-title-affiliation { color:#fff; }
+    .reveal #title-slide .title { font-size:1.05em; line-height:1.15; margin:0 0 0.15em 49%; }
+    .reveal #title-slide .subtitle { font-size:0.62em; margin:0 0 0.1em 49%; color:#D9E8F5; }
+    .reveal #title-slide .quarto-title-author-name { font-size:0.55em; }
+    .reveal #title-slide .quarto-title-authors { margin-left:48%; justify-content:flex-start; }
+
+    /* Type sizes. */
+    .reveal { font-size: 38px; }
+    .reveal .lp-card { font-size: 0.72em; }
+    .reveal table { font-size: 0.85em; }
+    .reveal .slides section .callout { font-size: 1em; }
+    .reveal .slides section .callout .callout-body-container { font-size: 1em; }
+    .reveal .obj-tag { font-size: 0.55em; }
+    .reveal pre { font-size: 0.8em; }
+
+    /* Module arc: the current block is three times wider than the others. */
+    .reveal .arc { align-items: stretch; margin-top: 0; }
+    .reveal .arc > div { font-size: 0.55em; display: flex; align-items: center; justify-content: center; }
+    .reveal .arc > div.here { flex: 3; font-size: 1.1em; padding: 0.6em 0.4em; }
+
+    /* Text-only slides (class big): larger body text to fill the slide. Headings unchanged. */
+    .reveal .slides section.big > p, .reveal .slides section.big ul, .reveal .slides section.big ol { font-size: 1.2em; }
+    .reveal .slides section.big table { font-size: 1.1em; }
+    .reveal .slides section.big .callout { font-size: 1.25em; }
+    .reveal .slides section.big > p .obj-tag { font-size: 0.5em; }
+  </style>
+  <!-- slides/_answer-fields.html
+       Interactive practice for the class decks, used on the public deck by students on their own
+       laptop or phone (owner, 2026-11-20).
+       1. Every "Your answer:" callout: each ____ blank becomes a text field, a "Managerial decision"
+          box is added (unless the template already asks for the manager), and a Copy answer button
+          puts the filled-in write-up on the clipboard for a Word file or a Moodle forum post.
+          A callout holding ::: {.af-key answers="a | b/c | d"} gets a Check button: answers follow
+          the order of the blanks, "/" separates accepted alternatives, and data-unordered="0,1"
+          accepts those blanks in either order. A callout holding ::: {.af-model} gets a Sample
+          decision button that shows or hides it (added 2026-11-25). label="Sample answer" on the
+          .af-model renames that button (2026-12-02).
+       2. Every .check-table: inputs carry data-a (answer), data-tol (tolerance) and data-abs (sign
+          ignored), and a select is right when its value equals data-a. Check marks cells green or
+          red, Clear empties them, Copy copies the table as text. An optional
+          .ct-show button fills in the answers (data-show, or data-a) (2026-12-02).
+       Entries are kept in the browser (localStorage) so a reload keeps them. -->
+  <style>
+    .reveal .af-key { display: none; }
+    .reveal .af-model { display: none; position: absolute; left: 0; right: 0; top: 0; z-index: 30;
+      padding: 0.4em 0.7em; font-size: 0.62em; text-align: left; cursor: pointer;
+      border-left: 6px solid #2A7F7F; background: #eef6f5; box-shadow: 0 3px 10px rgba(0,0,0,0.18); }
+    .reveal .af-model.af-show { display: block; }
+    .reveal .af-model.af-inline { position: static; box-shadow: none; margin-top: 0.3em; }
+    .reveal .af-model p { margin: 0; }
+    .reveal .af-blank.ct-ok { background: #e3f2f1; border-bottom-color: #2A7F7F; }
+    .reveal .af-blank.ct-no { background: #fbeaea; border-bottom-color: #b03a2e; }
+    .reveal .check-table select { font: inherit; font-size: 0.85em; padding: 0.05em 0.2em;
+      border: 2px solid #9aa6b2; border-radius: 6px; background: #fff; width: 100%; box-sizing: border-box; }
+    .reveal .check-table select.ct-ok { border-color: #2A7F7F; background: #e3f2f1; }
+    .reveal .check-table select.ct-no { border-color: #b03a2e; background: #fbeaea; }
+    .reveal .check-table input.ct-num { width: 2.4em; }
+    .reveal .check-table td.ct-left { text-align: left; }
+    .reveal .af-blank { font: inherit; width: 5em; padding: 0 0.2em; margin: 0 0.1em; text-align: center;
+      border: 0; border-bottom: 2px solid #23415A; background: #f3f6f9; border-radius: 4px 4px 0 0; }
+    .reveal .af-blank:focus, .reveal .af-manager:focus, .reveal .check-table input:focus { outline: 3px solid #D9A441; }
+    .reveal .af-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em; margin-top: 0.3em; font-size: 0.72em; }
+    .reveal .af-row label { font-family: Inter, sans-serif; font-weight: 600; color: #23415A; white-space: nowrap; }
+    .reveal .af-manager { font: inherit; flex: 1; min-width: 6em; box-sizing: border-box; padding: 0.1em 0.4em; height: 1.7em;
+      border: 2px solid #9aa6b2; border-radius: 6px; resize: vertical; }
+    .reveal .ct-bar { margin-top: 0.3em; font-size: 0.8em; }
+    .reveal .af-row button, .reveal .ct-bar button { font: inherit; padding: 0.08em 0.7em; margin-right: 0;
+      border: 2px solid #23415A; white-space: nowrap; border-radius: 6px; background: #23415A; color: #fff; cursor: pointer; }
+    .reveal .af-row button.af-alt, .reveal .ct-bar button.af-alt { background: #fff; color: #23415A; }
+    .reveal .af-msg, .reveal .ct-msg { margin-left: 0.4em; font-weight: 600; color: #23415A; }
+    .reveal .check-table { font-size: 0.95em; }
+    .reveal .check-table table { border-collapse: collapse; margin: 0 0 0.2em 0; }
+    .reveal .check-table th, .reveal .check-table td { padding: 0.12em 0.7em; border-bottom: 1px solid #cfd6dd; text-align: center; }
+    .reveal .check-table th { font-family: Inter, sans-serif; font-weight: 600; border-bottom: 2px solid #23415A; }
+    .reveal .check-table input { width: 4.2em; font: inherit; text-align: center; padding: 0.05em 0.2em;
+      border: 2px solid #9aa6b2; border-radius: 6px; background: #fff; }
+    .reveal .check-table input.ct-ok { border-color: #2A7F7F; background: #e3f2f1; }
+    .reveal .check-table input.ct-no { border-color: #b03a2e; background: #fbeaea; }
+  </style>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var store = {
+      key: function (el, i) { var s = el.closest("section"); return "dmm:" + location.pathname + ":" + (s ? s.id : "") + ":" + i; },
+      get: function (k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
+      set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+    function num(s) { s = String(s).trim().replace(/−/g, "-").replace(/,/g, "."); return s === "" ? NaN : Number(s); }
+    // Answer-box matching: case, spaces and a leading zero are ignored; numbers allow ±0.005.
+    function norm(s) { return String(s).toLowerCase().replace(/−/g, "-").replace(/\s+/g, "").replace(/(^|[^0-9])0\./g, "$1."); }
+    function matches(v, alts) {
+      if (v === "") return false;
+      return alts.some(function (a) {
+        if (a === "*" || v === a) return true;   // "*" accepts any answer (free-text blank)
+        var x = Number(v), y = Number(a);
+        return !isNaN(x) && !isNaN(y) && Math.abs(x - y) <= 0.005;
+      });
+    }
+    function copy(text, msg) {
+      function done(ok) { msg.textContent = ok ? "Copied" : "Select the text and copy it by hand"; }
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); return; }
+      var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); done(ok);
+    }
+    function button(label, cls) { var b = document.createElement("button"); b.type = "button"; b.textContent = label; if (cls) b.className = cls; return b; }
+    function heading(el) { var s = el.closest("section"), h = s && s.querySelector("h2"); return h ? h.textContent.trim() : ""; }
+
+    // 1. "Your answer:" boxes
+    var n = 0;
+    document.querySelectorAll(".reveal .callout-note p").forEach(function (p) {
+      var lead = p.querySelector("strong");
+      if (!lead || lead.textContent.trim() !== "Your answer:") return;
+      var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [];
+      while (walker.nextNode()) if (/_{3,}/.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        var parts = node.nodeValue.split(/(_{3,})/), frag = document.createDocumentFragment();
+        parts.forEach(function (part) {
+          if (/^_{3,}$/.test(part)) {
+            var inp = document.createElement("input"); inp.className = "af-blank"; inp.setAttribute("aria-label", "answer blank");
+            // Fixed width: a blank that grows while typing re-wraps the sentence and pushes the slide down.
+            frag.appendChild(inp);
+          } else if (part) frag.appendChild(document.createTextNode(part));
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+      var box = p.parentNode, inputs = p.querySelectorAll(".af-blank"), id = n++;
+      var area = null, bar = document.createElement("div"); bar.className = "af-row";
+      if (!/manager/i.test(p.textContent)) {
+        var lab = document.createElement("label"); lab.textContent = "Managerial decision";
+        area = document.createElement("textarea"); area.className = "af-manager"; area.rows = 1;
+        area.setAttribute("aria-label", "managerial decision"); area.placeholder = "What should the manager do, and why?";
+        bar.appendChild(lab); bar.appendChild(area);
+      }
+      var callout = p.closest(".callout") || box;
+      var key = callout.querySelector(".af-key"), model = callout.querySelector(".af-model");
+      var cp = button("Copy answer"), cl = button("Clear", "af-alt"), msg = document.createElement("span"); msg.className = "af-msg";
+      var ck = key ? button("Check") : null, sm = model ? button(model.dataset.label || model.getAttribute("label") || "Sample decision", "af-alt") : null;
+      if (ck) bar.appendChild(ck);
+      bar.appendChild(cp); bar.appendChild(cl); if (sm) bar.appendChild(sm); bar.appendChild(msg); box.appendChild(bar);
+      // The sample sits over the top of the slide (the title), clear of the answer box and its buttons, so opening it never pushes the slide content down.
+      if (model) { model.title = "Click to close"; model.addEventListener("click", function () { model.classList.remove("af-show"); }); }
+      var fields = Array.prototype.slice.call(inputs); if (area) fields.push(area);
+      fields.forEach(function (f, i) { var k = store.key(p, id + "." + i); f.value = store.get(k); f.dispatchEvent(new Event("input"));
+        f.addEventListener("input", function () { store.set(k, f.value); msg.textContent = ""; f.classList.remove("ct-ok", "ct-no"); }); });
+      if (ck) ck.addEventListener("click", function () {
+        var keys = key.dataset.answers.split("|").map(function (s) { return s.split("/").map(norm); });
+        var vals = Array.prototype.map.call(inputs, function (el) { return norm(el.value); });
+        var good = vals.map(function (v, i) { return keys[i] ? matches(v, keys[i]) : true; });
+        if (key.dataset.unordered) {
+          var ix = key.dataset.unordered.split(",").map(Number), a = ix[0], b = ix[1];
+          if (matches(vals[a], keys[b]) && matches(vals[b], keys[a])) { good[a] = true; good[b] = true; }
+        }
+        var ok = 0;
+        Array.prototype.forEach.call(inputs, function (el, i) { el.classList.toggle("ct-ok", good[i]); el.classList.toggle("ct-no", !good[i]); if (good[i]) ok++; });
+        msg.textContent = ok === inputs.length ? "All " + ok + " correct" : ok + " of " + inputs.length + " correct: fix the red blanks";
+      });
+      if (sm) sm.addEventListener("click", function () {
+        // Slide mode: overlay on the slide stage. Phone scroll view: inline under the box, where scrolling is natural.
+        var scroll = window.Reveal && Reveal.isScrollView && Reveal.isScrollView();
+        var stage = scroll ? box : (document.querySelector(".reveal .slides") || box);
+        if (model.parentNode !== stage) stage.appendChild(model);
+        model.classList.toggle("af-inline", !!scroll);
+        model.classList.toggle("af-show");
+      });
+      function text() {
+        var c = p.cloneNode(true), src = p.querySelectorAll(".af-blank");
+        c.querySelectorAll(".af-blank").forEach(function (inp, i) { inp.replaceWith(document.createTextNode(src[i].value.trim() || "____")); });
+        var s = c.textContent.replace(/^\s*Your answer:\s*/, "").replace(/\s+/g, " ").trim();
+        var out = heading(p) + "\n" + s;
+        if (area && area.value.trim()) out += "\nManagerial decision: " + area.value.trim();
+        return out;
+      }
+      p.dataset.afText = "";
+      cp.addEventListener("click", function () { p.dataset.afText = text(); copy(p.dataset.afText, msg); });
+      cl.addEventListener("click", function () { fields.forEach(function (f) { f.value = ""; f.dispatchEvent(new Event("input")); }); });
+    });
+
+    // 2. Self-checking tables
+    document.querySelectorAll(".reveal .check-table").forEach(function (box, t) {
+      var inputs = box.querySelectorAll("input, select"), msg = box.querySelector(".ct-msg");
+      inputs.forEach(function (el, i) { var k = store.key(box, "t" + t + "." + i); var s = store.get(k); if (s || el.tagName !== "SELECT") el.value = s;
+        function save() { store.set(k, el.value); el.classList.remove("ct-ok", "ct-no"); }
+        el.addEventListener("input", save); el.addEventListener("change", save); });
+      box.querySelector(".ct-check").addEventListener("click", function () {
+        var ok = 0;
+        inputs.forEach(function (el) {
+          var good;
+          if (el.tagName === "SELECT") good = el.value !== "" && el.value === el.dataset.a;
+          else {
+            var v = num(el.value), a = Number(el.dataset.a), tol = Number(el.dataset.tol || 0);
+            good = !isNaN(v) && (el.dataset.abs ? Math.abs(Math.abs(v) - Math.abs(a)) <= tol : Math.abs(v - a) <= tol);
+          }
+          el.classList.toggle("ct-ok", good); el.classList.toggle("ct-no", !good); if (good) ok++;
+        });
+        msg.textContent = ok === inputs.length ? "All " + ok + " correct" : ok + " of " + inputs.length + " correct: fix the red cells";
+      });
+      box.querySelector(".ct-clear").addEventListener("click", function () {
+        inputs.forEach(function (el) { el.value = ""; el.dispatchEvent(new Event("input")); }); msg.textContent = "";
+      });
+      var sh = box.querySelector(".ct-show");
+      if (sh) sh.addEventListener("click", function () {
+        inputs.forEach(function (el) { el.value = el.dataset.show || el.dataset.a; el.dispatchEvent(new Event("input")); });
+        box.querySelector(".ct-check").click(); msg.textContent = "Answers shown";
+      });
+      box.querySelector(".ct-copy").addEventListener("click", function () {
+        var lines = [heading(box)];
+        box.querySelectorAll("tr").forEach(function (tr) {
+          lines.push(Array.prototype.map.call(tr.children, function (c) {
+            var i = c.querySelector("input, select");
+            if (!i) return c.textContent.trim();
+            if (i.tagName === "SELECT") return i.value ? i.options[i.selectedIndex].text : "____";
+            return i.value.trim() || "____";
+          }).join("\t"));
+        });
+        box.querySelectorAll(".ct-line").forEach(function (l) {
+          var c = l.cloneNode(true); c.querySelectorAll("input").forEach(function (i, k) { i.replaceWith(document.createTextNode(l.querySelectorAll("input")[k].value.trim() || "____")); });
+          lines.push(c.textContent.replace(/\s+/g, " ").trim());
+        });
+        box.dataset.ctText = lines.join("\n"); copy(box.dataset.ctText, msg);
+      });
+    });
+    if (window.Reveal && Reveal.on) Reveal.on("slidechanged", function () { document.querySelectorAll(".reveal .af-model.af-show").forEach(function (m) { m.classList.remove("af-show"); }); });
+  });
+  </script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-color="#15263A" data-background-image="../assets/images/cover-landscape.png" data-background-position="center" data-background-size="contain" class="quarto-title-block center">
+  <h1 class="title">Chapters 11 and 12: Simple Linear Regression and Data Preparation</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Mohammed Ali Sharafuddin 
+</div>
+</div>
+</div>
+
+</section>
+<section id="where-this-chapter-sits" class="slide level2 unnumbered center">
+<h2></h2>
+<div class="arc">
+<div>
+<p>Chapters 1⁠–⁠2<br>Describing data</p>
+</div>
+<div>
+<p>Chapter 3<br>Decision tools</p>
+</div>
+<div>
+<p>Chapters 4⁠–⁠5<br>Testing differences</p>
+</div>
+<div>
+<p>Chapters 6⁠–⁠8<br>Strategy and ethics</p>
+</div>
+<div class="here">
+<p>Chapters 9⁠–⁠12<br>Relationships</p>
+</div>
+<div>
+<p>Chapters 13⁠–⁠15<br>Measurement models</p>
+</div>
+</div>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>The decision question</strong></p>
+</div>
+<div class="callout-content">
+<p>The events manager plans events for the same 200 customers. <strong>Can a customer’s satisfaction score predict their intention to return, and by how much?</strong></p>
+</div>
+</div>
+</div>
+</section>
+<section id="class-activities" class="slide level2 unnumbered center">
+<h2>Class activities</h2>
+<div class="lp-grid lp-4">
+<div class="lp-card lecture">
+<p><span class="badge bg-acquisition">Acquisition</span></p>
+<p><strong><span class="act-num">1</span> Regression logic</strong></p>
+<p><span class="act-time">⏱ 30 min</span></p>
+<p>Predictor and outcome, and the slope, intercept and errors of a line, worked by hand</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-acquisition">Acquisition</span></p>
+<p><strong><span class="act-num">2</span> Spreadsheet preparation and screening</strong></p>
+<p><span class="act-time">⏱ 30 min</span></p>
+<p>Missing values, range, coding and extreme values, in Google Sheets</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-investigation">Investigation</span></p>
+<p><strong><span class="act-num">3</span> Model estimation</strong></p>
+<p><span class="act-time">⏱ 35 min</span></p>
+<p>Satisfaction and intention to return in JASP: R², F, the slope and its t-test</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-production">Production</span></p>
+<p><strong><span class="act-num">4</span> Prediction and interpretation</strong></p>
+<p><span class="act-time">⏱ 40 min</span></p>
+<p>Predicted values, residuals, and two models you run yourself</p>
+</div>
+</div>
+</section>
+<section id="learning-objectives" class="slide level2 unnumbered center">
+<h2>Learning objectives</h2>
+<p>After studying this chapter you should be able to:</p>
+<div style="font-size: 0.9em">
+<ol type="1">
+<li>Interpret the slope of a fitted regression line. <span class="clo-tag">CLO 4</span></li>
+<li>Interpret R² as the share of variation explained. <span class="clo-tag">CLO 4</span></li>
+<li>Calculate a predicted value from a fitted line. <span class="clo-tag">CLO 4</span></li>
+<li>Apply spreadsheet formulas to find missing and out-of-range values. <span class="clo-tag">CLO 2</span></li>
+<li>Assess whether the slope differs from zero from its t-test. <span class="clo-tag">CLO 4</span></li>
+<li>Evaluate a straight-line model from its residual plot. <span class="clo-tag">CLO 2</span></li>
+</ol>
+</div>
+</section>
+<section>
+<section id="activity-1-regression-logic" class="title-slide slide level1 center">
+<h1>Activity 1: Regression logic</h1>
+
+</section>
+<section id="from-spearmans-rho-to-a-prediction" class="slide level2 unnumbered center" style="font-size: 0.92em">
+<h2>From Spearman’s rho to a prediction</h2>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>What we know, and today’s question</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li class="fragment"><strong>Chapter 9:</strong> satisfaction and intention to return gave Spearman’s rho = .63, a strong positive relationship</li>
+<li class="fragment"><strong>Today:</strong> a customer rates satisfaction 4. What <strong>intention to return</strong> do we predict?</li>
+</ul>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">Spearman’s rho gives the <strong>direction and strength</strong> of the relationship. It does not give a predicted score</li>
+<li class="fragment"><strong>Simple linear regression</strong> gives a predicted intention for each satisfaction score</li>
+</ul>
+</section>
+<section id="predictor-and-outcome" class="slide level2 unnumbered center" style="font-size: 0.9em">
+<h2>Predictor and outcome</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<ul>
+<li class="fragment"><strong>Predictor (X):</strong> the variable we predict from, on the <strong>horizontal</strong> axis. In the plot: hours of study. In today’s example: satisfaction</li>
+<li class="fragment"><strong>Outcome (Y):</strong> the variable we want to predict, on the <strong>vertical</strong> axis. In the plot: marks. In today’s example: intention to return</li>
+<li class="fragment"><strong>Simple linear regression:</strong> one predictor, one quantitative outcome, and a straight line</li>
+</ul>
+</div><div class="column" style="width:52%;">
+<p><img data-src="../assets/images/slides/chapter11/regression-concept.png" style="max-height: 620px" alt="Scatterplot of simulated data for 5 students. Hours of study, the predictor X, run from 0 to 10 on the horizontal axis. Marks, the outcome Y, run from 30 to 100 on the vertical axis. A straight line rises through the five points."></p>
+</div></div>
+</section>
+<section id="which-is-the-predictor-which-the-outcome" class="slide level2 unnumbered center" style="font-size: 0.82em">
+<h2>Which is the predictor, which the outcome?</h2>
+<p><strong>Choose the predictor and the outcome in each pair, then press Check.</strong></p>
+<div class="check-table" style="font-size: 0.82em">
+
+<table class="caption-top" style="width: 100%; table-layout: fixed">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="width: 16%">Area</th>
+<th data-quarto-table-cell-role="th" style="width: 42%">Pair</th>
+<th data-quarto-table-cell-role="th" style="width: 21%">Predictor (X)</th>
+<th data-quarto-table-cell-role="th" style="width: 21%">Outcome (Y)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="ct-left">Airport</td>
+<td class="ct-left">Security queue length, waiting time</td>
+<td><select data-a="1" aria-label="Airport predictor"><option value="">Choose</option><option value="1">Security queue length</option><option value="2">Waiting time</option></select></td>
+<td><select data-a="2" aria-label="Airport outcome"><option value="">Choose</option><option value="1">Security queue length</option><option value="2">Waiting time</option></select></td>
+</tr>
+<tr class="even">
+<td class="ct-left">Airline</td>
+<td class="ct-left">Fuel used on a flight, flight distance</td>
+<td><select data-a="2" aria-label="Airline predictor"><option value="">Choose</option><option value="1">Fuel used on a flight</option><option value="2">Flight distance</option></select></td>
+<td><select data-a="1" aria-label="Airline outcome"><option value="">Choose</option><option value="1">Fuel used on a flight</option><option value="2">Flight distance</option></select></td>
+</tr>
+<tr class="odd">
+<td class="ct-left">Airline</td>
+<td class="ct-left">Length of a delay, passenger satisfaction</td>
+<td><select data-a="1" aria-label="Airline predictor"><option value="">Choose</option><option value="1">Length of a delay</option><option value="2">Passenger satisfaction</option></select></td>
+<td><select data-a="2" aria-label="Airline outcome"><option value="">Choose</option><option value="1">Length of a delay</option><option value="2">Passenger satisfaction</option></select></td>
+</tr>
+<tr class="even">
+<td class="ct-left">Health science</td>
+<td class="ct-left">Resting heart rate, weekly hours of exercise</td>
+<td><select data-a="2" aria-label="Health science predictor"><option value="">Choose</option><option value="1">Resting heart rate</option><option value="2">Weekly hours of exercise</option></select></td>
+<td><select data-a="1" aria-label="Health science outcome"><option value="">Choose</option><option value="1">Resting heart rate</option><option value="2">Weekly hours of exercise</option></select></td>
+</tr>
+<tr class="odd">
+<td class="ct-left">Health science</td>
+<td class="ct-left">Nurses on duty, patient waiting time</td>
+<td><select data-a="1" aria-label="Health science predictor"><option value="">Choose</option><option value="1">Nurses on duty</option><option value="2">Patient waiting time</option></select></td>
+<td><select data-a="2" aria-label="Health science outcome"><option value="">Choose</option><option value="1">Nurses on duty</option><option value="2">Patient waiting time</option></select></td>
+</tr>
+<tr class="even">
+<td class="ct-left">Hotel</td>
+<td class="ct-left">Guest satisfaction, repeat-booking intention</td>
+<td><select data-a="1" aria-label="Hotel predictor"><option value="">Choose</option><option value="1">Guest satisfaction</option><option value="2">Repeat-booking intention</option></select></td>
+<td><select data-a="2" aria-label="Hotel outcome"><option value="">Choose</option><option value="1">Guest satisfaction</option><option value="2">Repeat-booking intention</option></select></td>
+</tr>
+<tr class="odd">
+<td class="ct-left">Marketing</td>
+<td class="ct-left">Weekly sales, advertising spend</td>
+<td><select data-a="2" aria-label="Marketing predictor"><option value="">Choose</option><option value="1">Weekly sales</option><option value="2">Advertising spend</option></select></td>
+<td><select data-a="1" aria-label="Marketing outcome"><option value="">Choose</option><option value="1">Weekly sales</option><option value="2">Advertising spend</option></select></td>
+</tr>
+<tr class="even">
+<td class="ct-left">Human resources</td>
+<td class="ct-left">Training hours, productivity score</td>
+<td><select data-a="1" aria-label="Human resources predictor"><option value="">Choose</option><option value="1">Training hours</option><option value="2">Productivity score</option></select></td>
+<td><select data-a="2" aria-label="Human resources outcome"><option value="">Choose</option><option value="1">Training hours</option><option value="2">Productivity score</option></select></td>
+</tr>
+</tbody>
+</table>
+
+<div class="ct-bar"><button type="button" class="ct-check">Check</button><button type="button" class="ct-clear af-alt">Clear</button><button type="button" class="ct-copy af-alt">Copy table</button><button type="button" class="ct-show af-alt">Show answers</button><span class="ct-msg" aria-live="polite"></span></div>
+</div>
+</section>
+<section id="five-students-study-hours-and-marks" class="slide level2 unnumbered center">
+<h2>Five students: study hours and marks</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Student</th>
+<th style="text-align: right;">Hours of study (X)</th>
+<th style="text-align: right;">Marks (Y)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">88</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:54%;">
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Question for the room</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Can hours of study predict marks? What mark would you predict for a student who studies 8 hours?</strong></p>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment"><strong>Predictor (X):</strong> hours of study</li>
+<li class="fragment"><strong>Outcome (Y):</strong> marks out of 100</li>
+<li class="fragment"><strong>Simulated data:</strong> 5 students, small enough to work by hand</li>
+</ul>
+</div></div>
+</section>
+<section id="the-simple-linear-regression-equation" class="slide level2 unnumbered center" style="font-size: 0.8em">
+<h2>The simple linear regression equation</h2>
+<p><span class="math display">\[y = \beta_0 + \beta_1 X + \varepsilon \qquad \textbf{for a sample:} \quad Y = b_0 + b_1 X + e\]</span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 10%">
+<col style="width: 16%">
+<col style="width: 59%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Population</th>
+<th style="text-align: left;">Sample</th>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">In the study-hours example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">y</td>
+<td style="text-align: left;">Y</td>
+<td style="text-align: left;">Outcome</td>
+<td style="text-align: left;">Marks</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">X</td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Hours of study</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">β₀</td>
+<td style="text-align: left;">b₀</td>
+<td style="text-align: left;">Intercept</td>
+<td style="text-align: left;">Predicted marks for 0 hours of study</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">β₁</td>
+<td style="text-align: left;">b₁</td>
+<td style="text-align: left;">Slope</td>
+<td style="text-align: left;">Change in predicted marks for one more hour of study</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ε</td>
+<td style="text-align: left;">e</td>
+<td style="text-align: left;">Error</td>
+<td style="text-align: left;">Actual marks minus predicted marks</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li class="fragment"><strong>Fitted line:</strong> predicted marks Ŷ = b₀ + b₁X</li>
+</ul>
+</section>
+<section id="where-does-each-value-come-from" class="slide level2 unnumbered center">
+<h2>Where does each value come from?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 73%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Order</th>
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">How we know it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><strong>X</strong></td>
+<td style="text-align: left;">Recorded: each student’s hours of study</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><strong>Y</strong></td>
+<td style="text-align: left;">Recorded: each student’s marks</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;"><strong>b₁</strong></td>
+<td style="text-align: left;">Calculated from the hours and marks of all 5 students</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><strong>b₀</strong></td>
+<td style="text-align: left;">Calculated from the two means and b₁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;"><strong>e</strong></td>
+<td style="text-align: left;">Actual marks minus the marks on the line, one for each student</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="step-1-two-new-columns-and-their-totals" class="slide level2 unnumbered center">
+<h2>Step 1: two new columns and their totals</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="check-table" style="font-size: 0.85em">
+
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Student</th>
+<th data-quarto-table-cell-role="th">X</th>
+<th data-quarto-table-cell-role="th">Y</th>
+<th data-quarto-table-cell-role="th">X × Y</th>
+<th data-quarto-table-cell-role="th">X²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A</strong></td>
+<td>3</td>
+<td>56</td>
+<td>168</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>0</td>
+<td>48</td>
+<td><input data-a="0" data-tol="0" aria-label="X times Y, student B"></td>
+<td><input data-a="0" data-tol="0" aria-label="X squared, student B"></td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>6</td>
+<td>81</td>
+<td><input data-a="486" data-tol="0" aria-label="X times Y, student C"></td>
+<td><input data-a="36" data-tol="0" aria-label="X squared, student C"></td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>2</td>
+<td>52</td>
+<td><input data-a="104" data-tol="0" aria-label="X times Y, student D"></td>
+<td><input data-a="4" data-tol="0" aria-label="X squared, student D"></td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>9</td>
+<td>88</td>
+<td><input data-a="792" data-tol="0" aria-label="X times Y, student E"></td>
+<td><input data-a="81" data-tol="0" aria-label="X squared, student E"></td>
+</tr>
+<tr class="even">
+<td><strong>Σ</strong></td>
+<td>20</td>
+<td>325</td>
+<td><input data-a="1550" data-tol="0" aria-label="total of X times Y"></td>
+<td><input data-a="130" data-tol="0" aria-label="total of X squared"></td>
+</tr>
+</tbody>
+</table>
+
+<div class="ct-bar"><button type="button" class="ct-check">Check</button><button type="button" class="ct-clear af-alt">Clear</button><button type="button" class="ct-copy af-alt">Copy table</button><button type="button" class="ct-show af-alt">Show answers</button><span class="ct-msg" aria-live="polite"></span></div>
+</div>
+</div><div class="column" style="width:44%;">
+<ul>
+<li class="fragment"><strong>X × Y:</strong> multiply each student’s hours by marks, for example 3 × 56 = 168</li>
+<li class="fragment"><strong>X²:</strong> multiply hours by itself, for example 3 × 3 = 9</li>
+<li class="fragment"><strong>Σ</strong> (sigma): the total of a column</li>
+<li class="fragment"><strong>n</strong> = 5 students</li>
+</ul>
+</div></div>
+</section>
+<section id="step-2-the-slope" class="slide level2 unnumbered center">
+<h2>Step 2: the slope</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Student</th>
+<th style="text-align: right;">X</th>
+<th style="text-align: right;">Y</th>
+<th style="text-align: right;">X × Y</th>
+<th style="text-align: right;">X²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">486</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">792</td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Σ</strong></td>
+<td style="text-align: right;"><strong>20</strong></td>
+<td style="text-align: right;"><strong>325</strong></td>
+<td style="text-align: right;"><strong>1,550</strong></td>
+<td style="text-align: right;"><strong>130</strong></td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:60%;">
+<p><span class="math display">\[b_1 = \frac{n\,\Sigma XY - \Sigma X\,\Sigma Y}{n\,\Sigma X^2 - (\Sigma X)^2}\]</span></p>
+<ul>
+<li class="fragment">Top line: 5 × 1,550 − 20 × 325 = 7,750 − 6,500 = <strong>1,250</strong></li>
+<li class="fragment">Bottom line: 5 × 130 − 20 × 20 = 650 − 400 = <strong>250</strong></li>
+<li class="fragment"><strong>b₁</strong> = 1,250 ÷ 250 = <strong>5</strong></li>
+</ul>
+</div></div>
+</section>
+<section id="step-3-the-intercept" class="slide level2 unnumbered center">
+<h2>Step 3: the intercept</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Student</th>
+<th style="text-align: right;">X</th>
+<th style="text-align: right;">Y</th>
+<th style="text-align: right;">X × Y</th>
+<th style="text-align: right;">X²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">486</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">792</td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Σ</strong></td>
+<td style="text-align: right;"><strong>20</strong></td>
+<td style="text-align: right;"><strong>325</strong></td>
+<td style="text-align: right;"><strong>1,550</strong></td>
+<td style="text-align: right;"><strong>130</strong></td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:60%;">
+<p><span class="math display">\[b_0 = \bar{Y} - b_1 \bar{X}\]</span></p>
+<ul>
+<li class="fragment">Mean marks: 325 ÷ 5 = <strong>65</strong></li>
+<li class="fragment">Mean hours: 20 ÷ 5 = <strong>4</strong></li>
+<li class="fragment"><strong>b₀</strong> = 65 − 5 × 4 = 65 − 20 = <strong>45</strong></li>
+</ul>
+</div></div>
+</section>
+<section id="step-4-the-fitted-line" class="slide level2 unnumbered center">
+<h2>Step 4: the fitted line</h2>
+<p><strong>Predicted marks = 45 + 5 × hours of study</strong></p>
+<ul>
+<li class="fragment"><strong>Intercept, 45:</strong> a student with 0 hours of study is predicted 45 marks</li>
+<li class="fragment"><strong>Slope, 5:</strong> each extra hour of study goes with 5 more predicted marks</li>
+<li class="fragment"><strong>Example:</strong> student C studied 6 hours, so 45 + 5 × 6 = 45 + 30 = <strong>75</strong> predicted marks</li>
+</ul>
+</section>
+<section id="step-5-predicted-marks-and-errors" class="slide level2 unnumbered center">
+<h2>Step 5: predicted marks and errors</h2>
+<div class="columns">
+<div class="column" style="width:62%;">
+<div class="check-table" style="font-size: 0.8em">
+
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Student</th>
+<th data-quarto-table-cell-role="th">X</th>
+<th data-quarto-table-cell-role="th">Y</th>
+<th data-quarto-table-cell-role="th">Predicted, 45 + 5X</th>
+<th data-quarto-table-cell-role="th">e = Y − predicted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A</strong></td>
+<td>3</td>
+<td>56</td>
+<td>60</td>
+<td>−4</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>0</td>
+<td>48</td>
+<td><input data-a="45" data-tol="0" aria-label="predicted marks, student B"></td>
+<td><input data-a="3" data-tol="0" aria-label="error, student B"></td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>6</td>
+<td>81</td>
+<td><input data-a="75" data-tol="0" aria-label="predicted marks, student C"></td>
+<td><input data-a="6" data-tol="0" aria-label="error, student C"></td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>2</td>
+<td>52</td>
+<td><input data-a="55" data-tol="0" aria-label="predicted marks, student D"></td>
+<td><input data-a="-3" data-tol="0" aria-label="error, student D"></td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>9</td>
+<td>88</td>
+<td><input data-a="90" data-tol="0" aria-label="predicted marks, student E"></td>
+<td><input data-a="-2" data-tol="0" aria-label="error, student E"></td>
+</tr>
+<tr class="even">
+<td><strong>Σ</strong></td>
+<td>20</td>
+<td>325</td>
+<td><input data-a="325" data-tol="0" aria-label="total of predicted marks"></td>
+<td><input data-a="0" data-tol="0" aria-label="total of errors"></td>
+</tr>
+</tbody>
+</table>
+
+<div class="ct-bar"><button type="button" class="ct-check">Check</button><button type="button" class="ct-clear af-alt">Clear</button><button type="button" class="ct-copy af-alt">Copy table</button><button type="button" class="ct-show af-alt">Show answers</button><span class="ct-msg" aria-live="polite"></span></div>
+</div>
+</div><div class="column" style="width:38%;">
+<ul>
+<li class="fragment"><strong>Student A:</strong> 45 + 5 × 3 = 60 predicted marks</li>
+<li class="fragment"><strong>Error of A:</strong> 56 − 60 = <strong>−4</strong>, so 4 marks below the line</li>
+<li class="fragment">Complete rows B to E and the totals</li>
+</ul>
+</div></div>
+</section>
+<section id="least-squares-choosing-between-two-lines" class="slide level2 unnumbered center" style="font-size: 0.78em">
+<h2>Least squares: choosing between two lines</h2>
+<p><img data-src="../assets/images/slides/chapter11/least-squares.png" style="max-height: 390px" alt="Two scatterplots of the same five simulated students. Left, line 1, 48 + 4X: errors A minus 4, B 0, C 9, D minus 4, E 4, total of squared errors 129. Right, line 2, 45 + 5X: errors A minus 4, B 3, C 6, D minus 3, E minus 2, total of squared errors 74."></p>
+<ul>
+<li class="fragment"><strong>Line 1:</strong> (−4)² + 0² + 9² + (−4)² + 4² = 16 + 0 + 81 + 16 + 16 = <strong>129</strong></li>
+<li class="fragment"><strong>Line 2:</strong> (−4)² + 3² + 6² + (−3)² + (−2)² = 16 + 9 + 36 + 9 + 4 = <strong>74</strong></li>
+<li class="fragment"><strong>Least squares:</strong> choose the line with the <strong>smallest</strong> total of squared errors, so we choose 45 + 5X</li>
+</ul>
+</section>
+<section id="the-fitted-line-its-symbols-and-its-values" class="slide level2 unnumbered center">
+<h2>The fitted line, its symbols and its values</h2>
+<div class="columns">
+<div class="column" style="width:66%;">
+<p><img data-src="../assets/images/slides/chapter11/regression-equation.png" style="max-height: 505px" alt="Scatterplot of simulated marks against hours of study for students A to E, with the fitted line 45 + 5X. Student C is circled at 6 hours and 81 marks. Labels mark the predictor X = 6, the outcome Y = 81, the intercept 45 where the line meets the vertical axis, the slope of 5 marks for one more hour, and the error of 6 marks between student C and the line."></p>
+</div><div class="column" style="width:34%;">
+<ul>
+<li class="fragment"><strong>b₀ = 45:</strong> predicted marks for 0 hours of study</li>
+<li class="fragment"><strong>b₁ = 5:</strong> each extra hour goes with 5 more predicted marks</li>
+<li class="fragment"><strong>e = 6:</strong> student C scored 6 marks above the line</li>
+</ul>
+</div></div>
+</section>
+<section id="practice-question-study-hours-and-marks" class="slide level2 unnumbered center">
+<h2>Practice question: study hours and marks</h2>
+<p><strong>Use the line 45 + 5X. Calculate the prediction for 8 hours of study. Then calculate student D’s error (2 hours, 52 marks).</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> 45 + 5 × ____ = ____ marks. Student D: 52 − ____ = ____, so student D is ____ the line.</p>
+<div class="af-key" data-answers="8 | 85 | 55 | -3 | below/under">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> 45 + 5 × <strong>8</strong> = <strong>85</strong> marks. Student D: 52 − <strong>55</strong> = <strong>−3</strong>, so student D is <strong>below</strong> the line.</p>
+<p><strong>Managerial decision:</strong> the line predicts 85 marks for 8 hours of study. Student D scored 3 marks below the prediction for 2 hours, so the lecturer can ask student D about the study method used.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="reading-the-sign-of-the-slope" class="slide level2 unnumbered center">
+<h2>Reading the sign of the slope</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 35%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Slope</th>
+<th style="text-align: left;">When X increases</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Positive</td>
+<td style="text-align: left;">the predicted Y <strong>increases</strong></td>
+<td style="text-align: left;">more hours of study, higher predicted marks</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Negative</td>
+<td style="text-align: left;">the predicted Y <strong>decreases</strong></td>
+<td style="text-align: left;">longer flight delay, lower predicted passenger satisfaction</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Near zero</td>
+<td style="text-align: left;">the predicted Y <strong>stays almost the same</strong></td>
+<td style="text-align: left;">shoe size and marks: X does not help to predict Y</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li class="fragment"><strong>Units of the slope:</strong> units of Y for one more unit of X, for example 5 marks for one more hour</li>
+</ul>
+</section>
+<section id="your-turn-the-scatterplot-with-a-regression-line" class="slide level2 unnumbered big center">
+<h2>Your turn: the scatterplot with a regression line</h2>
+<div class="work-time">
+<p>6 minutes</p>
+</div>
+<ul>
+<li>Open <code>DMM_Teaching_Data_Full.csv</code> in JASP</li>
+<li>Set <code>Return_Intention</code> to <strong>Scale</strong></li>
+<li>Draw the scatterplot of <code>Satisfaction</code> and <code>Return_Intention</code>, with a <strong>linear regression line</strong></li>
+<li>Use the steps on the next two slides, then check your reading</li>
+</ul>
+</section>
+<section id="scatterplot-in-jasp-set-the-outcome-to-scale" class="slide level2 unnumbered center">
+<h2>Scatterplot in JASP: set the outcome to Scale</h2>
+<p><img data-src="../assets/images/slides/chapter11/set-scale.png" class="shot" style="max-height: 360px" alt="JASP Edit Data view. A gold box marks the type icon of the Return_Intention column, and the open menu lists Scale in a gold box, Ordinal and Nominal."></p>
+<ul>
+<li class="fragment"><strong>Edit Data</strong>, then click the icon beside <code>Return_Intention</code> and choose <strong>Scale</strong></li>
+<li class="fragment">Regression needs a quantitative outcome, so we treat the 1 to 5 answers as numbers</li>
+</ul>
+</section>
+<section id="scatterplot-in-jasp-the-regression-line" class="slide level2 unnumbered center" style="font-size: 0.9em">
+<h2>Scatterplot in JASP: the regression line</h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<p><img data-src="../assets/images/slides/chapter11/scatterplot-panel.png" class="shot" alt="The JASP Descriptive Statistics panel, Customizable Plots section, annotated. Box 1 marks Scatter plots, ticked. Box 2 marks None for the graph above and the graph right. Box 3 marks Add regression line, ticked, with Linear selected. Box 4 marks Show confidence interval, unticked."></p>
+</div><div class="column" style="width:46%;">
+<p><strong>Descriptives → Descriptive Statistics</strong></p>
+<ul>
+<li class="fragment">Move <code>Satisfaction</code> first, then <code>Return_Intention</code>, into <strong>Variables</strong></li>
+<li class="fragment">Open <strong>Customizable Plots</strong></li>
+<li class="fragment"><span class="nb">1</span><strong>Scatter plots</strong>: tick</li>
+<li class="fragment"><span class="nb t">2</span>Both graphs: <strong>None</strong></li>
+<li class="fragment"><span class="nb">3</span><strong>Add regression line</strong>: <strong>Linear</strong></li>
+<li class="fragment"><span class="nb t">4</span><strong>Confidence interval</strong>: untick</li>
+</ul>
+</div></div>
+</section>
+<section id="check-your-scatterplot" class="slide level2 unnumbered center">
+<h2>Check your scatterplot</h2>
+<p><strong>Read your own JASP plot. Fill in each row, then press Check.</strong></p>
+<div class="check-table" style="font-size: 0.9em">
+
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Read from your output</th>
+<th data-quarto-table-cell-role="th">Your answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="ct-left">Predictor on the horizontal axis</td>
+<td><select data-a="s" aria-label="predictor"><option value="">Choose</option><option value="s">Satisfaction</option><option value="r">Intention to return</option></select></td>
+</tr>
+<tr class="even">
+<td class="ct-left">Outcome on the vertical axis</td>
+<td><select data-a="r" aria-label="outcome"><option value="">Choose</option><option value="s">Satisfaction</option><option value="r">Intention to return</option></select></td>
+</tr>
+<tr class="odd">
+<td class="ct-left">Slope of the regression line</td>
+<td><select data-a="p" aria-label="direction"><option value="">Choose</option><option value="p">Positive</option><option value="n">Negative</option><option value="z">Near zero</option></select></td>
+</tr>
+<tr class="even">
+<td class="ct-left">Shape</td>
+<td><select data-a="l" aria-label="shape"><option value="">Choose</option><option value="c">Curve</option><option value="l">Straight line</option></select></td>
+</tr>
+<tr class="odd">
+<td class="ct-left">Why five rows of points?</td>
+<td><select data-a="f" aria-label="rows"><option value="">Choose</option><option value="m">Missing values</option><option value="f">Five possible answers</option><option value="o">Outliers</option></select></td>
+</tr>
+</tbody>
+</table>
+
+<div class="ct-bar"><button type="button" class="ct-check">Check</button><button type="button" class="ct-clear af-alt">Clear</button><button type="button" class="ct-copy af-alt">Copy table</button><button type="button" class="ct-show af-alt">Show answers</button><span class="ct-msg" aria-live="polite"></span></div>
+</div>
+</section>
+<section id="reading-the-scatterplot-satisfaction-and-intention-to-return" class="slide level2 unnumbered center" style="font-size: 0.82em">
+<h2>Reading the scatterplot: satisfaction and intention to return</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><img data-src="../assets/images/slides/chapter11/scatterplot.png" class="shot" style="max-height: 540px" alt="JASP scatter plot of Satisfaction, 1.5 to 5, against Return_Intention, 1 to 5. The points form five horizontal rows, and a blue regression line rises from about 1.6 to about 4.8."></p>
+</div><div class="column" style="width:52%;">
+<ul>
+<li class="fragment"><strong>One dot</strong> is one customer. Five rows: the possible answers are 1 to 5</li>
+<li class="fragment"><strong>Satisfaction below 2.5:</strong> all 9 customers answered 1 or 2</li>
+<li class="fragment"><strong>Satisfaction 4.5 or above:</strong> 28 of 44 customers answered 5, and nobody answered 1 or 2</li>
+<li class="fragment"><strong>Blue line:</strong> predicted intention increases from about 2 at satisfaction 2 to about 4.8 at satisfaction 5</li>
+<li class="fragment"><strong>For the manager:</strong> contact customers with low satisfaction first</li>
+</ul>
+</div></div>
+</section></section>
+<section>
+<section id="activity-2-spreadsheet-preparation-and-screening" class="title-slide slide level1 center">
+<h1>Activity 2: Spreadsheet preparation and screening</h1>
+
+</section>
+<section id="one-typing-error-in-200-rows" class="slide level2 unnumbered center">
+<h2>One typing error in 200 rows</h2>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Question for the room</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>One customer’s intention to return is typed as 44 in place of 4. What happens to Pearson’s r and the mean?</strong></p>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">Pearson’s r for satisfaction and intention falls from <strong>.66</strong> to <strong>.22</strong></li>
+<li class="fragment">The mean intention to return rises from <strong>3.66</strong> to <strong>3.86</strong></li>
+<li class="fragment"><strong>Screening:</strong> checking the data file for errors <strong>before</strong> the regression</li>
+</ul>
+</section>
+<section id="five-checks-before-a-regression" class="slide level2 unnumbered big center">
+<h2>Five checks before a regression</h2>
+<ul>
+<li class="fragment"><strong>Missing values:</strong> cells with no answer</li>
+<li class="fragment"><strong>Range:</strong> values below 1 or above 5 on a 1 to 5 scale</li>
+<li class="fragment"><strong>Coding:</strong> text or symbols in a column of numbers</li>
+<li class="fragment"><strong>Duplicates:</strong> the same customer ID in two rows</li>
+<li class="fragment"><strong>Extreme values:</strong> a score far from the mean, with a z-score below −3 or above +3</li>
+</ul>
+</section>
+<section id="open-the-data-in-google-sheets" class="slide level2 unnumbered center">
+<h2>Open the data in Google Sheets</h2>
+<ul>
+<li class="fragment">Open a blank sheet: <strong>File → Import → Upload</strong>, and choose <code>DMM_Teaching_Data_Full.csv</code></li>
+<li class="fragment"><strong>Row 1:</strong> column names. <strong>Rows 2 to 201:</strong> the 200 customers</li>
+<li class="fragment"><strong>Column A:</strong> <code>Respondent_ID</code>. <strong>Column U:</strong> <code>Satisfaction</code>. <strong>Column Y:</strong> <code>Return_Intention</code></li>
+<li class="fragment">The data end at <strong>column Z</strong>. Type your formulas in columns <strong>AC to AE</strong></li>
+</ul>
+</section>
+<section id="screening-formulas-in-google-sheets" class="slide level2 unnumbered center" style="font-size: 0.8em">
+<h2>Screening formulas in Google Sheets</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Formula for <code>Satisfaction</code> (column U)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Missing values</td>
+<td style="text-align: left;"><code>=COUNTBLANK(U2:U201)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Range: smallest</td>
+<td style="text-align: left;"><code>=MIN(U2:U201)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2. Range: largest</td>
+<td style="text-align: left;"><code>=MAX(U2:U201)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Range: outside 1 to 5</td>
+<td style="text-align: left;"><code>=COUNTIF(U2:U201,"&lt;1")+COUNTIF(U2:U201,"&gt;5")</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. Coding: not numbers</td>
+<td style="text-align: left;"><code>=ROWS(U2:U201)-COUNT(U2:U201)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. Duplicate IDs</td>
+<td style="text-align: left;"><code>=ROWS(A2:A201)-COUNTA(UNIQUE(A2:A201))</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. z-score, in column AA, filled down</td>
+<td style="text-align: left;"><code>=STANDARDIZE(U2,AVERAGE(U$2:U$201),STDEV.S(U$2:U$201))</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5. Extreme values: count</td>
+<td style="text-align: left;"><code>=COUNTIF(AA2:AA201,"&lt;-3")+COUNTIF(AA2:AA201,"&gt;3")</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li class="fragment">For <code>Return_Intention</code>, change <strong>U</strong> to <strong>Y</strong></li>
+</ul>
+</section>
+<section id="screening-results-in-google-sheets" class="slide level2 unnumbered center">
+<h2>Screening results in Google Sheets</h2>
+
+<img data-src="../assets/images/slides/chapter11/sheets-screening.png" class="shot r-stretch" alt="Google Sheets, columns V to AE, annotated. A teal box marks the formula bar for cell AD5, COUNTIF of U2 to U201 below 1 plus COUNTIF above 5. The screening block reads Missing 0 and 0, Smallest 1.58 and 1, Largest 5 and 5, Outside 1 to 5, 0 and 0 in a gold box, Duplicate IDs 0, Beyond z of 3, 1."><ul>
+<li class="fragment"><strong>Missing values:</strong> 0. <strong>Range:</strong> 1.58 to 5 and 1 to 5, with 0 scores outside 1 to 5</li>
+<li class="fragment"><strong>Duplicate IDs:</strong> 0, so 200 different customers</li>
+<li class="fragment"><strong>Extreme values</strong> (“Beyond z of 3”): 1 satisfaction score, on the next slide</li>
+</ul>
+</section>
+<section id="extreme-values-z-scores-in-google-sheets" class="slide level2 unnumbered center">
+<h2>Extreme values: z-scores in Google Sheets</h2>
+
+<img data-src="../assets/images/slides/chapter11/sheets-zscore.png" class="shot r-stretch" alt="Google Sheets, columns T to AB, rows 25 to 31, annotated. A teal box marks the formula bar for cell AA30, STANDARDIZE of U30 with the average and STDEV.S of U2 to U201. In row 30 a teal box marks satisfaction, 1.58, in column U, and a gold box marks its z-score, minus 3.01665295, in column AA."><ul>
+<li class="fragment"><strong>z</strong> = (score − mean) ÷ standard deviation, filled down from row 2 to row 201</li>
+<li class="fragment"><strong>Customer 29:</strong> (1.58 − 3.814) ÷ 0.740 = <strong>−3.02</strong></li>
+<li class="fragment">1.58 is a valid score on the 1 to 5 scale, so we <strong>keep it</strong> and record it</li>
+</ul>
+</section>
+<section id="second-check-in-jasp-descriptives" class="slide level2 unnumbered center">
+<h2>Second check in JASP: Descriptives</h2>
+<p><img data-src="../assets/images/slides/chapter11/screening-descriptives.png" class="shot" style="max-height: 320px" alt="JASP Descriptive Statistics table for Satisfaction and Return_Intention, annotated. A teal box marks Valid, 200 for both. Gold boxes mark Missing, 0 for both, and Minimum and Maximum, 1.580 and 5.000 for Satisfaction, 1.000 and 5.000 for Return_Intention."></p>
+<ul>
+<li class="fragment"><strong>Descriptives → Descriptive Statistics:</strong> move both variables into <strong>Variables</strong></li>
+<li class="fragment"><strong>Missing</strong> 0, <strong>Minimum</strong> 1.58 and 1, <strong>Maximum</strong> 5: the same results as Google Sheets</li>
+</ul>
+</section>
+<section id="screening-log-satisfaction-and-intention-to-return" class="slide level2 unnumbered center">
+<h2>Screening log: satisfaction and intention to return</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Result</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Missing values</td>
+<td style="text-align: left;">0 in both variables</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Range</td>
+<td style="text-align: left;">1.58 to 5, and 1 to 5</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. Coding</td>
+<td style="text-align: left;">All numbers. Intention: whole numbers 1 to 5</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. Duplicates</td>
+<td style="text-align: left;">200 different IDs</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. Extreme values</td>
+<td style="text-align: left;">Customer 29, z = −3.02</td>
+<td style="text-align: left;">Keep: a valid score</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li class="fragment"><strong>Screening log:</strong> a table of every check, its result and the action taken</li>
+<li class="fragment"><strong>For the manager:</strong> the five checks found no errors, so we can run the regression</li>
+</ul>
+</section>
+<section id="your-turn-screen-the-before-and-after-scores" class="slide level2 unnumbered center" style="font-size: 0.82em">
+<h2>Your turn: screen the before-and-after scores</h2>
+<div class="work-time">
+<p>6 minutes</p>
+</div>
+<p>Run the five checks on <code>Satisfaction_Pre</code> (<strong>before</strong> the event, column V) and <code>Satisfaction_Post</code> (<strong>after</strong> it, column W).</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Formula for column V (for column W, change V to W and AF to AG)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Missing</td>
+<td style="text-align: left;"><code>=COUNTBLANK(V2:V201)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Smallest and largest</td>
+<td style="text-align: left;"><code>=MIN(V2:V201)</code>, <code>=MAX(V2:V201)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2. Outside 1 to 5</td>
+<td style="text-align: left;"><code>=COUNTIF(V2:V201,"&lt;1")+COUNTIF(V2:V201,"&gt;5")</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3. Not numbers</td>
+<td style="text-align: left;"><code>=ROWS(V2:V201)-COUNT(V2:V201)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4. Duplicate IDs</td>
+<td style="text-align: left;"><code>=ROWS(A2:A201)-COUNTA(UNIQUE(A2:A201))</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5. z-score, in column AF, filled down</td>
+<td style="text-align: left;"><code>=STANDARDIZE(V2,AVERAGE(V$2:V$201),STDEV.S(V$2:V$201))</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. Extreme values: count</td>
+<td style="text-align: left;"><code>=COUNTIF(AF2:AF201,"&lt;-3")+COUNTIF(AF2:AF201,"&gt;3")</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="check-your-results-the-five-checks" class="slide level2 unnumbered center">
+<h2>Check your results: the five checks</h2>
+<div class="check-table" style="font-size: 0.8em">
+
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Check</th>
+<th data-quarto-table-cell-role="th">Before (column V)</th>
+<th data-quarto-table-cell-role="th">After (column W)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="ct-left">1. Missing values</td>
+<td><input data-a="0" data-tol="0" aria-label="missing before"></td>
+<td><input data-a="0" data-tol="0" aria-label="missing after"></td>
+</tr>
+<tr class="even">
+<td class="ct-left">2. Smallest score</td>
+<td><input data-a="1.53" data-tol="0.0051" aria-label="smallest before"></td>
+<td><input data-a="1.59" data-tol="0.0051" aria-label="smallest after"></td>
+</tr>
+<tr class="odd">
+<td class="ct-left">2. Largest score</td>
+<td><input data-a="5" data-tol="0" aria-label="largest before"></td>
+<td><input data-a="5" data-tol="0" aria-label="largest after"></td>
+</tr>
+<tr class="even">
+<td class="ct-left">2. Scores outside 1 to 5</td>
+<td><input data-a="0" data-tol="0" aria-label="outside before"></td>
+<td><input data-a="0" data-tol="0" aria-label="outside after"></td>
+</tr>
+<tr class="odd">
+<td class="ct-left">3. Cells that are not numbers</td>
+<td><input data-a="0" data-tol="0" aria-label="not numbers before"></td>
+<td><input data-a="0" data-tol="0" aria-label="not numbers after"></td>
+</tr>
+<tr class="even">
+<td class="ct-left">4. Duplicate IDs</td>
+<td><input data-a="0" data-tol="0" aria-label="duplicate IDs"></td>
+<td>counted once</td>
+</tr>
+<tr class="odd">
+<td class="ct-left">5. Scores with z below −3 or above +3</td>
+<td><input data-a="0" data-tol="0" aria-label="extreme before"></td>
+<td><input data-a="1" data-tol="0" aria-label="extreme after"></td>
+</tr>
+</tbody>
+</table>
+
+<div class="ct-bar"><button type="button" class="ct-check">Check</button><button type="button" class="ct-clear af-alt">Clear</button><button type="button" class="ct-copy af-alt">Copy table</button><button type="button" class="ct-show af-alt">Show answers</button><span class="ct-msg" aria-live="polite"></span></div>
+</div>
+</section>
+<section id="write-your-answer-the-before-and-after-scores" class="slide level2 unnumbered center">
+<h2>Write your answer: the before-and-after scores</h2>
+<p><strong>Complete the sentences from your results, then press Check.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> there are ____ missing values. Before the event the scores run from ____ to ____. After it they run from ____ to ____. One score is extreme: customer ____, z = ____. The score is inside the 1 to 5 scale, so we ____ it.</p>
+<div class="af-key" data-answers="0/no/zero | 1.53 | 5 | 1.59 | 5 | 190 | -3.35 | keep">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> there are <strong>0</strong> missing values. Before the event the scores run from <strong>1.53</strong> to <strong>5</strong>. After it they run from <strong>1.59</strong> to <strong>5</strong>. One score is extreme: customer <strong>190</strong>, z = <strong>−3.35</strong>. The score is inside the 1 to 5 scale, so we <strong>keep</strong> it.</p>
+<p><strong>Managerial decision:</strong> use all 200 customers. Ask customer 190 what went wrong at the event, because their score after it was 1.59.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="break" class="slide level2 unnumbered big center">
+<h2>Break</h2>
+<p>10 minutes</p>
+</section></section>
+<section>
+<section id="activity-3-model-estimation" class="title-slide slide level1 center">
+<h1>Activity 3: Model estimation</h1>
+
+</section>
+<section id="hypotheses-for-satisfaction-and-intention-to-return" class="slide level2 unnumbered center">
+<h2>Hypotheses for satisfaction and intention to return</h2>
+<ul>
+<li class="fragment"><strong>H₀:</strong> the slope is <strong>0</strong>. Satisfaction does <strong>not</strong> predict intention to return</li>
+<li class="fragment"><strong>H₁:</strong> the slope is <strong>different from 0</strong>. Satisfaction predicts intention to return</li>
+</ul>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Decision rule for satisfaction and intention to return</strong></p>
+</div>
+<div class="callout-content">
+<table class="caption-top">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 17%">
+<col style="width: 58%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If</th>
+<th>Decision</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>p</em> below .05</td>
+<td>Reject H₀</td>
+<td>Satisfaction <strong>predicts</strong> intention to return</td>
+</tr>
+<tr class="even">
+<td><em>p</em> .05 or above</td>
+<td>Retain H₀</td>
+<td>The evidence that satisfaction predicts intention is <strong>insufficient</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="simple-linear-regression-in-jasp-the-menu" class="slide level2 unnumbered center">
+<h2>Simple linear regression in JASP: the menu</h2>
+<p><img data-src="../assets/images/slides/chapter11/regression-menu.png" class="shot" style="max-height: 470px" alt="The JASP Regression menu, open. Under Classical: Correlation, Linear Regression in a gold box, Logistic Regression, Generalized Linear Model. Under Bayesian: Correlation, Linear Regression, Logistic Regression."></p>
+<ul>
+<li class="fragment"><strong>Regression → Classical → Linear Regression</strong></li>
+</ul>
+</section>
+<section id="simple-linear-regression-in-jasp-the-panel" class="slide level2 unnumbered center" style="font-size: 0.88em">
+<h2>Simple linear regression in JASP: the panel</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="../assets/images/slides/chapter11/regression-panel.png" class="shot" style="max-height: 540px" alt="The JASP Linear Regression panel, annotated. Box 1 marks Dependent Variable, holding Return_Intention. Box 2 marks Covariates, holding Satisfaction. Under Statistics, box 3 marks Estimates, ticked, box 4 Confidence intervals, ticked, and box 5 Model fit, ticked."></p>
+</div><div class="column" style="width:50%;">
+<ul>
+<li class="fragment"><strong>Run each step in JASP</strong> with your lecturer</li>
+<li class="fragment"><span class="nb">1</span><code>Return_Intention</code> in <strong>Dependent Variable</strong>: the outcome</li>
+<li class="fragment"><span class="nb">2</span><code>Satisfaction</code> in <strong>Covariates</strong>: the predictor</li>
+<li class="fragment">Open <strong>Statistics</strong></li>
+<li class="fragment"><span class="nb t">3</span><strong>Estimates</strong>: already ticked</li>
+<li class="fragment"><span class="nb">4</span><strong>Confidence intervals</strong>: tick</li>
+<li class="fragment"><span class="nb t">5</span><strong>Model fit</strong>: already ticked</li>
+</ul>
+</div></div>
+</section>
+<section id="r²-the-share-of-variation-explained" class="slide level2 unnumbered center">
+<h2>R²: the share of variation explained</h2>
+
+<img data-src="../assets/images/slides/chapter11/fit-output.png" class="shot r-stretch" alt="JASP Model Summary for Return_Intention. Model M0: R 0.000, R squared 0.000. Model M1: a teal box marks R, 0.656, and a gold box marks R squared, 0.431. Note: M1 includes Satisfaction."><ul>
+<li class="fragment"><strong>R²:</strong> the share of the differences in intention that the line explains, from 0 (none) to 1 (all)</li>
+<li class="fragment"><strong>R² = .431:</strong> satisfaction explains <strong>43%</strong> of the differences in intention to return</li>
+<li class="fragment"><strong>For the manager:</strong> satisfaction does not explain the other <strong>57%</strong>, so study other factors too</li>
+</ul>
+</section>
+<section id="f-the-test-of-the-whole-model" class="slide level2 unnumbered center">
+<h2>F: the test of the whole model</h2>
+<p><img data-src="../assets/images/slides/chapter11/anova-output.png" class="shot" style="max-height: 400px" alt="JASP ANOVA table for model M1. Regression: sum of squares 96.153, mean square 96.153. Residual: 127.042, mean square 0.642. Total: 223.195. A teal box marks df, 1 and 198. Gold boxes mark F, 149.858, and p, less than .001."></p>
+<ul>
+<li class="fragment"><strong>F:</strong> explained variation ÷ unexplained variation. JASP prints <strong>149.858</strong></li>
+<li class="fragment"><strong>df</strong> = <strong>1</strong> (one predictor) and <strong>198</strong> (200 customers − 2 estimates, b₀ and b₁)</li>
+<li class="fragment"><strong>p &lt; .001</strong>, below .05: the line predicts intention better than the mean, 3.66</li>
+</ul>
+</section>
+<section id="coefficients-the-fitted-line" class="slide level2 unnumbered center">
+<h2>Coefficients: the fitted line</h2>
+
+<img data-src="../assets/images/slides/chapter11/coef-line.png" class="shot r-stretch" alt="JASP Coefficients table for models M0 and M1. Gold boxes mark the unstandardized intercept of M1, 0.075, and the unstandardized slope for Satisfaction, 0.939."><ul>
+<li class="fragment"><strong>Predicted intention = 0.075 + 0.939 × satisfaction</strong></li>
+<li class="fragment"><strong>Slope, b₁ = 0.939:</strong> one more point of satisfaction goes with <strong>0.94</strong> more points of predicted intention</li>
+<li class="fragment"><strong>Intercept, b₀ = 0.075:</strong> the prediction at satisfaction 0, which is outside the 1 to 5 scale</li>
+</ul>
+</section>
+<section id="t-is-the-slope-different-from-zero" class="slide level2 unnumbered center">
+<h2>t: is the slope different from zero?</h2>
+
+<img data-src="../assets/images/slides/chapter11/coef-test.png" class="shot r-stretch" alt="The same JASP Coefficients table. A teal box marks the slope, 0.939. Gold boxes mark t, 12.242, and p, less than .001. A teal box marks the 95 per cent confidence interval, 0.788 to 1.090."><ul>
+<li class="fragment"><strong>t</strong> = slope ÷ its standard error. JASP prints <strong>12.242</strong>, with <strong>df</strong> = 200 − 2 = <strong>198</strong></li>
+<li class="fragment"><strong>p &lt; .001</strong>, below .05: the slope is different from 0</li>
+<li class="fragment"><strong>95% confidence interval, 0.79 to 1.09:</strong> does not include 0</li>
+</ul>
+</section>
+<section id="decision-and-report-satisfaction-and-intention-to-return" class="slide level2 unnumbered center" style="font-size: 0.82em">
+<h2>Decision and report: satisfaction and intention to return</h2>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Decision</strong></p>
+</div>
+<div class="callout-content">
+<p><em>p</em>&nbsp;&lt;&nbsp;.001 is <strong>below .05</strong>, so we <strong>reject H₀</strong>: satisfaction predicts intention to return.</p>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment"><strong>Report:</strong> the predictor, the outcome, <em>b</em> (the slope b₁), its 95% CI, <em>t</em>, <em>p</em>, <em>R</em>² and <em>F</em></li>
+</ul>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Report sentence</strong></p>
+</div>
+<div class="callout-content">
+<p>Satisfaction predicted intention to return, <em>b</em> = 0.94, 95% CI [0.79, 1.09], <em>t</em>(198) = 12.24, <em>p</em>&nbsp;&lt;&nbsp;.001, and explained 43% of its variation, <em>R</em>² = .43, <em>F</em>(1, 198) = 149.86, <em>p</em>&nbsp;&lt;&nbsp;.001.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="break-1" class="slide level2 unnumbered big center">
+<h2>Break</h2>
+<p>10 minutes</p>
+</section></section>
+<section>
+<section id="activity-4-prediction-and-interpretation" class="title-slide slide level1 center">
+<h1>Activity 4: Prediction and interpretation</h1>
+
+</section>
+<section id="predicting-intention-at-three-satisfaction-levels" class="slide level2 unnumbered center">
+<h2>Predicting intention at three satisfaction levels</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Satisfaction</th>
+<th>Arithmetic</th>
+<th>Predicted intention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>0.075 + 0.939 × 3 = 0.075 + 2.817</td>
+<td><strong>2.89</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>0.075 + 0.939 × 4 = 0.075 + 3.756</td>
+<td><strong>3.83</strong></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>0.075 + 0.939 × 5 = 0.075 + 4.695</td>
+<td><strong>4.77</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li class="fragment"><strong>Answer to today’s question:</strong> a customer at satisfaction 4 has a predicted intention of <strong>3.83</strong></li>
+</ul>
+</section>
+<section id="practice-question-predictions-from-the-fitted-line" class="slide level2 unnumbered center">
+<h2>Practice question: predictions from the fitted line</h2>
+<p><strong>Calculate each prediction, then press Check.</strong></p>
+<div class="check-table">
+
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Satisfaction</th>
+<th data-quarto-table-cell-role="th">0.939 × satisfaction</th>
+<th data-quarto-table-cell-role="th">Predicted intention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2.5</td>
+<td><input data-a="2.3475" data-show="2.348" data-tol="0.0015" aria-label="0.939 times 2.5"></td>
+<td><input data-a="2.4225" data-show="2.42" data-tol="0.006" aria-label="predicted intention at 2.5"></td>
+</tr>
+<tr class="even">
+<td>3.5</td>
+<td><input data-a="3.2865" data-show="3.287" data-tol="0.0015" aria-label="0.939 times 3.5"></td>
+<td><input data-a="3.3615" data-show="3.36" data-tol="0.006" aria-label="predicted intention at 3.5"></td>
+</tr>
+<tr class="odd">
+<td>4.5</td>
+<td><input data-a="4.2255" data-show="4.226" data-tol="0.0015" aria-label="0.939 times 4.5"></td>
+<td><input data-a="4.3005" data-show="4.30" data-tol="0.006" aria-label="predicted intention at 4.5"></td>
+</tr>
+</tbody>
+</table>
+
+<p class="ct-line">Predicted intention = 0.075 + 0.939 × satisfaction, to 2 decimals</p>
+<div class="ct-bar"><button type="button" class="ct-check">Check</button><button type="button" class="ct-clear af-alt">Clear</button><button type="button" class="ct-copy af-alt">Copy table</button><button type="button" class="ct-show af-alt">Show answers</button><span class="ct-msg" aria-live="polite"></span></div>
+</div>
+</section>
+<section id="forum-post-predictions-from-the-fitted-line" class="slide level2 unnumbered center">
+<h2>Forum post: predictions from the fitted line</h2>
+<ul>
+<li class="fragment"><strong>Copy table</strong> and paste your checked predictions into the <strong>chapter 11 forum</strong> on Moodle</li>
+<li class="fragment">Add your completed answer, then read two classmates’ posts and reply to one</li>
+</ul>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> customers at satisfaction ____ have the lowest predicted intention, ____, which is ____ the middle of the scale, 3.</p>
+<div class="af-key" data-answers="2.5 | 2.42 | below/under/lessthan">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> customers at satisfaction <strong>2.5</strong> have the lowest predicted intention, <strong>2.42</strong>, which is <strong>below</strong> the middle of the scale, 3.</p>
+<p><strong>Managerial decision:</strong> contact the customers at satisfaction 2.5 first. Their predicted intention to return, 2.42, is below the middle of the scale, so a call soon after the event can find out what to improve.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="residual-observed-minus-predicted" class="slide level2 unnumbered big center">
+<h2>Residual: observed minus predicted</h2>
+<ul>
+<li class="fragment"><strong>Residual:</strong> the error <strong>e</strong> from activity 1, observed value − predicted value</li>
+<li class="fragment"><strong>Customer 1:</strong> satisfaction 3.72, observed <strong>4</strong>, predicted 0.075 + 0.939 × 3.72 = <strong>3.57</strong></li>
+<li class="fragment">Residual 4 − 3.57 = <strong>+0.43</strong>: above the line</li>
+<li class="fragment"><strong>Customer 126:</strong> satisfaction 4.05, observed <strong>1</strong>, predicted 3.88, residual <strong>−2.88</strong></li>
+</ul>
+</section>
+<section id="four-checks-of-the-fitted-line" class="slide level2 unnumbered big center">
+<h2>Four checks of the fitted line</h2>
+<ul>
+<li class="fragment"><strong>Straight line:</strong> the points on the scatterplot do not form a curve</li>
+<li class="fragment"><strong>Independent customers:</strong> one response from each customer</li>
+<li class="fragment"><strong>Equal spread:</strong> the residuals do not widen into a funnel shape</li>
+<li class="fragment"><strong>Outliers:</strong> no single customer changes the line by much</li>
+</ul>
+</section>
+<section id="practice-question-judge-the-residual-plot" class="slide level2 unnumbered center">
+<h2>Practice question: judge the residual plot</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<p><strong>Linear Regression → Plots → Residuals vs.&nbsp;predicted.</strong> Does a straight line suit these data?</p>
+<div class="check-table" style="font-size: 0.78em">
+
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Question</th>
+<th data-quarto-table-cell-role="th">Your answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="ct-left">Do the points form a curve?</td>
+<td><select data-a="n" aria-label="curve"><option value="">Choose</option><option value="y">Yes</option><option value="n">No</option></select></td>
+</tr>
+<tr class="even">
+<td class="ct-left">Do the points widen into a funnel?</td>
+<td><select data-a="n" aria-label="funnel"><option value="">Choose</option><option value="y">Yes</option><option value="n">No</option></select></td>
+</tr>
+<tr class="odd">
+<td class="ct-left">Where do the stripes come from?</td>
+<td><select data-a="five" aria-label="stripes"><option value="">Choose</option><option value="miss">Missing values</option><option value="five">Five possible answers</option><option value="out">Outliers</option></select></td>
+</tr>
+<tr class="even">
+<td class="ct-left">Which customer is the lowest point?</td>
+<td><select data-a="126" aria-label="lowest point"><option value="">Choose</option><option value="1">Customer 1</option><option value="29">Customer 29</option><option value="126">Customer 126</option></select></td>
+</tr>
+<tr class="odd">
+<td class="ct-left">Is a straight line suitable?</td>
+<td><select data-a="y" aria-label="straight line"><option value="">Choose</option><option value="y">Yes</option><option value="n">No</option></select></td>
+</tr>
+</tbody>
+</table>
+
+<div class="ct-bar"><button type="button" class="ct-check">Check</button><button type="button" class="ct-clear af-alt">Clear</button><button type="button" class="ct-copy af-alt">Copy table</button><button type="button" class="ct-show af-alt">Show answers</button><span class="ct-msg" aria-live="polite"></span></div>
+</div>
+</div><div class="column" style="width:44%;">
+<p><img data-src="../assets/images/slides/chapter11/residual-plot.png" class="shot" style="max-height: 420px" alt="JASP plot of Residuals against Predicted Values, with a red line at zero. The points form parallel diagonal stripes falling from left to right, spread evenly above and below the zero line, with residuals between about minus 3 and plus 1.7. The lowest point sits near minus 2.9 at a predicted value just under 4."></p>
+</div></div>
+</section>
+<section id="predicting-outside-the-data" class="slide level2 unnumbered center">
+<h2>Predicting outside the data</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><strong>Should we use the line to predict intention at each satisfaction score? Choose, then press Check.</strong></p>
+<div class="check-table" style="font-size: 0.9em">
+
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Score</th>
+<th data-quarto-table-cell-role="th">Use the line?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="ct-left">Satisfaction 0</td>
+<td><select data-a="n" aria-label="predict at satisfaction 0"><option value="">Choose</option><option value="y">Yes</option><option value="n">No</option></select></td>
+</tr>
+<tr class="even">
+<td class="ct-left">Satisfaction 3</td>
+<td><select data-a="y" aria-label="predict at satisfaction 3"><option value="">Choose</option><option value="y">Yes</option><option value="n">No</option></select></td>
+</tr>
+<tr class="odd">
+<td class="ct-left">Satisfaction 4.5</td>
+<td><select data-a="y" aria-label="predict at satisfaction 4.5"><option value="">Choose</option><option value="y">Yes</option><option value="n">No</option></select></td>
+</tr>
+<tr class="even">
+<td class="ct-left">Satisfaction 7</td>
+<td><select data-a="n" aria-label="predict at satisfaction 7"><option value="">Choose</option><option value="y">Yes</option><option value="n">No</option></select></td>
+</tr>
+</tbody>
+</table>
+
+<div class="ct-bar"><button type="button" class="ct-check">Check</button><button type="button" class="ct-clear af-alt">Clear</button><button type="button" class="ct-copy af-alt">Copy table</button><button type="button" class="ct-show af-alt">Show answers</button><span class="ct-msg" aria-live="polite"></span></div>
+</div>
+</div><div class="column" style="width:55%;">
+<p><img data-src="../assets/images/slides/chapter11/line-plot.png" class="shot" alt="JASP marginal effects plot of the fitted line for Satisfaction on Return_Intention, rising from about 1.6 at satisfaction 1.6 to about 4.8 at satisfaction 5. Tick marks along the horizontal axis show where the 200 customers sit, between 1.58 and 5."></p>
+</div></div>
+</section>
+<section id="your-turn-satisfaction-before-and-after-the-event" class="slide level2 unnumbered big center">
+<h2>Your turn: satisfaction before and after the event</h2>
+<div class="work-time">
+<p>4 minutes</p>
+</div>
+<ul>
+<li>A new <strong>Linear Regression</strong></li>
+<li><code>Satisfaction_Post</code> in <strong>Dependent Variable</strong></li>
+<li><code>Satisfaction_Pre</code> in <strong>Covariates</strong></li>
+<li>Then answer questions 1 and 2</li>
+</ul>
+</section>
+<section id="question-1-the-fitted-line-and-a-prediction" class="slide level2 unnumbered center" style="font-size: 0.78em">
+<h2>Question 1: the fitted line and a prediction</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><strong>Write the fitted line and read the slope. Then predict the score after the event for a customer who rates 3 before it.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> predicted after = ____ + ____ × before. One more point before goes with ____ more points after. At 3: ____ + ____ × 3 = ____.</p>
+<div class="af-key" data-answers=".869 | .867 | .867/.87 | .869 | .867 | 3.47">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> predicted after = <strong>0.869</strong> + <strong>0.867</strong> × before. One more point before goes with <strong>0.867</strong> more points after. At 3: <strong>0.869</strong> + <strong>0.867</strong> × 3 = <strong>3.47</strong>.</p>
+<p><strong>Managerial decision:</strong> expect a satisfaction of about 3.47 after the event from a customer who rates 3 before it. Plan extra service for customers who arrive with low scores, because their predicted scores after the event are also low.</p>
+</div>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:60%;">
+<p><img data-src="../assets/images/slides/chapter11/yourturn-post-on-pre.png" class="shot" alt="JASP output for Satisfaction_Post on Satisfaction_Pre, Model Summary and Coefficients tables. Model M1: R squared 0.774, intercept 0.869, slope 0.867, t 26.031, p less than .001."></p>
+</div></div>
+</section>
+<section id="question-2-r²-and-the-slope-test" class="slide level2 unnumbered center" style="font-size: 0.85em">
+<h2>Question 2: R² and the slope test</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><strong>Read R² and decide on H₀ for the slope.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> R² = ____, so satisfaction before the event explains ____% of the differences after it. <em>p</em> ____ .001, so we ____ H₀.</p>
+<div class="af-key" data-answers=".774/.77 | 77/77.4 | < /below/lessthan | reject">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> R² = <strong>.774</strong>, so satisfaction before the event explains <strong>77</strong>% of the differences after it. <em>p</em> <strong>&lt;</strong> .001, so we <strong>reject</strong> H₀.</p>
+<p><strong>Managerial decision:</strong> use the score before the event to find customers who need attention. It explains 77% of the differences after the event (p &lt; .001), and the other 23% is not explained by it.</p>
+</div>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:60%;">
+<p><img data-src="../assets/images/slides/chapter11/yourturn-post-on-pre.png" class="shot" alt="JASP output for Satisfaction_Post on Satisfaction_Pre, Model Summary and Coefficients tables. Model M1: R squared 0.774, intercept 0.869, slope 0.867, t 26.031, p less than .001."></p>
+</div></div>
+</section>
+<section id="your-turn-waiting-time-and-satisfaction" class="slide level2 unnumbered big center">
+<h2>Your turn: waiting time and satisfaction</h2>
+<div class="work-time">
+<p>3 minutes</p>
+</div>
+<ul>
+<li>A new <strong>Linear Regression</strong></li>
+<li><code>Satisfaction</code> in <strong>Dependent Variable</strong></li>
+<li><code>Waiting_Time_Mins</code> in <strong>Covariates</strong></li>
+<li>Then answer questions 3 and 4</li>
+</ul>
+</section>
+<section id="question-3-waiting-time-and-satisfaction" class="slide level2 unnumbered center" style="font-size: 0.82em">
+<h2>Question 3: waiting time and satisfaction</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><strong>JASP prints the slope as −9.965 × 10⁻⁴. Move the point four places to the left. Fill in each row, then press Check.</strong></p>
+<div class="check-table" style="font-size: 0.95em">
+
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Item</th>
+<th data-quarto-table-cell-role="th">Your answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="ct-left">Slope as a decimal</td>
+<td><input data-a="-0.0009965" data-tol="0.00005" aria-label="slope as a decimal"></td>
+</tr>
+<tr class="even">
+<td class="ct-left">p</td>
+<td><input data-a="0.822" data-tol="0.0005" aria-label="p"></td>
+</tr>
+<tr class="odd">
+<td class="ct-left">Decision on H₀</td>
+<td><select data-a="retain" aria-label="decision"><option value="">Choose</option><option value="reject">Reject H₀</option><option value="retain">Retain H₀</option></select></td>
+</tr>
+<tr class="even">
+<td class="ct-left">R²</td>
+<td><input data-a="0" data-tol="0.0005" aria-label="R squared"></td>
+</tr>
+</tbody>
+</table>
+
+<div class="ct-bar"><button type="button" class="ct-check">Check</button><button type="button" class="ct-clear af-alt">Clear</button><button type="button" class="ct-copy af-alt">Copy table</button><button type="button" class="ct-show af-alt">Show answers</button><span class="ct-msg" aria-live="polite"></span></div>
+</div>
+</div><div class="column" style="width:60%;">
+<p><img data-src="../assets/images/slides/chapter11/yourturn-waiting.png" class="shot" alt="JASP output for Satisfaction on Waiting_Time_Mins, Model Summary and Coefficients tables. Model M1: R squared 0.000, intercept 3.859, slope minus 9.965 times 10 to the minus 4, t minus 0.225, p .822."></p>
+</div></div>
+</section>
+<section id="question-4-advice-to-the-operations-manager" class="slide level2 unnumbered center">
+<h2>Question 4: advice to the operations manager</h2>
+<p><strong>The operations manager wants to spend on shorter queues in order to raise satisfaction. Use R² and the p-value from question 3 to advise.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> waiting time explains ____% of the differences in satisfaction. <em>p</em> = ____ is ____ .05, so the evidence that waiting time predicts satisfaction is ____.</p>
+<div class="af-key" data-answers="0/zero | .822/.82 | above/greaterthan/morethan/over/> | insufficient/notsufficient/weak">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> waiting time explains <strong>0</strong>% of the differences in satisfaction. <em>p</em> = <strong>.822</strong> is <strong>above</strong> .05, so the evidence that waiting time predicts satisfaction is <strong>insufficient</strong>.</p>
+<p><strong>Managerial decision:</strong> do not spend on shorter queues in order to raise satisfaction yet. Study other factors first, because waiting time gave no useful prediction of satisfaction for these 200 customers.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="recap-simple-linear-regression" class="slide level2 unnumbered center">
+<h2>Recap: simple linear regression</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Six steps for a simple linear regression</strong></p>
+</div>
+<div class="callout-content">
+<ol type="1">
+<li class="fragment">Name the <strong>predictor</strong> and the <strong>outcome</strong></li>
+<li class="fragment"><strong>Check</strong> the file in a spreadsheet and record the checks</li>
+<li class="fragment">Draw the <strong>scatterplot</strong> and look for a straight line</li>
+<li class="fragment">Read <strong>R²</strong>, the <strong>slope</strong>, <strong>t</strong> and <strong>p</strong>, then decide on H₀</li>
+<li class="fragment">Check the <strong>residual plot</strong></li>
+<li class="fragment"><strong>Predict</strong> only inside the range of the data</li>
+</ol>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">A slope helps us to <strong>predict</strong>. A trial is needed to show <strong>cause</strong></li>
+</ul>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="chapter11-12-regression-data-preparation_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="chapter11-12-regression-data-preparation_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'scrollSnap': "proximity",
+'scrollLayout': "compact",
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true,"theme":"whiteboard","boardmarkerWidth":4,"chalkWidth":5},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: true,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 6.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

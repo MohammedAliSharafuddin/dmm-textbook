@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="keywords" content="data preparation, data dictionary, reverse coding, missing value codes, item correlation matrix, Cronbach’s alpha">
+<meta name="description" content="Chapter 12. Prepare survey data in a spreadsheet: check labels, coding and missing values, reverse code items, read item correlations and calculate alpha.">
+
+<title>Data preparation for factor modelling – Decision Making for Management</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../lecture-slides.html" rel="next">
+<link href="../weeks/week11.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d9ba4417da1a30e293bc69403693b164.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!-- Structured data for search and answer engines. The book is CC BY, so a
+     model that cites it can say so. DefinedTermSet mirrors the Key terms
+     section, whose entries carry the section ids these URLs point at. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Book",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book",
+      "name": "Decision Making for Management",
+      "alternateName": "A Student Textbook for Data-Informed Managerial Judgement",
+      "inLanguage": "en-GB",
+      "learningResourceType": "textbook",
+      "educationalLevel": "undergraduate",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammed Ali Sharafuddin",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Qasim Ibrahim School of Business, Villa College"
+        }
+      },
+      "educationalUse": ["instruction", "self study"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "about": [
+        "Business statistics",
+        "Descriptive statistics",
+        "Data-informed decision making"
+      ]
+    },
+    {
+      "@type": ["Chapter", "LearningResource"],
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#chapter",
+      "name": "Data, Measurement Scales, and Descriptive Statistics",
+      "position": 1,
+      "isPartOf": { "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book" },
+      "inLanguage": "en-GB",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "educationalLevel": "undergraduate",
+      "learningResourceType": "chapter",
+      "timeRequired": "PT9H",
+      "educationalUse": ["instruction", "self study"],
+      "assessmentType": ["formative exit check", "checkpoint quiz", "tutorial upload"],
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "targetName": "Descriptive statistics for management decisions"
+      },
+      "teaches": [
+        "Distinguish a sample statistic from a population parameter",
+        "Classify a variable by its measurement scale",
+        "Interpret a frequency table and its cumulative column",
+        "Select a graph that suits a variable's type",
+        "Calculate measures of centre and spread for a variable",
+        "Interpret a descriptive summary for a manager"
+      ]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#key-terms",
+      "name": "Key terms, Chapter 1",
+      "hasDefinedTerm": [
+        { "@type": "DefinedTerm", "name": "Case", "description": "The unit the data describe.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-cases" },
+        { "@type": "DefinedTerm", "name": "Variable", "description": "A characteristic measured on each case.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-cases" },
+        { "@type": "DefinedTerm", "name": "Population", "description": "Every case of interest.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Sample", "description": "The subset of the population actually measured.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Parameter", "description": "A number describing a population.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Statistic", "description": "A number describing a sample.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Nominal", "description": "Named categories with no order. You may count them, find the mode and take proportions.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Ordinal", "description": "Ordered categories where the size of the gaps between them is unknown.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Interval", "description": "Numeric with equal gaps and a zero placed by convention, so ratios have no meaning.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Ratio", "description": "Numeric with equal gaps and a true zero, so ratios are meaningful.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Mean", "description": "The sum of all values divided by how many there are.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-centre" },
+        { "@type": "DefinedTerm", "name": "Median", "description": "The middle value once the data are in order.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-centre" },
+        { "@type": "DefinedTerm", "name": "Mode", "description": "The value that occurs most often, read off a frequency table.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-centre" },
+        { "@type": "DefinedTerm", "name": "Standard deviation", "description": "The square root of the variance, in the original units of the data.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-spread" },
+        { "@type": "DefinedTerm", "name": "Interquartile range", "description": "The third quartile minus the first, the spread of the middle half.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-quartiles" },
+        { "@type": "DefinedTerm", "name": "Outlier", "description": "A value beyond 1.5 times the interquartile range from the nearer quartile.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-shape" }
+      ]
+    },
+    {
+      "@type": ["Chapter", "LearningResource"],
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#chapter",
+      "name": "Introduction to JASP and the Normal Distribution",
+      "position": 2,
+      "isPartOf": { "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book" },
+      "inLanguage": "en-GB",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "educationalLevel": "undergraduate",
+      "learningResourceType": "chapter",
+      "timeRequired": "PT9H",
+      "educationalUse": ["instruction", "self study"],
+      "assessmentType": ["formative exit check", "checkpoint quiz", "tutorial upload"],
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "targetName": "The normal distribution and z-scores for management decisions"
+      },
+      "teaches": [
+        "Describe the shape of a distribution from a histogram and a boxplot",
+        "Interpret skewness and kurtosis against their standard errors",
+        "Apply the empirical rule to estimate the share of cases near the mean",
+        "Calculate a z-score to compare values measured in different units",
+        "Calculate shares and percentiles from the standard normal table",
+        "Assess whether a variable is close enough to normal in JASP or PocketStat"
+      ]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#key-terms",
+      "name": "Key terms, Chapter 2",
+      "hasDefinedTerm": [
+        { "@type": "DefinedTerm", "name": "Distribution", "description": "The values a variable takes, and how often each occurs.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-position" },
+        { "@type": "DefinedTerm", "name": "Ceiling effect", "description": "Cases piled up at the highest value a scale allows, which cuts off the right tail.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-shape-reading" },
+        { "@type": "DefinedTerm", "name": "Skewness", "description": "How far a distribution leans to one side. Positive for a longer right tail, negative for a longer left tail.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-skewness" },
+        { "@type": "DefinedTerm", "name": "Standard error", "description": "How much a statistic would typically vary from one sample to the next.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-skewness" },
+        { "@type": "DefinedTerm", "name": "Kurtosis", "description": "How heavy the tails of a distribution are compared with a normal distribution, reported as excess kurtosis with 0 for normal.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-kurtosis" },
+        { "@type": "DefinedTerm", "name": "Normal distribution", "description": "A symmetric bell-shaped model fixed by its mean and standard deviation, whose areas are shares of cases.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-normal" },
+        { "@type": "DefinedTerm", "name": "Empirical rule", "description": "In a normal distribution about 68, 95 and 99.7 per cent of cases lie within one, two and three standard deviations of the mean.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-empirical" },
+        { "@type": "DefinedTerm", "name": "Chebyshev's rule", "description": "For any distribution, at least 1 minus 1 over k squared of the cases lie within k standard deviations of the mean.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-chebyshev" },
+        { "@type": "DefinedTerm", "name": "z-score", "description": "How many standard deviations a value lies above or below the mean.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-zscores" },
+        { "@type": "DefinedTerm", "name": "Standard normal distribution", "description": "The normal distribution with a mean of 0 and a standard deviation of 1.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part3.html#sec-standard-normal" },
+        { "@type": "DefinedTerm", "name": "Q-Q plot", "description": "A plot of sorted data against the values a normal distribution predicts for each position. Normal data lie on a straight line.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part3.html#sec-normality" },
+        { "@type": "DefinedTerm", "name": "Shapiro-Wilk test", "description": "A test of how closely data follow the pattern a normal distribution would produce. Its verdict depends heavily on sample size.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part3.html#sec-normality" }
+      ]
+    },
+    {
+      "@type": ["Chapter", "LearningResource"],
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#chapter",
+      "name": "Decision Processes, Decision Trees, CPA/CPM, Gantt Charts, and Basics of Probability",
+      "position": 3,
+      "isPartOf": {
+        "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book"
+      },
+      "inLanguage": "en-GB",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "educationalLevel": "undergraduate",
+      "learningResourceType": "chapter",
+      "timeRequired": "PT9H",
+      "educationalUse": ["instruction", "self study"],
+      "assessmentType": ["formative exit check", "checkpoint quiz", "tutorial upload"],
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "targetName": "Probability, expected value and project scheduling for management decisions"
+      },
+      "teaches": ["Calculate joint, marginal and conditional probabilities from a contingency table", "Apply the addition and multiplication rules to combined events", "Evaluate options by rolling back a decision tree", "Determine the critical path of a project network", "Estimate the probability of completing a project by a deadline", "Construct a Gantt chart from a project schedule"]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#key-terms",
+      "name": "Key terms, Chapter 3",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "Probability",
+          "description": "A number from 0 to 1 stating how likely an event is. From records, the count of cases in the event divided by the number of cases the question is about.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-probability"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Contingency table",
+          "description": "A table counting the cases in each combination of two categorical variables.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-contingency"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Joint probability",
+          "description": "The probability that two events happen together.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-contingency"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Conditional probability",
+          "description": "The probability of one event among the cases where a second event has happened.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-conditional"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Addition rule",
+          "description": "P(A or B) equals P(A) plus P(B) minus P(A and B).",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-addition"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Independent events",
+          "description": "Events where knowing that one happened leaves the probability of the other unchanged.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-independence"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Probability tree",
+          "description": "A diagram of uncertain events in the order they happen, with a probability on each branch.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-probability-tree"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Expected value",
+          "description": "The average of a random variable's possible values, each weighted by its probability.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part2.html#sec-expected-value"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Decision tree",
+          "description": "A diagram of options, chance events and payoffs, rolled back from right to left to choose an option.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part2.html#sec-decision-trees"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Binomial model",
+          "description": "The probability distribution of the number of successes in a fixed number of independent trials with the same probability of success.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part2.html#sec-binomial"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "PERT",
+          "description": "An expected task duration, (O + 4M + P) / 6, and a variance from optimistic, most likely and pessimistic estimates.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-pert"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Slack",
+          "description": "The number of days a task can slip without moving the project's finishing date. Also called float.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-backward-pass"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Critical path",
+          "description": "The chain of zero-slack tasks that sets a project's finishing date.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-backward-pass"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Gantt chart",
+          "description": "A project schedule drawn as horizontal bars against a calendar.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-gantt"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/typography.css">
+<link rel="stylesheet" href="../assets/css/student-book.css">
+<meta property="og:title" content="Data preparation for factor modelling – Decision Making for Management">
+<meta property="og:description" content="A CC BY undergraduate textbook that teaches descriptive and inferential statistics through management decisions, using JASP and PocketStat.">
+<meta property="og:site_name" content="Decision Making for Management">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:title" content="Data preparation for factor modelling – Decision Making for Management">
+<meta name="twitter:description" content="A CC BY undergraduate textbook that teaches descriptive and inferential statistics through management decisions, using JASP and PocketStat.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="dmm-crossref-renumbered" content="1"></head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../weeks/week12.html">Chapter 12: Data Preparation for Factor Modelling</a></li><li class="breadcrumb-item"><a href="../weeks/week12.html"><span class="chapter-title">Data preparation for factor modelling</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Decision Making for Management</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Decision Making for Management</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/copyright.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Copyright and Attribution</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/ai-use.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Using AI on This Module</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/how-to-use-this-book.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Use This Book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/software-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Software Guide</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/dataset-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dataset Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 1: Data, Measurement Scales, and Descriptive Statistics</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 1: Foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-part2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 2: Variables and displays</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-part3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 3: Centre and spread</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-reference.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running the analysis, and chapter reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-tutorial.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorial: First descriptive statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-independent-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Independent study</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 2: Introduction to JASP and the Normal Distribution</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 1: The shape of a distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-part2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 2: The normal curve and z-scores</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-part3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 3: Areas, percentiles and checking normality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-reference.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running the analysis, and chapter reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-tutorial.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorial: JASP setup, normality, and z-scores</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-independent-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Independent study</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 3: Decision Processes, Decision Trees, CPA/CPM, Gantt Charts, and Basics of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 1: Probability from records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-part2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 2: Expected value and decision trees</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-part3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 3: Project time, the critical path and Gantt charts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-reference.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running the analysis, and chapter reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-tutorial.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorial: Decision trees, CPA/CPM, and Gantt practice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-independent-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Independent study</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 4: Single-sample Tests</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">One mean against a benchmark</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 5: Comparing Groups</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparing two groups and paired data</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 6: External Factors for Decision Making</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porter’s Five Forces and the Strategic Options Matrix</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 7: Internal Factors for Decision Making</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">RBV, VRIO and dynamic capabilities</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 8: Ethical Decision Making</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ethical decision making</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 9: Correlation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Correlation: Pearson and Spearman</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 10: Chi-squared Tests</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chi-squared: goodness of fit and association</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 11: Simple Linear Regression</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Simple linear regression</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 12: Data Preparation for Factor Modelling</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week12.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Data preparation for factor modelling</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lecture-slides.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#chapter-12-data-preparation-for-factor-modelling" id="toc-chapter-12-data-preparation-for-factor-modelling" class="nav-link active" data-scroll-target="#chapter-12-data-preparation-for-factor-modelling">Chapter 12: Data Preparation for Factor Modelling</a>
+  <ul class="collapse">
+  <li><a href="#this-chapters-lecture" id="toc-this-chapters-lecture" class="nav-link" data-scroll-target="#this-chapters-lecture">This chapter’s lecture</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
+  <li><a href="#sec-prep-layout" id="toc-sec-prep-layout" class="nav-link" data-scroll-target="#sec-prep-layout">The layout of a survey file</a></li>
+  <li><a href="#sec-prep-coding" id="toc-sec-prep-coding" class="nav-link" data-scroll-target="#sec-prep-coding">Labels, coding and missing values</a></li>
+  <li><a href="#sec-reverse-coding" id="toc-sec-reverse-coding" class="nav-link" data-scroll-target="#sec-reverse-coding">Reverse coding</a></li>
+  <li><a href="#sec-item-correlations" id="toc-sec-item-correlations" class="nav-link" data-scroll-target="#sec-item-correlations">Items that move together</a></li>
+  <li><a href="#sec-alpha" id="toc-sec-alpha" class="nav-link" data-scroll-target="#sec-alpha">Consistency of a group: Cronbach’s alpha</a></li>
+  <li><a href="#sec-prep-cases" id="toc-sec-prep-cases" class="nav-link" data-scroll-target="#sec-prep-cases">Straight-line answers and extreme ratings</a></li>
+  <li><a href="#sec-prep-log" id="toc-sec-prep-log" class="nav-link" data-scroll-target="#sec-prep-log">The preparation log</a></li>
+  <li><a href="#sec-prep-limits" id="toc-sec-prep-limits" class="nav-link" data-scroll-target="#sec-prep-limits">Limitations</a></li>
+  <li><a href="#section-summary" id="toc-section-summary" class="nav-link" data-scroll-target="#section-summary">Section summary</a></li>
+  <li><a href="#references-and-further-reading" id="toc-references-and-further-reading" class="nav-link" data-scroll-target="#references-and-further-reading">References and further reading</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../weeks/week12.html">Chapter 12: Data Preparation for Factor Modelling</a></li><li class="breadcrumb-item"><a href="../weeks/week12.html"><span class="chapter-title">Data preparation for factor modelling</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Data preparation for factor modelling</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>data preparation, data dictionary, reverse coding, missing value codes, item correlation matrix, Cronbach’s alpha</p>
+  </div>
+</div>
+
+</header>
+
+
+<section id="chapter-12-data-preparation-for-factor-modelling" class="level1 unnumbered">
+<h1 class="unnumbered">Chapter 12: Data Preparation for Factor Modelling</h1>
+<div class="callout callout-style-default callout-note callout-titled" title="The decision question for this chapter">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>The decision question for this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The events manager wants one score each for content, value and networking, built from the 12 survey ratings each customer gave. <strong>Are the 12 items ready to be combined, and how do we know?</strong> We answer with a preparation routine in a spreadsheet, from the first label to a written log.</p>
+<p>This chapter uses <code>DMM_Teaching_Data_Full.csv</code>, the same 200 customer records as chapters 1 to 11. Every figure attributed to that file comes from it. Where we damage a copy of the file on purpose, to see what an error does, the text marks it.</p>
+</div>
+</div>
+<section id="this-chapters-lecture" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="this-chapters-lecture">This chapter’s lecture</h2>
+<div class="lp-header lecture">
+<p><span class="lp-type">Lecture</span> <strong>Data preparation for applied analysis</strong> <span class="lp-meta">1 hour · 4 activities</span></p>
+</div>
+<div class="lp-grid lp-4">
+<div class="lp-card lecture">
+<p><span class="badge bg-discussion">Discussion</span></p>
+<p><strong><span class="act-num">1</span> Welcome and weekly goals</strong></p>
+<p><span class="act-time">⏱ 10 min</span></p>
+<p>Connect earlier statistical work to the practical task of getting data ready for larger analysis.</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-acquisition">Acquisition</span></p>
+<p><strong><span class="act-num">2</span> Spreadsheet preparation and screening</strong></p>
+<p><span class="act-time">⏱ 30 min</span></p>
+<p>Check labels, coding, missing values, scales and basic screening steps for the 12 survey items.</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-practice">Practice</span></p>
+<p><strong><span class="act-num">3</span> Worked example and discussion</strong></p>
+<p><span class="act-time">⏱ 15 min</span></p>
+<p>Work through a short example and explain how poor preparation damages the quality of later analysis.</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-assessment">Assessment</span></p>
+<p><strong><span class="act-num">4</span> Exit check</strong></p>
+<p><span class="act-time">⏱ 5 min</span></p>
+<p>Make one data-preparation decision, in Try It 12.2, and check it against the answer.</p>
+</div>
+</div>
+</section>
+<section id="learning-objectives" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you should be able to:</p>
+<ol type="1">
+<li>Explain how one preparation error changes the statistics calculated from a file. <span class="clo-tag">CLO 5</span></li>
+<li>Apply spreadsheet formulas to check labels, coding and missing values. <span class="clo-tag">CLO 2</span></li>
+<li>Calculate a reverse-coded value. <span class="clo-tag">CLO 5</span></li>
+<li>Analyse a matrix of item correlations for groups of items. <span class="clo-tag">CLO 5</span></li>
+<li>Evaluate the consistency of a group of items from Cronbach’s alpha. <span class="clo-tag">CLO 5</span></li>
+<li>Produce a preparation log for a survey file. <span class="clo-tag">CLO 2</span></li>
+</ol>
+<p>The tag after each objective names the <a href="../index.html#learning-outcomes">course learning outcome</a> it serves.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="How to use this chapter">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to use this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This is a self-study chapter. Work through it with the dataset open in Google Sheets or Excel, and type each formula yourself.</p>
+<p>It continues the five screening checks from <a href="week11.html#sec-screening">chapter 11</a>, and it uses the standard deviation and variance from <a href="week01-part3.html">chapter 1</a>, z-scores from <a href="week02.html">chapter 2</a> and Pearson’s r from <a href="week09.html">chapter 9</a>.</p>
+<p>You are permitted to use Google NotebookLM to brainstorm the concepts. Complete the worked examples and the Try It exercises yourself, with no AI assistance. The full policy is on the <a href="../front-matter/ai-use.html">Using AI on This Module</a> page.</p>
+</div>
+</div>
+<p>In chapter 11 we screened two variables before a regression. In this chapter we prepare 12 survey items that we plan to combine, so we also check that the items point in one direction and move together.</p>
+</section>
+<section id="sec-prep-layout" class="level2">
+<h2 class="anchored" data-anchor-id="sec-prep-layout">The layout of a survey file</h2>
+<p>A survey file is ready for analysis when it is in <strong>case-by-variable format</strong>: one row for each case, one column for each variable, and one value in each cell. In the teaching dataset a case is a customer, so row 2 holds customer 1 and row 201 holds customer 200.</p>
+<p>An <strong>item</strong> is one survey question that a customer rates. The file holds 12 of them, in three groups of four. The groups come from the names, and the checks in this chapter find out whether the answers agree with the names.</p>
+<div id="tbl-prep-items" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-prep-items-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.1: The 12 survey items and their spreadsheet columns
+</figcaption>
+<div aria-describedby="tbl-prep-items-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<thead>
+<tr class="header">
+<th>Items</th>
+<th>Columns</th>
+<th>Scale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Content_Q1</code> to <code>Content_Q4</code></td>
+<td>I to L</td>
+<td>1 to 5</td>
+</tr>
+<tr class="even">
+<td><code>Value_Q1</code> to <code>Value_Q4</code></td>
+<td>M to P</td>
+<td>1 to 5</td>
+</tr>
+<tr class="odd">
+<td><code>Network_Q1</code> to <code>Network_Q4</code></td>
+<td>Q to T</td>
+<td>1 to 5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A <strong>data dictionary</strong> is a table that records, for every variable, what its name means, how it is coded and which values it may take. We write it before we screen, because a check needs a rule to compare with. <a href="#tbl-prep-items" class="quarto-xref">Table&nbsp;<span>12.1</span></a> is the part of the dictionary that covers the 12 items, and the file itself is listed in the <a href="../front-matter/dataset-overview.html">dataset overview</a>.</p>
+<p>We keep the downloaded file unchanged and work on a copy. In Google Sheets, choose <strong>File → Make a copy</strong>, then duplicate the sheet and name the two tabs <code>raw</code> and <code>clean</code>. Every formula in this chapter goes in <code>clean</code>.</p>
+</section>
+<section id="sec-prep-coding" class="level2">
+<h2 class="anchored" data-anchor-id="sec-prep-coding">Labels, coding and missing values</h2>
+<p>Suppose one customer’s first networking rating were missing, and the survey tool stored the gap as the number 99. The spreadsheet reads 99 as a rating. The mean of <code>Network_Q1</code> moves from 3.31 to 3.79, through a single cell in 200.</p>
+<p>A <strong>missing-value code</strong> is a number, such as 99 or −1, that stands for an empty answer. The code has to become an empty cell before any average or correlation is calculated. Four checks find codes and other entry errors across the whole block of items:</p>
+<div id="tbl-prep-checks" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-prep-checks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.2: Four checks on the block of 12 items
+</figcaption>
+<div aria-describedby="tbl-prep-checks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Formula</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Empty cells</td>
+<td><code>=COUNTBLANK(I2:T201)</code></td>
+<td>0, or the number known to be missing</td>
+</tr>
+<tr class="even">
+<td>Outside 1 to 5</td>
+<td><code>=COUNTIF(I2:T201,"&lt;1")+COUNTIF(I2:T201,"&gt;5")</code></td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Decimals</td>
+<td><code>=SUMPRODUCT(--(I2:T201&lt;&gt;INT(I2:T201)))</code></td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Cells read as text</td>
+<td><code>=ROWS(I2:T201)*COLUMNS(I2:T201)-COUNT(I2:T201)</code></td>
+<td>Equal to the empty cells</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A <strong>label</strong> is the text that names a category, such as <code>VIP</code>. A spreadsheet treats <code>VIP</code> and <code>VIP</code> with a trailing space as two categories. The formula <code>=UNIQUE(F2:F201)</code> lists each label in <code>Ticket_Type</code> once, so a fourth entry in a three-type column is visible at a glance. The formula <code>=COUNTIF(F2:F201,"VIP")</code> counts one label, and the counts for all labels add to 200.</p>
+<div class="worked-example">
+<p><span class="we-label">Worked example 12.1</span></p>
+<section id="labels-and-coding-in-the-teaching-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="labels-and-coding-in-the-teaching-dataset">Labels and coding in the teaching dataset</h3>
+<div class="we-problem">
+<p>The manager asks whether the labels and the 12 items in the teaching dataset are coded as the dictionary says.</p>
+<p>Check the labels of <code>Ticket_Type</code> and <code>Attendance</code>, run the four checks in <a href="#tbl-prep-checks" class="quarto-xref">Table&nbsp;<span>12.2</span></a>, and count the answers to <code>Content_Q1</code>.</p>
+</div>
+<div class="we-solution">
+<p><strong>Labels:</strong> <code>Ticket_Type</code> lists <code>Standard</code> 124, <code>Student</code> 46 and <code>VIP</code> 30, and <span class="math inline">\(124 + 46 + 30 = 200\)</span>. <code>Attendance</code> lists <code>Attended</code> 170 and <code>Registered_Only</code> 30, and <span class="math inline">\(170 + 30 = 200\)</span>. Each count adds to the number of customers, so no row carries a stray label.</p>
+<p><strong>Items:</strong> there are 0 empty cells, 0 values outside 1 to 5, 0 decimals and 0 text cells among <span class="math inline">\(200 \times 12 = 2400\)</span> ratings.</p>
+<p><strong>Answers to <code>Content_Q1</code>:</strong> <code>=COUNTIF(I2:I201,1)</code> and its four partners give:</p>
+<div id="tbl-prep-content-q1" class="tbl-apa quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-prep-content-q1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.3: Answers to the first content item
+</figcaption>
+<div aria-describedby="tbl-prep-content-q1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-apa caption-top table">
+<thead>
+<tr class="header">
+<th>Rating</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Customers</td>
+<td>0</td>
+<td>12</td>
+<td>50</td>
+<td>72</td>
+<td>66</td>
+<td>200</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The five counts add to 200. The dictionary allows a rating of 1, and here 0 customers chose it.</p>
+</div>
+</section>
+</div>
+<div id="tryit-12-1" class="callout callout-style-default callout-tip callout-titled" title="Try It 12.1: A code of 99">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 12.1: A code of 99
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A copy of the file has 99 in one cell of <code>Network_Q1</code>, in place of customer 1’s rating of 4. The 200 correct ratings add to 662.</p>
+<ol type="1">
+<li>Calculate the mean of <code>Network_Q1</code> with the correct rating.</li>
+<li>Calculate the mean with the 99 in place.</li>
+<li>Name the check in <a href="#tbl-prep-checks" class="quarto-xref">Table&nbsp;<span>12.2</span></a> that finds the 99, and state what you do with the cell.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(662 \div 200 = 3.31\)</span>.</li>
+<li>The sum rises by <span class="math inline">\(99 - 4 = 95\)</span>, so it becomes <span class="math inline">\(662 + 95 = 757\)</span>, and <span class="math inline">\(757 \div 200 = 3.785\)</span>.</li>
+<li>The check <strong>Outside 1 to 5</strong> returns 1. Look up the original survey form and enter the 4. If the form is unavailable, clear the cell so that it is empty, and write the change in the log.</li>
+</ol>
+</div>
+</div>
+</div>
+<p>When an answer is missing, we count the gaps first and look at where they fall. Gaps spread evenly across customers and items are a smaller concern than gaps that gather in one ticket type or one question. We then set a rule before looking at any result. For example: a customer with at least three of the four answers in a group receives a score, and a customer with fewer is left out of that score. The rule and the number of customers it affects both go in the log.</p>
+<div id="tryit-12-2" class="callout callout-style-default callout-tip callout-titled" title="Try It 12.2: Exit check, one preparation decision">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 12.2: Exit check, one preparation decision
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A colleague finds 6 empty cells in <code>Value_Q3</code>. Five of the 6 customers hold VIP tickets. The colleague fills each gap with the mean of the item and moves on.</p>
+<ol type="1">
+<li>State what the pattern of the gaps suggests.</li>
+<li>Name two things you would do in place of filling the gaps with the mean.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Five of 6 gaps come from VIP customers, who are 30 of the 200 customers, or 15%. The gaps gather in one group, so the question may have been unclear or unsuitable for VIP customers.</li>
+<li>Any two of these: report the number and the pattern of the gaps, ask how the question was shown to VIP customers, or set a rule for how many answers a customer needs before receiving a score. Filling with the mean hides the pattern and makes the ratings look more alike than they are.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-reverse-coding" class="level2">
+<h2 class="anchored" data-anchor-id="sec-reverse-coding">Reverse coding</h2>
+<p>Consider two items from an illustrative hotel survey: “I enjoyed my stay” and “I would avoid this hotel”. A delighted guest rates the first 5 and the second 1. Adding the two ratings gives 6, and an angry guest who answers 1 and 5 also gives 6. The total hides the difference between them.</p>
+<p><strong>Reverse coding</strong> turns a negatively worded item round, so that a high value means a favourable answer on every item. For a rating scale, the reverse-coded value is:</p>
+<p><span class="math display">\[x_{\text{new}} = (\text{minimum} + \text{maximum}) - x\]</span></p>
+<p>where <span class="math inline">\(x\)</span> is the original rating, <span class="math inline">\(x_{\text{new}}\)</span> is the reverse-coded rating, and the minimum and maximum are the two ends of the scale. On a 1 to 5 scale the sum of the ends is <span class="math inline">\(1 + 5 = 6\)</span>, so the spreadsheet formula is <code>=6-P2</code>. We put it in a new column and keep the original column, so the change can be checked.</p>
+<div class="worked-example">
+<p><span class="we-label">Worked example 12.2</span></p>
+<section id="a-reversed-value-item" class="level3">
+<h3 class="anchored" data-anchor-id="a-reversed-value-item">A reversed value item</h3>
+<div class="we-problem">
+<p>In a copy of the file, marked as damaged on purpose, <code>Value_Q4</code> has been recorded in the opposite direction: every 1 has become 5, every 2 has become 4, and so on.</p>
+<p>Calculate the corrected value for a recorded 2, then explain what the error does to the correlation between <code>Value_Q1</code> and <code>Value_Q4</code>.</p>
+</div>
+<div class="we-solution">
+<p><strong>The corrected value:</strong> <span class="math inline">\(6 - 2 = 4\)</span>.</p>
+<p><strong>The correlation:</strong> in the correct file, <code>=CORREL(M2:M201,P2:P201)</code> gives <span class="math inline">\(r = .63\)</span>. In the damaged copy it gives <span class="math inline">\(r = -.63\)</span>. The size is the same and the sign has turned, because reverse coding flips the direction of one item and leaves the spread unchanged.</p>
+<p><strong>For the manager:</strong> a negative correlation inside a group of items is the sign to look for. Read the question’s wording, and reverse code the item if the wording runs the other way.</p>
+</div>
+</section>
+</div>
+<div id="tryit-12-3" class="callout callout-style-default callout-tip callout-titled" title="Try It 12.3: Reverse code four ratings">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 12.3: Reverse code four ratings
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>An item on a 1 to 5 scale has the ratings 1, 3, 4 and 5. Reverse code each one.</li>
+<li>An item on a 1 to 7 scale has the rating 2. Reverse code it, and write the spreadsheet formula for a rating in cell B2.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The ends add to 6. <span class="math inline">\(6 - 1 = 5\)</span>, <span class="math inline">\(6 - 3 = 3\)</span>, <span class="math inline">\(6 - 4 = 2\)</span> and <span class="math inline">\(6 - 5 = 1\)</span>. The middle rating, 3, keeps its value.</li>
+<li>The ends add to <span class="math inline">\(1 + 7 = 8\)</span>, so <span class="math inline">\(8 - 2 = 6\)</span>. The formula is <code>=8-B2</code>.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-item-correlations" class="level2">
+<h2 class="anchored" data-anchor-id="sec-item-correlations">Items that move together</h2>
+<p>Customers who rate one part of the content highly tend to rate the other parts highly too. If the four content items measure one idea, their answers rise and fall together, and they have little to do with the networking items. We check this with a <strong>correlation matrix</strong>, a table of Pearson’s r for every pair of items.</p>
+<p>We fill one cell of the matrix at a time. For <code>Content_Q1</code> and <code>Content_Q2</code> it is <code>=CORREL(I$2:I$201,J$2:J$201)</code>. In <a href="#tbl-prep-correlations" class="quarto-xref">Table&nbsp;<span>12.4</span></a> we take two items from each group.</p>
+<div id="tbl-prep-correlations" class="tbl-apa quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-prep-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.4: Pearson correlations for two items from each group
+</figcaption>
+<div aria-describedby="tbl-prep-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-apa caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Content 1</th>
+<th>Content 2</th>
+<th>Value 1</th>
+<th>Value 2</th>
+<th>Network 1</th>
+<th>Network 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Content 1</td>
+<td>1.00</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Content 2</td>
+<td>.65</td>
+<td>1.00</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Value 1</td>
+<td>−.08</td>
+<td>.00</td>
+<td>1.00</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Value 2</td>
+<td>−.03</td>
+<td>.08</td>
+<td>.52</td>
+<td>1.00</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Network 1</td>
+<td>−.06</td>
+<td>−.03</td>
+<td>.05</td>
+<td>.03</td>
+<td>1.00</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Network 2</td>
+<td>−.01</td>
+<td>−.05</td>
+<td>−.04</td>
+<td>−.05</td>
+<td>.61</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Two items in the same group correlate at .52 to .65. Two items from different groups correlate at −.08 to .08. A matrix with this pattern is ready for <strong>factor analysis</strong>, a method that looks for a small number of underlying ideas behind many items.</p>
+<div class="worked-example">
+<p><span class="we-label">Worked example 12.3</span></p>
+<section id="three-groups-in-12-items" class="level3">
+<h3 class="anchored" data-anchor-id="three-groups-in-12-items">Three groups in 12 items</h3>
+<div class="we-problem">
+<p>The full matrix of the 12 items holds 66 different pairs: 18 within a group and 48 across groups. Within a group, r runs from .52 to .69. Across groups, r runs from −.12 to .11.</p>
+<p>Decide whether the correlations support three groups of items, and state what they leave open.</p>
+</div>
+<div class="we-solution">
+<p><strong>Within groups:</strong> each group of four has 6 pairs, and <span class="math inline">\(3 \times 6 = 18\)</span>. The lowest of the 18 is .52, so every item moves with its partners. The highest is .69. Two items that ask nearly the same question would correlate close to 1, and no pair comes near it.</p>
+<p><strong>Across groups:</strong> the largest of the 48, ignoring the sign, is .12. A customer’s content ratings say little about the same customer’s networking ratings.</p>
+<p><strong>Decision:</strong> the pattern supports three groups, one for each name. No within-group correlation is negative, so no item needs reverse coding. The correlations leave open what each group should be called, because a correlation shows that items move together and carries no meaning of its own.</p>
+</div>
+</section>
+</div>
+<div id="tryit-12-4" class="callout callout-style-default callout-tip callout-titled" title="Try It 12.4: Read a hotel's matrix">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 12.4: Read a hotel’s matrix
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A hotel survey has three items about staff and two about price. The figures are illustrative.</p>
+<div id="tbl-prep-hotel" class="tbl-apa quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-prep-hotel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.5: Correlations in an illustrative hotel survey
+</figcaption>
+<div aria-describedby="tbl-prep-hotel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-apa caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Staff 1</th>
+<th>Staff 2</th>
+<th>Staff 3</th>
+<th>Price 1</th>
+<th>Price 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Staff 1</td>
+<td>1.00</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Staff 2</td>
+<td>.62</td>
+<td>1.00</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Staff 3</td>
+<td>−.58</td>
+<td>−.60</td>
+<td>1.00</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Price 1</td>
+<td>.05</td>
+<td>.08</td>
+<td>−.04</td>
+<td>1.00</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Price 2</td>
+<td>.02</td>
+<td>.06</td>
+<td>−.07</td>
+<td>.55</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<ol type="1">
+<li>Name the two groups of items.</li>
+<li>Identify the item that needs attention, and state the next step.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Staff 1, Staff 2 and Staff 3 form one group, with correlations of .58 to .62 ignoring the sign. Price 1 and Price 2 form the other, with .55. Across groups the largest, ignoring the sign, is .08.</li>
+<li><strong>Staff 3</strong> correlates negatively with both partners, −.58 and −.60. Read its wording. If it is negatively worded, reverse code it and calculate the matrix again: the two values become .58 and .60.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-alpha" class="level2">
+<h2 class="anchored" data-anchor-id="sec-alpha">Consistency of a group: Cronbach’s alpha</h2>
+<p>When four items move together, the total of the four varies much more across customers than the items do one at a time. <strong>Cronbach’s alpha</strong> turns that comparison into one number for the consistency of a group of items:</p>
+<p><span class="math display">\[\alpha = \frac{k}{k-1}\left(1 - \frac{\sum s_i^2}{s_T^2}\right)\]</span></p>
+<p>where <span class="math inline">\(\alpha\)</span> is Cronbach’s alpha, <span class="math inline">\(k\)</span> is the number of items, <span class="math inline">\(s_i^2\)</span> is the variance of item <span class="math inline">\(i\)</span>, <span class="math inline">\(\sum s_i^2\)</span> is the sum of the item variances, and <span class="math inline">\(s_T^2\)</span> is the variance of the total score. The symbol <span class="math inline">\(\alpha\)</span> also names the significance level in chapter 4. The two are separate quantities, and the words around the symbol say which one is meant.</p>
+<p>Alpha close to 1 means the items are consistent. A common working threshold is .70 (Nunnally &amp; Bernstein, 1994). An alpha above about .95 can mean that the items repeat one another. A low or negative alpha is a reason to look for a coding error first.</p>
+<p>In the spreadsheet, put each customer’s content total in a new column AB with <code>=SUM(I2:L2)</code> and fill it down. Then:</p>
+<ul>
+<li><code>=VAR.S(I2:I201)</code> gives the variance of <code>Content_Q1</code>, and the same formula in J, K and L gives the other three</li>
+<li><code>=VAR.S(AB2:AB201)</code> gives the variance of the total</li>
+<li><code>=4/3*(1-SUM(AD2:AD5)/AD6)</code> gives alpha, with the four item variances in AD2 to AD5 and the variance of the total in AD6.</li>
+</ul>
+<div class="worked-example">
+<p><span class="we-label">Worked example 12.4</span></p>
+<section id="alpha-for-the-content-items" class="level3">
+<h3 class="anchored" data-anchor-id="alpha-for-the-content-items">Alpha for the content items</h3>
+<div class="we-problem">
+<p>The spreadsheet gives the variances in <a href="#tbl-prep-alpha" class="quarto-xref">Table&nbsp;<span>12.6</span></a> for the four content items and their total.</p>
+<p>Calculate Cronbach’s alpha and decide whether the four items may be combined into one score.</p>
+</div>
+<div class="we-solution">
+<div id="tbl-prep-alpha" class="tbl-apa quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-prep-alpha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.6: Variances for the content items
+</figcaption>
+<div aria-describedby="tbl-prep-alpha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-apa caption-top table">
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>Variance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Content_Q1</code></td>
+<td>0.823</td>
+</tr>
+<tr class="even">
+<td><code>Content_Q2</code></td>
+<td>0.778</td>
+</tr>
+<tr class="odd">
+<td><code>Content_Q3</code></td>
+<td>0.709</td>
+</tr>
+<tr class="even">
+<td><code>Content_Q4</code></td>
+<td>0.581</td>
+</tr>
+<tr class="odd">
+<td>Sum of the item variances</td>
+<td>2.891</td>
+</tr>
+<tr class="even">
+<td>Variance of the total</td>
+<td>8.392</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Step 1, the ratio:</strong> <span class="math inline">\(2.891 \div 8.392 = 0.344\)</span>.</p>
+<p><strong>Step 2, one minus the ratio:</strong> <span class="math inline">\(1 - 0.344 = 0.656\)</span>.</p>
+<p><strong>Step 3, the multiplier:</strong> <span class="math inline">\(k \div (k - 1) = 4 \div 3 = 1.333\)</span>.</p>
+<p><strong>Step 4, alpha:</strong> <span class="math inline">\(1.333 \times 0.656 = .87\)</span>.</p>
+<p><strong>Decision:</strong> .87 is above .70 and below .95, so the four items are consistent enough to combine. The <strong>composite score</strong> of a customer is the mean of the four ratings, <code>=AVERAGE(I2:L2)</code>. Alpha says that the items are consistent. Whether they measure content quality is a separate question, which we settle by reading the wording of the items.</p>
+</div>
+</section>
+</div>
+<p>The other two groups give .84 for value and .86 for networking. Now we return to the copy with the reversed <code>Value_Q4</code>. The four item variances keep the sum of 3.639, and the variance of the total falls from 9.931 to 3.125, because the reversed item pulls each customer’s total back towards the middle. Alpha becomes −.22. One item recorded in the wrong direction has moved the group from consistent to unusable, and correcting it brings alpha back to .84.</p>
+<div id="tryit-12-5" class="callout callout-style-default callout-tip callout-titled" title="Try It 12.5: Alpha for the networking items">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 12.5: Alpha for the networking items
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The networking items have variances of 1.160, 1.319, 1.303 and 1.423. The variance of their total is 14.773.</p>
+<ol type="1">
+<li>Calculate Cronbach’s alpha.</li>
+<li>Decide whether the four items may be combined.</li>
+<li>A colleague reports an alpha of −.22 for another group. State what you check first.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The item variances add to 5.205. The ratio is <span class="math inline">\(5.205 \div 14.773 = 0.352\)</span>, and <span class="math inline">\(1 - 0.352 = 0.648\)</span>. Then <span class="math inline">\(1.333 \times 0.648 = .86\)</span>.</li>
+<li>.86 is above .70 and below .95, so the items may be combined.</li>
+<li>Check the direction of the items. A negative alpha points to an item that needs reverse coding, and the item correlations identify it by their negative signs.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-prep-cases" class="level2">
+<h2 class="anchored" data-anchor-id="sec-prep-cases">Straight-line answers and extreme ratings</h2>
+<p>After the columns we check the rows. A <strong>straight-line answer</strong> is a row with the same rating for every item, which can come from a customer who clicked through the survey. The formula <code>=IF(MAX(I2:T2)=MIN(I2:T2),1,0)</code>, filled down, marks such rows with 1. In the teaching dataset it marks 0 of the 200 customers. Within the content group alone, 60 customers give the same rating four times, as someone who liked all four parts equally would.</p>
+<p>The z-scores from chapter 11 mark two ratings beyond −3, and the same customer gave them. Customer 29 rated <code>Content_Q2</code> at 1, with <span class="math inline">\(z = (1 - 3.855) \div 0.882\)</span>, which is <span class="math inline">\(-2.855 \div 0.882 = -3.24\)</span>, and <code>Content_Q3</code> at 1, with <span class="math inline">\(z = (1 - 3.995) \div 0.842\)</span>, which is <span class="math inline">\(-2.995 \div 0.842 = -3.56\)</span>. Chapter 11 flagged the same customer for a satisfaction score of 1.58, so three answers agree. Both ratings lie on the 1 to 5 scale, so we keep the row and log it.</p>
+</section>
+<section id="sec-prep-log" class="level2">
+<h2 class="anchored" data-anchor-id="sec-prep-log">The preparation log</h2>
+<p>A <strong>preparation log</strong> is a table that lists each check, its result and the action taken, so that another person can rebuild the clean file from the raw one. We write each row as we run the check.</p>
+<div id="tbl-prep-log" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-prep-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.7: Preparation log for the 12 survey items
+</figcaption>
+<div aria-describedby="tbl-prep-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Result</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Layout</td>
+<td>200 rows, one per customer</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Labels</td>
+<td>3 ticket types, 2 attendance labels</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>Empty cells</td>
+<td>0 of 2400 ratings</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Coding</td>
+<td>Whole numbers 1 to 5</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>Direction</td>
+<td>No negative r within a group</td>
+<td>None reversed</td>
+</tr>
+<tr class="even">
+<td>Consistency</td>
+<td>Alpha .87, .84 and .86</td>
+<td>Three scores added</td>
+</tr>
+<tr class="odd">
+<td>Straight lines</td>
+<td>0 of 200 customers</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Extremes</td>
+<td>Customer 29, two ratings of 1</td>
+<td>Kept: valid ratings</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>To move the file back into JASP, choose <strong>File → Download → Comma Separated Values</strong> with the <code>clean</code> tab open, then open the file in JASP. In <strong>Descriptives → Descriptive Statistics</strong>, the count and the mean of each item should match the spreadsheet. The mean of <code>Content_Q1</code> is 3.96 and the mean of <code>Network_Q1</code> is 3.31.</p>
+<div id="tryit-12-6" class="callout callout-style-default callout-tip callout-titled" title="Try It 12.6: Write a preparation note">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 12.6: Write a preparation note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Prepare a copy of the dataset with the steps of this chapter. Then write a note of three or four sentences for the events manager. Include the number of ratings checked, what you changed, the three alphas and your decision on the three scores.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A sample note: “We checked 2,400 ratings from 200 customers and found no empty cells, no values outside 1 to 5 and no stray labels. We changed no rating, and we kept two low but valid content ratings. The content, value and networking items are consistent, with alphas of .87, .84 and .86, and items from different groups are almost unrelated. We recommend using one score for each of the three groups.”</p>
+<p>Your wording may differ, so check that each number appears and that the recommendation follows from the alphas and the correlations.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-prep-limits" class="level2">
+<h2 class="anchored" data-anchor-id="sec-prep-limits">Limitations</h2>
+<ul>
+<li>A clean file can still hold wrong answers. The checks find values that break the dictionary, and a 4 typed in place of a 2 passes all of them.</li>
+<li>Alpha measures consistency. Four items can agree with one another and still miss the idea the manager cares about.</li>
+<li>Alpha rises as items are added, so a long list of weakly related items can pass .70.</li>
+<li>Ratings from 1 to 5 are ordinal. Means, variances and Pearson’s r treat the steps as equal, a common working choice in survey research.</li>
+</ul>
+</section>
+<section id="section-summary" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-summary">Section summary</h2>
+<p>We prepare a survey file before we combine its items. We keep the raw file, write the data dictionary, and check labels, empty cells, coding and missing-value codes with spreadsheet formulas. We reverse code a negatively worded item with the sum of the two scale ends minus the rating. We read the correlation matrix for groups: in the teaching dataset, pairs in the same group correlate at .52 to .69 and pairs across groups at −.12 to .11. Cronbach’s alpha, calculated from the item variances and the variance of the total, is .87 for content, .84 for value and .86 for networking, so each group may be combined into one score. We record every check and every action in a preparation log.</p>
+</section>
+<section id="references-and-further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references-and-further-reading">References and further reading</h2>
+<p>Broman, K. W., &amp; Woo, K. H. (2018). Data organization in spreadsheets. <em>The American Statistician, 72</em>(1), 2-10. <a href="https://doi.org/10.1080/00031305.2017.1375989" class="uri">https://doi.org/10.1080/00031305.2017.1375989</a></p>
+<p>Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. <em>Psychometrika, 16</em>(3), 297-334. <a href="https://doi.org/10.1007/BF02310555" class="uri">https://doi.org/10.1007/BF02310555</a></p>
+<p>Nunnally, J. C., &amp; Bernstein, I. H. (1994). <em>Psychometric theory</em> (3rd ed.). McGraw-Hill.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mohammedalisharafuddin\.github\.io\/dmm-textbook");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../weeks/week11.html" class="pagination-link" aria-label="Simple linear regression">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Simple linear regression</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../lecture-slides.html" class="pagination-link" aria-label="Lecture slides">
+        <span class="nav-page-text"><span class="chapter-title">Lecture slides</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

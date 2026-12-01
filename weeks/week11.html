@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="keywords" content="simple linear regression, fitted line, slope and intercept, coefficient of determination, residual plot, data screening">
+<meta name="description" content="Chapter 11. Simple linear regression for managers: screening data in a spreadsheet, the fitted line, R², the slope’s t-test, predictions and residuals in JASP.">
+
+<title>Simple linear regression – Decision Making for Management</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../weeks/week12.html" rel="next">
+<link href="../weeks/week10.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d9ba4417da1a30e293bc69403693b164.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!-- Structured data for search and answer engines. The book is CC BY, so a
+     model that cites it can say so. DefinedTermSet mirrors the Key terms
+     section, whose entries carry the section ids these URLs point at. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Book",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book",
+      "name": "Decision Making for Management",
+      "alternateName": "A Student Textbook for Data-Informed Managerial Judgement",
+      "inLanguage": "en-GB",
+      "learningResourceType": "textbook",
+      "educationalLevel": "undergraduate",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammed Ali Sharafuddin",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Qasim Ibrahim School of Business, Villa College"
+        }
+      },
+      "educationalUse": ["instruction", "self study"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "about": [
+        "Business statistics",
+        "Descriptive statistics",
+        "Data-informed decision making"
+      ]
+    },
+    {
+      "@type": ["Chapter", "LearningResource"],
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#chapter",
+      "name": "Data, Measurement Scales, and Descriptive Statistics",
+      "position": 1,
+      "isPartOf": { "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book" },
+      "inLanguage": "en-GB",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "educationalLevel": "undergraduate",
+      "learningResourceType": "chapter",
+      "timeRequired": "PT9H",
+      "educationalUse": ["instruction", "self study"],
+      "assessmentType": ["formative exit check", "checkpoint quiz", "tutorial upload"],
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "targetName": "Descriptive statistics for management decisions"
+      },
+      "teaches": [
+        "Distinguish a sample statistic from a population parameter",
+        "Classify a variable by its measurement scale",
+        "Interpret a frequency table and its cumulative column",
+        "Select a graph that suits a variable's type",
+        "Calculate measures of centre and spread for a variable",
+        "Interpret a descriptive summary for a manager"
+      ]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#key-terms",
+      "name": "Key terms, Chapter 1",
+      "hasDefinedTerm": [
+        { "@type": "DefinedTerm", "name": "Case", "description": "The unit the data describe.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-cases" },
+        { "@type": "DefinedTerm", "name": "Variable", "description": "A characteristic measured on each case.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-cases" },
+        { "@type": "DefinedTerm", "name": "Population", "description": "Every case of interest.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Sample", "description": "The subset of the population actually measured.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Parameter", "description": "A number describing a population.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Statistic", "description": "A number describing a sample.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Nominal", "description": "Named categories with no order. You may count them, find the mode and take proportions.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Ordinal", "description": "Ordered categories where the size of the gaps between them is unknown.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Interval", "description": "Numeric with equal gaps and a zero placed by convention, so ratios have no meaning.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Ratio", "description": "Numeric with equal gaps and a true zero, so ratios are meaningful.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Mean", "description": "The sum of all values divided by how many there are.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-centre" },
+        { "@type": "DefinedTerm", "name": "Median", "description": "The middle value once the data are in order.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-centre" },
+        { "@type": "DefinedTerm", "name": "Mode", "description": "The value that occurs most often, read off a frequency table.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-centre" },
+        { "@type": "DefinedTerm", "name": "Standard deviation", "description": "The square root of the variance, in the original units of the data.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-spread" },
+        { "@type": "DefinedTerm", "name": "Interquartile range", "description": "The third quartile minus the first, the spread of the middle half.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-quartiles" },
+        { "@type": "DefinedTerm", "name": "Outlier", "description": "A value beyond 1.5 times the interquartile range from the nearer quartile.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-shape" }
+      ]
+    },
+    {
+      "@type": ["Chapter", "LearningResource"],
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#chapter",
+      "name": "Introduction to JASP and the Normal Distribution",
+      "position": 2,
+      "isPartOf": { "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book" },
+      "inLanguage": "en-GB",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "educationalLevel": "undergraduate",
+      "learningResourceType": "chapter",
+      "timeRequired": "PT9H",
+      "educationalUse": ["instruction", "self study"],
+      "assessmentType": ["formative exit check", "checkpoint quiz", "tutorial upload"],
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "targetName": "The normal distribution and z-scores for management decisions"
+      },
+      "teaches": [
+        "Describe the shape of a distribution from a histogram and a boxplot",
+        "Interpret skewness and kurtosis against their standard errors",
+        "Apply the empirical rule to estimate the share of cases near the mean",
+        "Calculate a z-score to compare values measured in different units",
+        "Calculate shares and percentiles from the standard normal table",
+        "Assess whether a variable is close enough to normal in JASP or PocketStat"
+      ]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#key-terms",
+      "name": "Key terms, Chapter 2",
+      "hasDefinedTerm": [
+        { "@type": "DefinedTerm", "name": "Distribution", "description": "The values a variable takes, and how often each occurs.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-position" },
+        { "@type": "DefinedTerm", "name": "Ceiling effect", "description": "Cases piled up at the highest value a scale allows, which cuts off the right tail.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-shape-reading" },
+        { "@type": "DefinedTerm", "name": "Skewness", "description": "How far a distribution leans to one side. Positive for a longer right tail, negative for a longer left tail.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-skewness" },
+        { "@type": "DefinedTerm", "name": "Standard error", "description": "How much a statistic would typically vary from one sample to the next.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-skewness" },
+        { "@type": "DefinedTerm", "name": "Kurtosis", "description": "How heavy the tails of a distribution are compared with a normal distribution, reported as excess kurtosis with 0 for normal.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-kurtosis" },
+        { "@type": "DefinedTerm", "name": "Normal distribution", "description": "A symmetric bell-shaped model fixed by its mean and standard deviation, whose areas are shares of cases.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-normal" },
+        { "@type": "DefinedTerm", "name": "Empirical rule", "description": "In a normal distribution about 68, 95 and 99.7 per cent of cases lie within one, two and three standard deviations of the mean.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-empirical" },
+        { "@type": "DefinedTerm", "name": "Chebyshev's rule", "description": "For any distribution, at least 1 minus 1 over k squared of the cases lie within k standard deviations of the mean.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-chebyshev" },
+        { "@type": "DefinedTerm", "name": "z-score", "description": "How many standard deviations a value lies above or below the mean.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-zscores" },
+        { "@type": "DefinedTerm", "name": "Standard normal distribution", "description": "The normal distribution with a mean of 0 and a standard deviation of 1.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part3.html#sec-standard-normal" },
+        { "@type": "DefinedTerm", "name": "Q-Q plot", "description": "A plot of sorted data against the values a normal distribution predicts for each position. Normal data lie on a straight line.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part3.html#sec-normality" },
+        { "@type": "DefinedTerm", "name": "Shapiro-Wilk test", "description": "A test of how closely data follow the pattern a normal distribution would produce. Its verdict depends heavily on sample size.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part3.html#sec-normality" }
+      ]
+    },
+    {
+      "@type": ["Chapter", "LearningResource"],
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#chapter",
+      "name": "Decision Processes, Decision Trees, CPA/CPM, Gantt Charts, and Basics of Probability",
+      "position": 3,
+      "isPartOf": {
+        "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book"
+      },
+      "inLanguage": "en-GB",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "educationalLevel": "undergraduate",
+      "learningResourceType": "chapter",
+      "timeRequired": "PT9H",
+      "educationalUse": ["instruction", "self study"],
+      "assessmentType": ["formative exit check", "checkpoint quiz", "tutorial upload"],
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "targetName": "Probability, expected value and project scheduling for management decisions"
+      },
+      "teaches": ["Calculate joint, marginal and conditional probabilities from a contingency table", "Apply the addition and multiplication rules to combined events", "Evaluate options by rolling back a decision tree", "Determine the critical path of a project network", "Estimate the probability of completing a project by a deadline", "Construct a Gantt chart from a project schedule"]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#key-terms",
+      "name": "Key terms, Chapter 3",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "Probability",
+          "description": "A number from 0 to 1 stating how likely an event is. From records, the count of cases in the event divided by the number of cases the question is about.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-probability"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Contingency table",
+          "description": "A table counting the cases in each combination of two categorical variables.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-contingency"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Joint probability",
+          "description": "The probability that two events happen together.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-contingency"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Conditional probability",
+          "description": "The probability of one event among the cases where a second event has happened.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-conditional"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Addition rule",
+          "description": "P(A or B) equals P(A) plus P(B) minus P(A and B).",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-addition"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Independent events",
+          "description": "Events where knowing that one happened leaves the probability of the other unchanged.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-independence"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Probability tree",
+          "description": "A diagram of uncertain events in the order they happen, with a probability on each branch.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-probability-tree"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Expected value",
+          "description": "The average of a random variable's possible values, each weighted by its probability.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part2.html#sec-expected-value"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Decision tree",
+          "description": "A diagram of options, chance events and payoffs, rolled back from right to left to choose an option.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part2.html#sec-decision-trees"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Binomial model",
+          "description": "The probability distribution of the number of successes in a fixed number of independent trials with the same probability of success.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part2.html#sec-binomial"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "PERT",
+          "description": "An expected task duration, (O + 4M + P) / 6, and a variance from optimistic, most likely and pessimistic estimates.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-pert"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Slack",
+          "description": "The number of days a task can slip without moving the project's finishing date. Also called float.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-backward-pass"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Critical path",
+          "description": "The chain of zero-slack tasks that sets a project's finishing date.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-backward-pass"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Gantt chart",
+          "description": "A project schedule drawn as horizontal bars against a calendar.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-gantt"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/typography.css">
+<link rel="stylesheet" href="../assets/css/student-book.css">
+<meta property="og:title" content="Simple linear regression – Decision Making for Management">
+<meta property="og:description" content="A CC BY undergraduate textbook that teaches descriptive and inferential statistics through management decisions, using JASP and PocketStat.">
+<meta property="og:image" content="https://mohammedalisharafuddin.github.io/dmm-textbook/assets/images/screenshots/ch11/ch11-jasp-01-scatterplot.png">
+<meta property="og:site_name" content="Decision Making for Management">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:alt" content="The JASP Descriptive Statistics panel with Satisfaction and Return_Intention in Variables. Under Customizable Plots, Scatter plots and Add regression line are ticked, with Linear selected and Show confidence interval unticked. The output gives means of 3.814 and 3.655, and a scatterplot with Satisfaction on the horizontal axis from 1.5 to 5 and Return_Intention on the vertical axis from 1 to 5. The points form five horizontal rows, one for each answer, and a blue line rises from about 1.6 at the left to about 4.8 at the right.">
+<meta property="og:image:height" content="1400">
+<meta property="og:image:width" content="2000">
+<meta name="twitter:title" content="Simple linear regression – Decision Making for Management">
+<meta name="twitter:description" content="A CC BY undergraduate textbook that teaches descriptive and inferential statistics through management decisions, using JASP and PocketStat.">
+<meta name="twitter:image" content="https://mohammedalisharafuddin.github.io/dmm-textbook/assets/images/screenshots/ch11/ch11-jasp-01-scatterplot.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="The JASP Descriptive Statistics panel with Satisfaction and Return_Intention in Variables. Under Customizable Plots, Scatter plots and Add regression line are ticked, with Linear selected and Show confidence interval unticked. The output gives means of 3.814 and 3.655, and a scatterplot with Satisfaction on the horizontal axis from 1.5 to 5 and Return_Intention on the vertical axis from 1 to 5. The points form five horizontal rows, one for each answer, and a blue line rises from about 1.6 at the left to about 4.8 at the right.">
+<meta name="twitter:image-height" content="1400">
+<meta name="twitter:image-width" content="2000">
+<meta name="dmm-crossref-renumbered" content="1"></head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../weeks/week11.html">Chapter 11: Simple Linear Regression</a></li><li class="breadcrumb-item"><a href="../weeks/week11.html"><span class="chapter-title">Simple linear regression</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Decision Making for Management</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Decision Making for Management</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/copyright.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Copyright and Attribution</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/ai-use.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Using AI on This Module</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/how-to-use-this-book.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Use This Book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/software-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Software Guide</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/dataset-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dataset Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 1: Data, Measurement Scales, and Descriptive Statistics</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 1: Foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-part2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 2: Variables and displays</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-part3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 3: Centre and spread</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-reference.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running the analysis, and chapter reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-tutorial.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorial: First descriptive statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-independent-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Independent study</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 2: Introduction to JASP and the Normal Distribution</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 1: The shape of a distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-part2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 2: The normal curve and z-scores</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-part3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 3: Areas, percentiles and checking normality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-reference.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running the analysis, and chapter reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-tutorial.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorial: JASP setup, normality, and z-scores</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-independent-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Independent study</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 3: Decision Processes, Decision Trees, CPA/CPM, Gantt Charts, and Basics of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 1: Probability from records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-part2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 2: Expected value and decision trees</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-part3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 3: Project time, the critical path and Gantt charts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-reference.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running the analysis, and chapter reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-tutorial.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorial: Decision trees, CPA/CPM, and Gantt practice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-independent-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Independent study</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 4: Single-sample Tests</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">One mean against a benchmark</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 5: Comparing Groups</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparing two groups and paired data</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 6: External Factors for Decision Making</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porter’s Five Forces and the Strategic Options Matrix</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 7: Internal Factors for Decision Making</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">RBV, VRIO and dynamic capabilities</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 8: Ethical Decision Making</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ethical decision making</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 9: Correlation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Correlation: Pearson and Spearman</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 10: Chi-squared Tests</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chi-squared: goodness of fit and association</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 11: Simple Linear Regression</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week11.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Simple linear regression</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 12: Data Preparation for Factor Modelling</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data preparation for factor modelling</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lecture-slides.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#chapter-11-simple-linear-regression" id="toc-chapter-11-simple-linear-regression" class="nav-link active" data-scroll-target="#chapter-11-simple-linear-regression">Chapter 11: Simple Linear Regression</a>
+  <ul class="collapse">
+  <li><a href="#this-chapters-lecture" id="toc-this-chapters-lecture" class="nav-link" data-scroll-target="#this-chapters-lecture">This chapter’s lecture</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
+  <li><a href="#sec-predictor-outcome" id="toc-sec-predictor-outcome" class="nav-link" data-scroll-target="#sec-predictor-outcome">Predictor and outcome</a></li>
+  <li><a href="#sec-fitted-line" id="toc-sec-fitted-line" class="nav-link" data-scroll-target="#sec-fitted-line">The fitted line</a></li>
+  <li><a href="#sec-screening" id="toc-sec-screening" class="nav-link" data-scroll-target="#sec-screening">Screening the file before the model</a></li>
+  <li><a href="#sec-jasp-regression" id="toc-sec-jasp-regression" class="nav-link" data-scroll-target="#sec-jasp-regression">Fitting the line in JASP</a></li>
+  <li><a href="#sec-r-squared" id="toc-sec-r-squared" class="nav-link" data-scroll-target="#sec-r-squared">R²: the share of variation explained</a></li>
+  <li><a href="#sec-slope-test" id="toc-sec-slope-test" class="nav-link" data-scroll-target="#sec-slope-test">Testing the slope</a></li>
+  <li><a href="#sec-prediction" id="toc-sec-prediction" class="nav-link" data-scroll-target="#sec-prediction">Predictions and residuals</a></li>
+  <li><a href="#sec-regression-checks" id="toc-sec-regression-checks" class="nav-link" data-scroll-target="#sec-regression-checks">Checking the model</a></li>
+  <li><a href="#sec-two-models" id="toc-sec-two-models" class="nav-link" data-scroll-target="#sec-two-models">Two more models</a></li>
+  <li><a href="#sec-regression-cause" id="toc-sec-regression-cause" class="nav-link" data-scroll-target="#sec-regression-cause">Regression and cause</a></li>
+  <li><a href="#section-summary" id="toc-section-summary" class="nav-link" data-scroll-target="#section-summary">Section summary</a></li>
+  <li><a href="#references-and-further-reading" id="toc-references-and-further-reading" class="nav-link" data-scroll-target="#references-and-further-reading">References and further reading</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../weeks/week11.html">Chapter 11: Simple Linear Regression</a></li><li class="breadcrumb-item"><a href="../weeks/week11.html"><span class="chapter-title">Simple linear regression</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Simple linear regression</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>simple linear regression, fitted line, slope and intercept, coefficient of determination, residual plot, data screening</p>
+  </div>
+</div>
+
+</header>
+
+
+<section id="chapter-11-simple-linear-regression" class="level1 unnumbered">
+<h1 class="unnumbered">Chapter 11: Simple Linear Regression</h1>
+<div class="callout callout-style-default callout-note callout-titled" title="The decision question for this chapter">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>The decision question for this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The events manager plans events for the same 200 customers, and asks: <strong>can a customer’s satisfaction score predict their intention to return, and by how much?</strong> We answer with a simple linear regression, after a screen of the file in a spreadsheet.</p>
+<p>This chapter uses <code>DMM_Teaching_Data_Full.csv</code>, the same 200 customer records as chapters 1 to 10. Every figure quoted from it comes from that file. The study-hours example uses five simulated students.</p>
+</div>
+</div>
+<section id="this-chapters-lecture" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="this-chapters-lecture">This chapter’s lecture</h2>
+<div class="lp-header lecture">
+<p><span class="lp-type">Class</span> <strong>Simple linear regression and data screening</strong> <span class="lp-meta">2 hours 15 minutes · 4 activities</span></p>
+</div>
+<div class="lp-grid lp-4">
+<div class="lp-card lecture">
+<p><span class="badge bg-acquisition">Acquisition</span></p>
+<p><strong><span class="act-num">1</span> Regression logic</strong></p>
+<p><span class="act-time">⏱ 30 min</span></p>
+<p>Predictor and outcome, and the slope, intercept and errors of a line, worked by hand.</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-acquisition">Acquisition</span></p>
+<p><strong><span class="act-num">2</span> Spreadsheet preparation and screening</strong></p>
+<p><span class="act-time">⏱ 30 min</span></p>
+<p>Missing values, range, coding and extreme values, checked with spreadsheet formulas.</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-investigation">Investigation</span></p>
+<p><strong><span class="act-num">3</span> Model estimation</strong></p>
+<p><span class="act-time">⏱ 35 min</span></p>
+<p>Satisfaction and intention to return in JASP: R², F, the slope and its t-test.</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-production">Production</span></p>
+<p><strong><span class="act-num">4</span> Prediction and interpretation</strong></p>
+<p><span class="act-time">⏱ 40 min</span></p>
+<p>Predicted values, residuals, and two models you run yourself.</p>
+</div>
+</div>
+</section>
+<section id="learning-objectives" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you should be able to:</p>
+<ol type="1">
+<li>Interpret the slope of a fitted regression line. <span class="clo-tag">CLO 4</span></li>
+<li>Interpret R² as the share of variation explained. <span class="clo-tag">CLO 4</span></li>
+<li>Calculate a predicted value from a fitted line. <span class="clo-tag">CLO 4</span></li>
+<li>Apply spreadsheet formulas to find missing and out-of-range values. <span class="clo-tag">CLO 2</span></li>
+<li>Assess whether the slope differs from zero from its t-test. <span class="clo-tag">CLO 4</span></li>
+<li>Evaluate a straight-line model from its residual plot. <span class="clo-tag">CLO 2</span></li>
+</ol>
+<p>The tag after each objective names the <a href="../index.html#learning-outcomes">course learning outcome</a> it serves.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="How to use this chapter">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to use this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This chapter is taught in one 3-hour class, with two 10-minute breaks. Put your self-study time into the worked examples and the Try It exercises first, with the dataset open in JASP and in a spreadsheet.</p>
+<p>This chapter uses the hypotheses, the p-value and the significance level from <a href="week04.html">chapter 4</a>, z-scores from <a href="week02.html">chapter 2</a>, and Pearson’s r from <a href="week09.html">chapter 9</a>. It works in JASP and in Google Sheets. Excel takes the same formulas. <a href="week12.html">Chapter 12</a> is a self-study chapter that extends the spreadsheet screen to the 12 survey items.</p>
+<p>You are permitted to use Google NotebookLM to brainstorm the concepts. Complete the worked examples and the Try It exercises yourself, with no AI assistance. The full policy is on the <a href="../front-matter/ai-use.html">Using AI on This Module</a> page.</p>
+</div>
+</div>
+<p>In chapter 9 we measured how strongly two variables move together. In this chapter we turn that relationship into a line that gives a predicted score.</p>
+</section>
+<section id="sec-predictor-outcome" class="level2">
+<h2 class="anchored" data-anchor-id="sec-predictor-outcome">Predictor and outcome</h2>
+<p><strong>Simple linear regression</strong> fits a straight line that predicts one quantitative variable from another. The two variables take different roles:</p>
+<ul>
+<li>the <strong>outcome</strong>, written <span class="math inline">\(y\)</span>, is the variable we want to predict</li>
+<li>the <strong>predictor</strong>, written <span class="math inline">\(x\)</span>, is the variable we predict from.</li>
+</ul>
+<p>In this chapter the outcome is <code>Return_Intention</code>, each customer’s stated intention to return on a 1 to 5 scale, and the predictor is <code>Satisfaction</code>, a 1 to 5 score with decimals. “Simple” means one predictor. Correlation treats its two variables alike, while regression gives them roles, and swapping the roles gives a different line. As a rule, the predictor is the variable the manager knows or controls first.</p>
+<p>The data dictionary types <code>Return_Intention</code> as ordinal, since it holds the whole numbers 1 to 5. We treat it as quantitative for this model, and the residual plot in <a href="#sec-regression-checks">Checking the model</a> shows what that choice costs.</p>
+<p>We draw the scatterplot before any equation, with the predictor on the horizontal axis. In JASP:</p>
+<ol type="1">
+<li>Choose <strong>Edit Data</strong>, click the icon beside <code>Return_Intention</code>, and choose <strong>Scale</strong>. The scatterplot skips an ordinal variable.</li>
+<li>Choose <strong>Descriptives → Descriptive Statistics</strong> and move <code>Satisfaction</code>, then <code>Return_Intention</code>, into <em>Variables</em>. The first variable goes on the horizontal axis.</li>
+<li>Open <em>Customizable Plots</em>, tick <strong>Scatter plots</strong>, and set both graphs, above and right, to <strong>None</strong>.</li>
+<li>Keep <strong>Add regression line</strong> ticked, choose <strong>Linear</strong>, and untick <strong>Show confidence interval</strong>.</li>
+</ol>
+<div id="fig-ch11-scatter" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP Descriptive Statistics panel with Satisfaction and Return_Intention in Variables. Under Customizable Plots, Scatter plots and Add regression line are ticked, with Linear selected and Show confidence interval unticked. The output gives means of 3.814 and 3.655, and a scatterplot with Satisfaction on the horizontal axis from 1.5 to 5 and Return_Intention on the vertical axis from 1 to 5. The points form five horizontal rows, one for each answer, and a blue line rises from about 1.6 at the left to about 4.8 at the right.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch11-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/screenshots/ch11/ch11-jasp-01-scatterplot.png" class="img-fluid figure-img" alt="The JASP Descriptive Statistics panel with Satisfaction and Return_Intention in Variables. Under Customizable Plots, Scatter plots and Add regression line are ticked, with Linear selected and Show confidence interval unticked. The output gives means of 3.814 and 3.655, and a scatterplot with Satisfaction on the horizontal axis from 1.5 to 5 and Return_Intention on the vertical axis from 1 to 5. The points form five horizontal rows, one for each answer, and a blue line rises from about 1.6 at the left to about 4.8 at the right.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch11-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.1: The scatterplot of Satisfaction and Return_Intention with a linear regression line, drawn in Descriptives
+</figcaption>
+</figure>
+</div>
+<p>In <a href="#fig-ch11-scatter" class="quarto-xref">Figure&nbsp;<span>11.1</span></a> each point is one customer, and the points form five rows, one for each possible answer. All 9 customers with satisfaction below 2.5 answered 1 or 2. Of the 44 customers at 4.5 or above, 28 answered 5 and the other 16 answered 3 or 4. The blue line is the regression line: the predicted intention increases from about 2 at satisfaction 2 to about 4.8 at satisfaction 5. Pearson’s r, from the Correlation analysis of chapter 9, is .656.</p>
+<div id="tryit-11-1" class="callout callout-style-default callout-tip callout-titled" title="Try It 11.1: Which is the predictor?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 11.1: Which is the predictor?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Name the predictor and the outcome in each pair.</p>
+<ol type="1">
+<li>Airport: security queue length and waiting time</li>
+<li>Airline: fuel used on a flight and flight distance</li>
+<li>Airline: length of a delay and passenger satisfaction</li>
+<li>Health science: resting heart rate and weekly hours of exercise</li>
+<li>Health science: nurses on duty and patient waiting time</li>
+<li>Hotel: guest satisfaction and repeat-booking intention</li>
+<li>Marketing: weekly sales and advertising spend</li>
+<li>Human resources: training hours and a productivity score</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The predictor is the variable the manager knows or sets first. Pairs 2, 4 and 7 list the outcome first.</p>
+<ol type="1">
+<li>Security queue length predicts waiting time.</li>
+<li>Flight distance predicts fuel used.</li>
+<li>Length of a delay predicts passenger satisfaction.</li>
+<li>Weekly hours of exercise predict resting heart rate.</li>
+<li>Nurses on duty predict patient waiting time.</li>
+<li>Guest satisfaction predicts repeat-booking intention.</li>
+<li>Advertising spend predicts weekly sales.</li>
+<li>Training hours predict the productivity score.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-fitted-line" class="level2">
+<h2 class="anchored" data-anchor-id="sec-fitted-line">The fitted line</h2>
+<p>Suppose we want to predict a student’s marks from hours of study. In a population, the simple linear regression equation is:</p>
+<p><span class="math display">\[y = \beta_0 + \beta_1 x + \varepsilon\]</span></p>
+<p>where <span class="math inline">\(y\)</span> is the outcome, <span class="math inline">\(x\)</span> is the predictor, <span class="math inline">\(\beta_0\)</span> (beta zero) is the <strong>intercept</strong>, the value of the line where <span class="math inline">\(x = 0\)</span>, <span class="math inline">\(\beta_1\)</span> (beta one) is the <strong>slope</strong>, the change in the line for one more unit of the predictor, and <span class="math inline">\(\varepsilon\)</span> (epsilon) is the error, the part of <span class="math inline">\(y\)</span> that the line leaves unexplained. We study a sample, so we estimate the equation as:</p>
+<p><span class="math display">\[y = b_0 + b_1 x + e \qquad \hat{y} = b_0 + b_1 x\]</span></p>
+<p>where <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span> are the estimates of the intercept and the slope, <span class="math inline">\(e\)</span> is the error of one case, and <span class="math inline">\(\hat{y}\)</span> (y-hat) is the predicted value of the outcome.</p>
+<p>We know <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> because they are recorded in the data. We calculate <span class="math inline">\(b_1\)</span> and <span class="math inline">\(b_0\)</span> from all the cases together, and we find each <span class="math inline">\(e\)</span> last, because it needs the line:</p>
+<p><span class="math display">\[b_1 = \frac{n\sum xy - \sum x \sum y}{n\sum x^2 - (\sum x)^2}\]</span></p>
+<p><span class="math display">\[b_0 = \bar{y} - b_1 \bar{x}\]</span></p>
+<p>where <span class="math inline">\(n\)</span> is the number of cases, <span class="math inline">\(\sum\)</span> (sigma) is a total over the cases, and <span class="math inline">\(\bar{x}\)</span> and <span class="math inline">\(\bar{y}\)</span> are the two means.</p>
+<div class="worked-example">
+<p><span class="we-label">Worked example 11.1</span></p>
+<section id="study-hours-and-marks-by-hand" class="level3">
+<h3 class="anchored" data-anchor-id="study-hours-and-marks-by-hand">Study hours and marks, by hand</h3>
+<div class="we-problem">
+<p>Five simulated students record their hours of study, <span class="math inline">\(x\)</span>, and their marks out of 100, <span class="math inline">\(y\)</span>: A (3, 56), B (0, 48), C (6, 81), D (2, 52) and E (9, 88).</p>
+<p>Calculate the fitted line and the error of each student, and interpret the slope and the intercept.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, two new columns and their totals:</strong></p>
+<div id="tbl-study-hours" class="tbl-calc quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-study-hours-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.1: Hours of study, marks and the two new columns
+</figcaption>
+<div aria-describedby="tbl-study-hours-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-calc caption-top table">
+<thead>
+<tr class="header">
+<th>Student</th>
+<th><span class="math inline">\(x\)</span></th>
+<th><span class="math inline">\(y\)</span></th>
+<th><span class="math inline">\(xy\)</span></th>
+<th><span class="math inline">\(x^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>3</td>
+<td>56</td>
+<td>168</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>0</td>
+<td>48</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>6</td>
+<td>81</td>
+<td>486</td>
+<td>36</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>2</td>
+<td>52</td>
+<td>104</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>9</td>
+<td>88</td>
+<td>792</td>
+<td>81</td>
+</tr>
+<tr class="even">
+<td>Total</td>
+<td>20</td>
+<td>325</td>
+<td>1,550</td>
+<td>130</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Step 2, the slope:</strong> the top line is <span class="math inline">\(5 \times 1550 - 20 \times 325 = 1250\)</span>, and the bottom line is <span class="math inline">\(5 \times 130 - 20^2 = 250\)</span>. So <span class="math inline">\(b_1 = 1250 \div 250 = 5\)</span>.</p>
+<p><strong>Step 3, the intercept:</strong> the means are <span class="math inline">\(325 \div 5 = 65\)</span> marks and <span class="math inline">\(20 \div 5 = 4\)</span> hours, so <span class="math inline">\(b_0 = 65 - 5 \times 4 = 45\)</span>.</p>
+<p><strong>Step 4, the fitted line:</strong> predicted marks <span class="math inline">\(= 45 + 5 \times\)</span> hours of study. A student with 0 hours of study is predicted 45 marks, and each extra hour goes with 5 more predicted marks.</p>
+<p><strong>Step 5, the errors:</strong> we subtract the predicted marks from the actual marks.</p>
+<div id="tbl-study-errors" class="tbl-calc quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-study-errors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.2: Predicted marks and errors
+</figcaption>
+<div aria-describedby="tbl-study-errors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-calc caption-top table">
+<thead>
+<tr class="header">
+<th>Student</th>
+<th><span class="math inline">\(y\)</span></th>
+<th><span class="math inline">\(45 + 5x\)</span></th>
+<th><span class="math inline">\(e\)</span></th>
+<th><span class="math inline">\(e^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>56</td>
+<td>60</td>
+<td>−4</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>48</td>
+<td>45</td>
+<td>3</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>81</td>
+<td>75</td>
+<td>6</td>
+<td>36</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>52</td>
+<td>55</td>
+<td>−3</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>88</td>
+<td>90</td>
+<td>−2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Total</td>
+<td>325</td>
+<td>325</td>
+<td>0</td>
+<td>74</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Student C scored 6 marks above the line: <span class="math inline">\(81 = 45 + 5 \times 6 + 6\)</span>. Five simulated students teach the method and support no conclusion about study time.</p>
+</div>
+</section>
+</div>
+<div id="fig-ch11-equation" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Scatterplot of simulated marks against hours of study for students A to E, with the fitted line 45 + 5X. Student C is circled at 6 hours and 81 marks. Labels mark the predictor X = 6, the outcome Y = 81, the intercept 45 where the line meets the vertical axis, the slope of 5 marks for one more hour, and the error of 6 marks between student C and the line.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch11-equation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter11/regression-equation.png" class="img-fluid figure-img" alt="Scatterplot of simulated marks against hours of study for students A to E, with the fitted line 45 + 5X. Student C is circled at 6 hours and 81 marks. Labels mark the predictor X = 6, the outcome Y = 81, the intercept 45 where the line meets the vertical axis, the slope of 5 marks for one more hour, and the error of 6 marks between student C and the line.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch11-equation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.2: The fitted line for study hours and marks, with the value of each symbol
+</figcaption>
+</figure>
+</div>
+<p>The fitted line in <a href="#fig-ch11-equation" class="quarto-xref">Figure&nbsp;<span>11.2</span></a> always passes through the two means, here 4 hours and 65 marks. It is the <strong>least squares</strong> line: of all straight lines, it has the smallest total of squared errors. The line <span class="math inline">\(48 + 4x\)</span> gives a total of 129 for the same students, against 74 in <a href="#tbl-study-errors" class="quarto-xref">Table&nbsp;<span>11.2</span></a>. Squaring stops the positive and negative errors from cancelling.</p>
+<p>The sign of the slope gives the direction of the prediction:</p>
+<div id="tbl-slope-sign" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-slope-sign-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.3: Reading the sign of the slope
+</figcaption>
+<div aria-describedby="tbl-slope-sign-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Slope</th>
+<th>When <span class="math inline">\(x\)</span> increases</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Positive</td>
+<td>The predicted <span class="math inline">\(y\)</span> increases</td>
+<td>More hours of study, higher predicted marks</td>
+</tr>
+<tr class="even">
+<td>Negative</td>
+<td>The predicted <span class="math inline">\(y\)</span> decreases</td>
+<td>Longer flight delay, lower predicted passenger satisfaction</td>
+</tr>
+<tr class="odd">
+<td>Near zero</td>
+<td>The predicted <span class="math inline">\(y\)</span> stays almost the same</td>
+<td>Shoe size and marks</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="tryit-11-2" class="callout callout-style-default callout-tip callout-titled" title="Try It 11.2: Study hours and marks">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 11.2: Study hours and marks
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Use the line <span class="math inline">\(45 + 5x\)</span> from worked example 11.1.</p>
+<ol type="1">
+<li>Calculate the predicted marks for 8 hours of study.</li>
+<li>Student D studied 2 hours and scored 52. Calculate the error and state whether student D is above or below the line.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(45 + 5 \times 8 = 45 + 40 = 85\)</span> marks.</li>
+<li>The prediction is <span class="math inline">\(45 + 5 \times 2 = 55\)</span>, so <span class="math inline">\(e = 52 - 55 = -3\)</span>. Student D is 3 marks below the line.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-screening" class="level2">
+<h2 class="anchored" data-anchor-id="sec-screening">Screening the file before the model</h2>
+<p>Suppose one customer’s intention to return were typed as 44 in place of 4. That single change moves Pearson’s r for satisfaction and intention from .66 to .22, and the mean intention from 3.66 to 3.86. <strong>Screening</strong> means checking the data file for errors before the regression. We run five checks:</p>
+<ol type="1">
+<li><strong>Missing values:</strong> cells with no answer.</li>
+<li><strong>Range:</strong> values below 1 or above 5 on a 1 to 5 scale.</li>
+<li><strong>Coding:</strong> text or symbols in a column of numbers.</li>
+<li><strong>Duplicates:</strong> the same customer ID in two rows.</li>
+<li><strong>Extreme values:</strong> a score far from the mean, with a z-score below −3 or above +3.</li>
+</ol>
+<p>In Google Sheets, choose <strong>File → Import → Upload</strong> and select <code>DMM_Teaching_Data_Full.csv</code>. Row 1 holds the variable names and rows 2 to 201 the 200 customers. <code>Respondent_ID</code> sits in column A, <code>Satisfaction</code> in column U and <code>Return_Intention</code> in column Y. The data end at column Z, and the results go in columns AC to AE:</p>
+<div id="tbl-screening-formulas" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-screening-formulas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.4: Screening formulas in Google Sheets
+</figcaption>
+<div aria-describedby="tbl-screening-formulas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Formula for <code>Satisfaction</code> (column U)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Missing values</td>
+<td><code>=COUNTBLANK(U2:U201)</code></td>
+</tr>
+<tr class="even">
+<td>2. Range: smallest</td>
+<td><code>=MIN(U2:U201)</code></td>
+</tr>
+<tr class="odd">
+<td>2. Range: largest</td>
+<td><code>=MAX(U2:U201)</code></td>
+</tr>
+<tr class="even">
+<td>2. Range: outside 1 to 5</td>
+<td><code>=COUNTIF(U2:U201,"&lt;1")+COUNTIF(U2:U201,"&gt;5")</code></td>
+</tr>
+<tr class="odd">
+<td>3. Coding: not numbers</td>
+<td><code>=ROWS(U2:U201)-COUNT(U2:U201)</code></td>
+</tr>
+<tr class="even">
+<td>4. Duplicate IDs</td>
+<td><code>=ROWS(A2:A201)-COUNTA(UNIQUE(A2:A201))</code></td>
+</tr>
+<tr class="odd">
+<td>5. z-score, in column AA, filled down</td>
+<td><code>=STANDARDIZE(U2,AVERAGE(U$2:U$201),STDEV.S(U$2:U$201))</code></td>
+</tr>
+<tr class="even">
+<td>5. Extreme values: count</td>
+<td><code>=COUNTIF(AA2:AA201,"&lt;-3")+COUNTIF(AA2:AA201,"&gt;3")</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>For intention to return, change U to Y in each formula. Excel takes the same formulas, and <code>UNIQUE</code> needs Excel 2021 or Microsoft 365.</p>
+<div class="worked-example">
+<p><span class="we-label">Worked example 11.2</span></p>
+<section id="screening-satisfaction-and-intention-to-return" class="level3">
+<h3 class="anchored" data-anchor-id="screening-satisfaction-and-intention-to-return">Screening satisfaction and intention to return</h3>
+<div class="we-problem">
+<p><a href="#fig-ch11-sheets" class="quarto-xref">Figure&nbsp;<span>11.3</span></a> holds the screening block for <code>Satisfaction</code> and <code>Return_Intention</code>, with a z-score column for satisfaction in column AA.</p>
+<p>Read each check, decide what to do with any value it flags, and record the result in a screening log.</p>
+</div>
+<div class="we-solution">
+<div id="fig-ch11-sheets" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Google Sheets with the teaching data in columns V to AA and a screening block in columns AC to AE. The formula bar for cell AD5 reads COUNTIF of U2 to U201 below 1 plus COUNTIF of U2 to U201 above 5. The block lists, for Satisfaction and Return_Intention: Missing 0 and 0, Smallest 1.58 and 1, Largest 5 and 5, Outside 1 to 5, 0 and 0. Duplicate IDs 0. Beyond z of 3, 1 for Satisfaction.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch11-sheets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/screenshots/ch11/ch11-sheets-01-screening-block.png" class="img-fluid figure-img" alt="Google Sheets with the teaching data in columns V to AA and a screening block in columns AC to AE. The formula bar for cell AD5 reads COUNTIF of U2 to U201 below 1 plus COUNTIF of U2 to U201 above 5. The block lists, for Satisfaction and Return_Intention: Missing 0 and 0, Smallest 1.58 and 1, Largest 5 and 5, Outside 1 to 5, 0 and 0. Duplicate IDs 0. Beyond z of 3, 1 for Satisfaction.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch11-sheets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.3: The screening block in Google Sheets, with the formula for the range check in the formula bar
+</figcaption>
+</figure>
+</div>
+<p><strong>Reading:</strong> both variables have 0 missing values, 0 cells that are not numbers, and 0 scores outside 1 to 5. Satisfaction runs from 1.58 to 5 and intention from 1 to 5. The 200 IDs are all different. Intention holds only the whole numbers 1 to 5: <code>=COUNTIF(Y2:Y201,1)</code> and its four partners give 5, 24, 56, 65 and 50, which add to 200.</p>
+<p><strong>The extreme value:</strong> one satisfaction score lies beyond a z of 3. It belongs to customer 29, with a score of 1.58. Satisfaction has a mean of 3.814 and a standard deviation of 0.740, so <span class="math inline">\(z = (1.58 - 3.814) \div 0.740\)</span>, which is <span class="math inline">\(-2.234 \div 0.740 = -3.02\)</span>. A score of 1.58 lies on the 1 to 5 scale, so it records a dissatisfied customer. We keep it and log it. Deleting real customers to tidy the line would bias it.</p>
+<div id="tbl-screening-log" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-screening-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.5: Screening log for the regression file
+</figcaption>
+<div aria-describedby="tbl-screening-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Result</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Missing values</td>
+<td>0 in both variables</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>2. Range</td>
+<td>1.58 to 5, and 1 to 5</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>3. Coding</td>
+<td>All numbers. Intention: whole numbers 1 to 5</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>4. Duplicates</td>
+<td>200 different IDs</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>5. Extreme values</td>
+<td>Customer 29, z = −3.02</td>
+<td>Keep: a valid score</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>JASP’s <strong>Descriptives → Descriptive Statistics</strong> for the two variables gives the same counts, smallest and largest values, so the spreadsheet and JASP agree. The log goes into the appendix of a report, so a reader can see each check and each decision.</p>
+</div>
+</section>
+</div>
+<div id="tryit-11-3" class="callout callout-style-default callout-tip callout-titled" title="Try It 11.3: Screening two more scores">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 11.3: Screening two more scores
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><code>=MAX(Y2:Y201)</code> returns 44 for intention to return. State what the value means and what you do with it.</li>
+<li>Run the five checks on <code>Satisfaction_Pre</code> (column V) and <code>Satisfaction_Post</code> (column W). Report the missing count, the range and any extreme value, and decide what to do with it.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>44 lies outside the 1 to 5 scale. The likely cause is a typing error, a 4 entered twice. We check the original survey form and correct the cell to 4, or set it to missing if the form is unclear, and record the change in the screening log.</li>
+<li>Both columns have 0 missing values. The range is 1.53 to 5 before the event and 1.59 to 5 after it. One value lies beyond a z of 3: customer 190 after the event, at 1.59. The mean is 4.138 and the standard deviation 0.761, so <span class="math inline">\(z = (1.59 - 4.138) \div 0.761\)</span>, which is <span class="math inline">\(-2.548 \div 0.761 = -3.35\)</span>. The score lies on the scale, so we keep it and log it.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-jasp-regression" class="level2">
+<h2 class="anchored" data-anchor-id="sec-jasp-regression">Fitting the line in JASP</h2>
+<p>We fit the regression in JASP on <code>DMM_Teaching_Data_Full.csv</code>. Open the file and follow these steps, with <code>Return_Intention</code> set to <strong>Scale</strong>:</p>
+<ol type="1">
+<li>Choose <strong>Regression → Classical → Linear Regression</strong>.</li>
+<li>Move <code>Return_Intention</code> into <em>Dependent Variable</em>. A double-click sends a variable there.</li>
+<li>Move <code>Satisfaction</code> into <em>Covariates</em>: select it and click the arrow beside <em>Covariates</em>, or drag it.</li>
+<li>Under <em>Statistics</em>, keep <strong>Estimates</strong> and <strong>Model fit</strong> ticked, and tick <strong>Confidence intervals</strong>.</li>
+</ol>
+<div id="fig-ch11-output" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP Linear Regression panel with Return_Intention in Dependent Variable and Satisfaction in Covariates, and Confidence intervals and Model fit ticked. The output has three tables. Model Summary: model M1 has R = 0.656, R squared = 0.431, adjusted R squared = 0.428, RMSE = 0.801. ANOVA: Regression sum of squares 96.153, df 1, mean square 96.153, F = 149.858, p < .001. Residual sum of squares 127.042, df 198, mean square 0.642. Total 223.195, df 199. Coefficients: model M1 intercept 0.075, standard error 0.298, t = 0.251, p = .802. Satisfaction 0.939, standard error 0.077, standardised 0.656, t = 12.242, p < .001, 95% confidence interval 0.788 to 1.090.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch11-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/screenshots/ch11/ch11-jasp-02-regression-output.png" class="img-fluid figure-img" alt="The JASP Linear Regression panel with Return_Intention in Dependent Variable and Satisfaction in Covariates, and Confidence intervals and Model fit ticked. The output has three tables. Model Summary: model M1 has R = 0.656, R squared = 0.431, adjusted R squared = 0.428, RMSE = 0.801. ANOVA: Regression sum of squares 96.153, df 1, mean square 96.153, F = 149.858, p < .001. Residual sum of squares 127.042, df 198, mean square 0.642. Total 223.195, df 199. Coefficients: model M1 intercept 0.075, standard error 0.298, t = 0.251, p = .802. Satisfaction 0.939, standard error 0.077, standardised 0.656, t = 12.242, p < .001, 95% confidence interval 0.788 to 1.090.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch11-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.4: The Linear Regression panel and its output for Return_Intention on Satisfaction
+</figcaption>
+</figure>
+</div>
+<p>JASP prints two models in each table. M₀ has no predictor and predicts the mean intention, 3.655, for every customer. M₁ adds satisfaction, and every reading in this chapter comes from the M₁ rows.</p>
+<p>From the Coefficients table in <a href="#fig-ch11-output" class="quarto-xref">Figure&nbsp;<span>11.4</span></a>, the fitted line is:</p>
+<p><span class="math display">\[\text{predicted intention} = 0.075 + 0.939 \times \text{satisfaction}\]</span></p>
+<p>where 0.075 is the intercept, <span class="math inline">\(b_0\)</span>, and 0.939 the slope, <span class="math inline">\(b_1\)</span>, both read from the <em>Unstandardized</em> column. One more point of satisfaction goes with 0.94 more points of predicted intention. The line passes through the two means: <span class="math inline">\(0.075 + 0.939 \times 3.814 = 3.656\)</span>, against a mean intention of 3.655.</p>
+</section>
+<section id="sec-r-squared" class="level2">
+<h2 class="anchored" data-anchor-id="sec-r-squared">R²: the share of variation explained</h2>
+<p>Customers differ in their intention to return. The <strong>coefficient of determination</strong>, R², is the share of those differences that the line explains:</p>
+<p><span class="math display">\[R^2 = \frac{SS_{\text{regression}}}{SS_{\text{total}}}\]</span></p>
+<p>where <span class="math inline">\(SS_{\text{total}}\)</span> is the total sum of squared distances of each customer’s outcome from the mean outcome, and <span class="math inline">\(SS_{\text{regression}}\)</span> is the part of that total that the line explains. R² runs from 0, where the line explains none of the variation, to 1, where every point sits on the line. With one predictor, R² is the square of Pearson’s r.</p>
+<p>The ANOVA table tests the whole model with the <strong>F-ratio</strong>, the explained variation against the unexplained, each divided by its degrees of freedom:</p>
+<p><span class="math display">\[F = \frac{MS_{\text{regression}}}{MS_{\text{residual}}}\]</span></p>
+<p>where <span class="math inline">\(MS_{\text{regression}}\)</span> is the regression sum of squares divided by its degrees of freedom, 1 for one predictor, and <span class="math inline">\(MS_{\text{residual}}\)</span> is the residual sum of squares divided by <span class="math inline">\(n - 2\)</span>, with <span class="math inline">\(n\)</span> the number of customers. The line estimates two numbers from the data, the intercept and the slope, so the residual degrees of freedom are <span class="math inline">\(n - 2\)</span>. When the predictor carries no information, F sits near 1.</p>
+<div class="worked-example">
+<p><span class="we-label">Worked example 11.3</span></p>
+<section id="how-much-of-intention-does-satisfaction-explain" class="level3">
+<h3 class="anchored" data-anchor-id="how-much-of-intention-does-satisfaction-explain">How much of intention does satisfaction explain?</h3>
+<div class="we-problem">
+<p>Use the Model Summary and ANOVA tables in <a href="#fig-ch11-output" class="quarto-xref">Figure&nbsp;<span>11.4</span></a>.</p>
+<p>Calculate R² from the sums of squares, check it against r, calculate F, and interpret R² for the events manager.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, R²:</strong> <span class="math inline">\(96.153 \div 223.195 = 0.431\)</span>.</p>
+<p><strong>Step 2, the check against r:</strong> R is 0.656, the same as Pearson’s r, and <span class="math inline">\(0.656 \times 0.656 = 0.430\)</span>, which matches 0.431 to rounding.</p>
+<p><strong>Step 3, F:</strong> <span class="math inline">\(MS_{\text{residual}} = 127.042 \div 198 = 0.6416\)</span>, so <span class="math inline">\(F = 96.153 \div 0.6416 = 149.86\)</span>, on 1 and 198 degrees of freedom. JASP prints 149.858 with <span class="math inline">\(p &lt; .001\)</span>, so the line predicts intention better than the mean, 3.655, which is model M₀.</p>
+<p><strong>Step 4, the reading:</strong> satisfaction explains 43% of the differences in intention to return, and other factors for the remaining 57%. For the manager, satisfaction does not explain the other 57%, so other factors need study too.</p>
+<p>Adjusted R², 0.428, corrects R² for the number of predictors. With one predictor and 200 customers the two are close. RMSE, 0.801, is the typical distance between a customer’s answer and the line, in points of intention.</p>
+</div>
+</section>
+</div>
+</section>
+<section id="sec-slope-test" class="level2">
+<h2 class="anchored" data-anchor-id="sec-slope-test">Testing the slope</h2>
+<p>A slope of 0 is a flat line, which gives every customer the same prediction. The t-test of the slope judges whether the population slope differs from 0. We state the hypotheses first:</p>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: <span class="math inline">\(\beta_1 = 0\)</span>, the population slope is zero</li>
+<li><span class="math inline">\(H_1\)</span>: <span class="math inline">\(\beta_1 \neq 0\)</span>, the population slope differs from zero</li>
+</ul>
+<p>where <span class="math inline">\(\beta_1\)</span> is the slope of the line in the population of customers, and <span class="math inline">\(b_1\)</span> is our estimate of it from the sample. The test statistic is:</p>
+<p><span class="math display">\[t = \frac{b_1}{SE_{b_1}}\]</span></p>
+<p>where <span class="math inline">\(SE_{b_1}\)</span> is the <strong>standard error</strong> of the slope, the amount by which <span class="math inline">\(b_1\)</span> would vary from one sample of 200 customers to another, and <span class="math inline">\(t\)</span> has <span class="math inline">\(n - 2\)</span> degrees of freedom. When <span class="math inline">\(p\)</span> is below .05 we reject <span class="math inline">\(H_0\)</span>, and the sign of <span class="math inline">\(b_1\)</span> gives the direction. The 95% confidence interval for the slope gives the plausible range for <span class="math inline">\(\beta_1\)</span>. An interval that excludes 0 goes with <span class="math inline">\(p\)</span> below .05.</p>
+<p>With one predictor, F tests the same question as the t-test of the slope, and <span class="math inline">\(F = t^2\)</span>.</p>
+<div class="worked-example">
+<p><span class="we-label">Worked example 11.4</span></p>
+<section id="does-satisfaction-predict-intention-to-return" class="level3">
+<h3 class="anchored" data-anchor-id="does-satisfaction-predict-intention-to-return">Does satisfaction predict intention to return?</h3>
+<div class="we-problem">
+<p>Use the Coefficients table in <a href="#fig-ch11-output" class="quarto-xref">Figure&nbsp;<span>11.4</span></a>.</p>
+<p>Calculate t for the slope, decide on <span class="math inline">\(H_0\)</span> at <span class="math inline">\(\alpha = .05\)</span>, interpret the confidence interval, and report the result in APA style and for the manager.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, t:</strong> <span class="math inline">\(0.939 \div 0.077 = 12.19\)</span>. JASP prints 12.242, because it divides the unrounded figures. The degrees of freedom are <span class="math inline">\(200 - 2 = 198\)</span>.</p>
+<p><strong>Step 2, the decision:</strong> <span class="math inline">\(p &lt; .001\)</span> is below .05, so we reject <span class="math inline">\(H_0\)</span>. Satisfaction predicts intention to return, and the positive slope gives the direction.</p>
+<p><strong>Step 3, the interval:</strong> the 95% confidence interval runs from 0.788 to 1.090. The interval does not include 0.</p>
+<p><strong>Step 4, the check:</strong> <span class="math inline">\(12.242^2 = 149.87\)</span>, which matches F to rounding.</p>
+<p><strong>In APA style:</strong> Satisfaction predicted intention to return, <span class="math inline">\(b = 0.94\)</span>, 95% CI [0.79, 1.09], <span class="math inline">\(t(198) = 12.24\)</span>, <span class="math inline">\(p &lt; .001\)</span>, and explained 43% of its variation, <span class="math inline">\(R^2 = .43\)</span>, <span class="math inline">\(F(1, 198) = 149.86\)</span>, <span class="math inline">\(p &lt; .001\)</span>.</p>
+<p><strong>For the manager:</strong> a customer one point more satisfied states an intention to return almost a full point higher. Satisfaction explains 43% of the differences in intention.</p>
+<p>The intercept row’s <span class="math inline">\(p = .802\)</span> tests whether the intercept is 0 and plays no part in the decision.</p>
+</div>
+</section>
+</div>
+<p>APA reports write the slope <span class="math inline">\(b_1\)</span> as <span class="math inline">\(b\)</span>. Two further APA rules apply. <span class="math inline">\(b\)</span> keeps its zero before the point, since a slope can exceed 1, and <span class="math inline">\(R^2\)</span> drops it, since it can reach 1 at most.</p>
+</section>
+<section id="sec-prediction" class="level2">
+<h2 class="anchored" data-anchor-id="sec-prediction">Predictions and residuals</h2>
+<p>We calculate a prediction by putting a predictor value into the fitted line. Real customers vary around the prediction, and the <strong>residual</strong> measures by how much:</p>
+<p><span class="math display">\[e = y - \hat{y}\]</span></p>
+<p>where <span class="math inline">\(e\)</span> is the residual, the error of worked example 11.1, <span class="math inline">\(y\)</span> is a customer’s observed outcome and <span class="math inline">\(\hat{y}\)</span> is the outcome the line predicts for them. A positive residual places the customer above the line, and a negative one below it.</p>
+<div class="worked-example">
+<p><span class="we-label">Worked example 11.5</span></p>
+<section id="planning-for-customers-at-satisfaction-4" class="level3">
+<h3 class="anchored" data-anchor-id="planning-for-customers-at-satisfaction-4">Planning for customers at satisfaction 4</h3>
+<div class="we-problem">
+<p>The events team wants a prediction for customers who rate satisfaction 4. The fitted line gives predicted intention as <span class="math inline">\(0.075 + 0.939 \times \text{satisfaction}\)</span> for every customer.</p>
+<ol type="1">
+<li>Calculate the predicted intention at satisfaction 3, 4 and 5.</li>
+<li>Calculate the residuals for customer 1 (satisfaction 3.72, intention 4) and customer 126 (satisfaction 4.05, intention 1).</li>
+</ol>
+</div>
+<div class="we-solution">
+<p><strong>Part 1, the predictions:</strong></p>
+<div id="tbl-predictions" class="tbl-calc quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-predictions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.6: Predicted intention at three satisfaction levels, as 0.075 plus the product
+</figcaption>
+<div aria-describedby="tbl-predictions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-calc caption-top table">
+<thead>
+<tr class="header">
+<th>Satisfaction</th>
+<th>0.939 × satisfaction</th>
+<th>Predicted intention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>2.817</td>
+<td>2.89</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>3.756</td>
+<td>3.83</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>4.695</td>
+<td>4.77</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The three predictions rise by 0.94 each, the slope. The events team can plan for a predicted intention of 3.83 from a customer at satisfaction 4.</p>
+<p><strong>Part 2, the residuals:</strong> customer 1 is predicted at <span class="math inline">\(0.075 + 0.939 \times 3.72 = 3.57\)</span>, so the residual is <span class="math inline">\(4 - 3.57 = +0.43\)</span>, above the line. Customer 126 is predicted at <span class="math inline">\(0.075 + 0.939 \times 4.05 = 3.88\)</span>, so the residual is <span class="math inline">\(1 - 3.88 = -2.88\)</span>, the largest in the file. Customer 126 has a satisfaction of 4.05 and the lowest stated intention to return. A follow-up call would find the reason, such as price, distance or a one-off event.</p>
+</div>
+</section>
+</div>
+<div id="tryit-11-4" class="callout callout-style-default callout-tip callout-titled" title="Try It 11.4: Predictions from the fitted line">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 11.4: Predictions from the fitted line
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Using predicted intention <span class="math inline">\(= 0.075 + 0.939 \times\)</span> satisfaction, calculate the predicted intention at satisfaction 2.5, 3.5 and 4.5, to 2 decimal places. Which of these customers should the events team follow up first, and why?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>At 2.5: <span class="math inline">\(0.939 \times 2.5 = 2.348\)</span>, and <span class="math inline">\(0.075 + 2.348 = 2.42\)</span>.</li>
+<li>At 3.5: <span class="math inline">\(0.939 \times 3.5 = 3.287\)</span>, and <span class="math inline">\(0.075 + 3.287 = 3.36\)</span>.</li>
+<li>At 4.5: <span class="math inline">\(0.939 \times 4.5 = 4.226\)</span>, and <span class="math inline">\(0.075 + 4.226 = 4.30\)</span>.</li>
+</ul>
+<p>Customers at 2.5 are predicted at 2.42, below the neutral point of 3, so they are the ones to contact after the event. Each extra point of satisfaction adds 0.94 to the prediction.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-regression-checks" class="level2">
+<h2 class="anchored" data-anchor-id="sec-regression-checks">Checking the model</h2>
+<p>We check four conditions before we rely on the line:</p>
+<ol type="1">
+<li><strong>Straight line:</strong> the points on the scatterplot do not form a curve.</li>
+<li><strong>Independent customers:</strong> one response per customer, which comes from how the data were collected.</li>
+<li><strong>Equal spread:</strong> the residuals do not widen into a funnel shape.</li>
+<li><strong>Outliers:</strong> no single customer changes the line by much.</li>
+</ol>
+<p>The scatterplot covers the first check, the design of the survey the second, and the residual plot the third and fourth. In the Linear Regression panel, open <em>Plots</em> and tick <strong>Residuals vs. predicted</strong>. Tick <strong>Marginal effects plots</strong> to draw the fitted line itself.</p>
+<div id="fig-ch11-residuals" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP Linear Regression panel with the Plots section open, Residuals vs. predicted and Marginal effects plots ticked. The first plot shows residuals from minus 3 to 2 against predicted values from 1.5 to 5, with a red line at zero. The points form parallel diagonal stripes falling from left to right, spread above and below the zero line, and the lowest point sits near minus 2.9 at a predicted value just under 4. The second plot shows the fitted line rising from about 1.6 at satisfaction 1.6 to about 4.8 at satisfaction 5, with tick marks along the horizontal axis where the 200 customers sit, between 1.58 and 5.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch11-residuals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/screenshots/ch11/ch11-jasp-03-residual-and-line-plots.png" class="img-fluid figure-img" alt="The JASP Linear Regression panel with the Plots section open, Residuals vs. predicted and Marginal effects plots ticked. The first plot shows residuals from minus 3 to 2 against predicted values from 1.5 to 5, with a red line at zero. The points form parallel diagonal stripes falling from left to right, spread above and below the zero line, and the lowest point sits near minus 2.9 at a predicted value just under 4. The second plot shows the fitted line rising from about 1.6 at satisfaction 1.6 to about 4.8 at satisfaction 5, with tick marks along the horizontal axis where the 200 customers sit, between 1.58 and 5.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch11-residuals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.5: The residual plot and the marginal effects plot for Return_Intention on Satisfaction
+</figcaption>
+</figure>
+</div>
+<p>The marginal effects plot in <a href="#fig-ch11-residuals" class="quarto-xref">Figure&nbsp;<span>11.5</span></a> marks where the 200 customers sit along the horizontal axis, from 1.58 to 5. We predict inside that range only. Satisfaction 0 and 7 lie outside the 1 to 5 scale, and the line has no data there. The intercept, 0.075, is the prediction at satisfaction 0, so it has no meaning for a customer.</p>
+<div id="tryit-11-5" class="callout callout-style-default callout-tip callout-titled" title="Try It 11.5: Judge the residual plot">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 11.5: Judge the residual plot
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Use the residual plot in <a href="#fig-ch11-residuals" class="quarto-xref">Figure&nbsp;<span>11.5</span></a>.</p>
+<ol type="1">
+<li>Describe the spread of the residuals around 0, and look for a curve or a funnel.</li>
+<li>Explain the diagonal stripes.</li>
+<li>Decide whether a straight-line model suits these data.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The residuals spread evenly above and below 0 across the whole range of predicted values, with no curve and no funnel. The lowest point, near −2.9, is customer 126, at −2.88.</li>
+<li>Intention takes only the five values 1 to 5. Along each stripe the answer is fixed, so the residual falls as the prediction rises. The stripes come from the five possible answers.</li>
+<li>The straight-line model suits these data. At the right edge, the 12 customers at satisfaction 5 are predicted at 4.77, so their residuals are 0.23 or below, and the outcome’s ceiling of 5 bounds them. That is the cost of treating a five-point answer as quantitative.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-two-models" class="level2">
+<h2 class="anchored" data-anchor-id="sec-two-models">Two more models</h2>
+<p>Each customer also rated satisfaction before and after the event. The manager asks whether the score after the event can be predicted from the score before it.</p>
+<div class="worked-example">
+<p><span class="we-label">Worked example 11.6</span></p>
+<section id="satisfaction-before-and-after-the-event" class="level3">
+<h3 class="anchored" data-anchor-id="satisfaction-before-and-after-the-event">Satisfaction before and after the event</h3>
+<div class="we-problem">
+<p>Fit a Linear Regression with <code>Satisfaction_Post</code> in <em>Dependent Variable</em> and <code>Satisfaction_Pre</code> in <em>Covariates</em>. The output is in <a href="#fig-ch11-post-pre" class="quarto-xref">Figure&nbsp;<span>11.6</span></a>.</p>
+<p>Write the fitted line, calculate the prediction for a customer who rates 3 before the event, and decide on <span class="math inline">\(H_0\)</span> for the slope.</p>
+</div>
+<div class="we-solution">
+<div id="fig-ch11-post-pre" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP Linear Regression panel with Satisfaction_Post in Dependent Variable and Satisfaction_Pre in Covariates. Model Summary: model M1 has R = 0.880, R squared = 0.774, adjusted R squared = 0.773, RMSE = 0.363. ANOVA: Regression sum of squares 89.197, df 1, F = 677.594, p < .001. Residual 26.064, df 198. Coefficients: model M1 intercept 0.869, standard error 0.128. Satisfaction_Pre 0.867, standard error 0.033, standardised 0.880, t = 26.031, p < .001.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch11-post-pre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/screenshots/ch11/ch11-jasp-04-post-on-pre.png" class="img-fluid figure-img" alt="The JASP Linear Regression panel with Satisfaction_Post in Dependent Variable and Satisfaction_Pre in Covariates. Model Summary: model M1 has R = 0.880, R squared = 0.774, adjusted R squared = 0.773, RMSE = 0.363. ANOVA: Regression sum of squares 89.197, df 1, F = 677.594, p < .001. Residual 26.064, df 198. Coefficients: model M1 intercept 0.869, standard error 0.128. Satisfaction_Pre 0.867, standard error 0.033, standardised 0.880, t = 26.031, p < .001.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch11-post-pre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.6: Satisfaction after the event regressed on satisfaction before it
+</figcaption>
+</figure>
+</div>
+<p><strong>The fitted line:</strong> predicted satisfaction after <span class="math inline">\(= 0.869 + 0.867 \times\)</span> satisfaction before. One more point before the event goes with 0.87 more points after it.</p>
+<p><strong>The prediction:</strong> <span class="math inline">\(0.869 + 0.867 \times 3\)</span>, which is <span class="math inline">\(0.869 + 2.601 = 3.47\)</span>. Scores before the event run from 1.53 to 5, so 3 lies inside the observed range. A customer who arrives at 3 is predicted to leave about half a point more satisfied.</p>
+<p><strong>The decision:</strong> <span class="math inline">\(p &lt; .001\)</span> is below .05, so we reject <span class="math inline">\(H_0\)</span>: <span class="math inline">\(b = 0.87\)</span>, <span class="math inline">\(t(198) = 26.03\)</span>, <span class="math inline">\(p &lt; .001\)</span>, <span class="math inline">\(R^2 = .77\)</span>, <span class="math inline">\(F(1, 198) = 677.59\)</span>. The score before the event explains 77% of the differences after it, well above the 43% for intention to return. The same customers measured twice on the same scale give a close fit.</p>
+</div>
+</section>
+</div>
+<div id="tryit-11-6" class="callout callout-style-default callout-tip callout-titled" title="Try It 11.6: Waiting time and satisfaction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 11.6: Waiting time and satisfaction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The operations manager believes long queues lower satisfaction. Waiting times run from 12 to 90 minutes. Fit a Linear Regression with <code>Satisfaction</code> in <em>Dependent Variable</em> and <code>Waiting_Time_Mins</code> in <em>Covariates</em>.</p>
+<ol type="1">
+<li>JASP prints the slope as <span class="math inline">\(-9.965 \times 10^{-4}\)</span>. Write it as a decimal and calculate the change in predicted satisfaction for 30 more minutes of waiting.</li>
+<li>Read <span class="math inline">\(p\)</span> and decide on <span class="math inline">\(H_0\)</span> for the slope.</li>
+<li>R² is .000. State what the manager takes from this model.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(\times 10^{-4}\)</span> moves the point four places to the left: <span class="math inline">\(-9.965 \times 10^{-4} = -0.000997\)</span>, about −0.001 points per minute. For 30 more minutes, <span class="math inline">\(30 \times -0.000997 = -0.03\)</span> points.</li>
+<li><span class="math inline">\(p = .822\)</span> is above .05, so we retain the null hypothesis: the evidence that waiting time predicts satisfaction is insufficient at <span class="math inline">\(\alpha = .05\)</span>, <span class="math inline">\(b = -0.001\)</span>, <span class="math inline">\(t(198) = -0.23\)</span>, <span class="math inline">\(p = .822\)</span>.</li>
+<li>Waiting time explains 0% of the differences in satisfaction, <span class="math inline">\(R^2 = .00\)</span>, <span class="math inline">\(F(1, 198) = 0.05\)</span>. In these 200 customers the line is flat, so waiting time gives no useful prediction of satisfaction. A case for spending on queues would need other evidence, such as a trial of shorter queues at some events.</li>
+</ol>
+</div>
+</div>
+</div>
+<div id="tryit-11-7" class="callout callout-style-default callout-tip callout-titled" title="Try It 11.7: Age and spending">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 11.7: Age and spending
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>Spending</code> is each customer’s estimated spending amount, and <code>Age</code> runs from 22 to 52. JASP gives the fitted line predicted spending <span class="math inline">\(= 427.319 + 2.216 \times\)</span> age, with <span class="math inline">\(t(198) = 0.89\)</span>, <span class="math inline">\(p = .372\)</span>, <span class="math inline">\(R^2 = .004\)</span> and <span class="math inline">\(F(1, 198) = 0.80\)</span>.</p>
+<ol type="1">
+<li>Calculate the predicted spending at age 30 and at age 50.</li>
+<li>Decide on <span class="math inline">\(H_0\)</span> for the slope, and write one APA sentence and one sentence for the manager.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>At 30: <span class="math inline">\(427.319 + 2.216 \times 30 = 427.319 + 66.48 = 493.80\)</span>. At 50: <span class="math inline">\(427.319 + 2.216 \times 50 = 427.319 + 110.80 = 538.12\)</span>. Both ages lie inside the observed range.</li>
+<li><span class="math inline">\(p = .372\)</span> is above .05, so we retain the null hypothesis. In APA style: Age did not significantly predict spending, <span class="math inline">\(b = 2.22\)</span>, <span class="math inline">\(t(198) = 0.89\)</span>, <span class="math inline">\(p = .372\)</span>, <span class="math inline">\(R^2 = .00\)</span>. For the manager: the evidence that spending changes with age is insufficient at <span class="math inline">\(\alpha = .05\)</span>, and age explains under 1% of the differences in spending, so the two predictions in part 1 are a poor basis for an age-targeted offer.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-regression-cause" class="level2">
+<h2 class="anchored" data-anchor-id="sec-regression-cause">Regression and cause</h2>
+<p>A slope compares different customers at one point in time. Customers with higher satisfaction state a higher intention to return, and the slope of 0.94 measures that difference. A promise that raising satisfaction by one point will raise intention by 0.94 needs a different design: a trial of an improved service at some events, compared with events that keep the current one. Intention to return is also a stated intention. Repeat bookings are a separate measure, and this file holds none.</p>
+<p>Three further limits apply to a simple linear regression:</p>
+<ul>
+<li>It fits a straight line. A curved pattern in the scatterplot needs another model.</li>
+<li>A prediction holds inside the observed range of the predictor only.</li>
+<li>One typing error can move the line a long way, so the screening log comes first.</li>
+</ul>
+</section>
+<section id="section-summary" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-summary">Section summary</h2>
+<p>Simple linear regression fits the line <span class="math inline">\(\hat{y} = b_0 + b_1 x\)</span>, which predicts an outcome from one predictor by least squares. We screen the file in a spreadsheet first, with formulas for missing values, range, coding, duplicates and extreme values, and we keep valid extreme scores and log them. In the teaching dataset the fitted line is predicted intention <span class="math inline">\(= 0.075 + 0.939 \times\)</span> satisfaction. The slope says that one more point of satisfaction goes with 0.94 more points of stated intention, and R² = .43 says that satisfaction explains 43% of the differences in intention. The t-test of the slope, <span class="math inline">\(t(198) = 12.24\)</span>, <span class="math inline">\(p &lt; .001\)</span>, rejects a flat line, and the F-test of the model agrees, <span class="math inline">\(F(1, 198) = 149.86\)</span>. We calculate predictions inside the observed range, read residuals as observed minus predicted, and judge the straight-line model from its residual plot. A slope helps us to predict, and a trial is needed to show cause.</p>
+</section>
+<section id="references-and-further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references-and-further-reading">References and further reading</h2>
+<p>Galton, F. (1886). Regression towards mediocrity in hereditary stature. <em>The Journal of the Anthropological Institute of Great Britain and Ireland, 15</em>, 246-263. <a href="https://doi.org/10.2307/2841583" class="uri">https://doi.org/10.2307/2841583</a></p>
+<p>Holmes, A., Illowsky, B., &amp; Dean, S. (2023). <em>Introductory business statistics 2e</em>. OpenStax. <a href="https://openstax.org/details/books/introductory-business-statistics-2e" class="uri">https://openstax.org/details/books/introductory-business-statistics-2e</a></p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mohammedalisharafuddin\.github\.io\/dmm-textbook");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../weeks/week10.html" class="pagination-link" aria-label="Chi-squared: goodness of fit and association">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Chi-squared: goodness of fit and association</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../weeks/week12.html" class="pagination-link" aria-label="Data preparation for factor modelling">
+        <span class="nav-page-text"><span class="chapter-title">Data preparation for factor modelling</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
