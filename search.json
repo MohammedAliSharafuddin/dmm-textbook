@@ -3144,13 +3144,83 @@
     ]
   },
   {
+    "objectID": "revision-question-bank.html",
+    "href": "revision-question-bank.html",
+    "title": "Revision Question Bank",
+    "section": "",
+    "text": "Revision Question Bank\nReleased so far: 6 of 10 practice notes and 0 of 6 decision questions. More practice notes and the Section B decision questions are added on 16 December and 23 December.",
+    "crumbs": [
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
+    ]
+  },
+  {
+    "objectID": "revision-question-bank.html#practice-note-1.-order-dispatch-times-descriptive-statistics",
+    "href": "revision-question-bank.html#practice-note-1.-order-dispatch-times-descriptive-statistics",
+    "title": "Revision Question Bank",
+    "section": "Practice note 1. Order dispatch times (descriptive statistics)",
+    "text": "Practice note 1. Order dispatch times (descriptive statistics)\nAn online fashion store promises that a typical order leaves the warehouse within 24 hours. The operations manager recorded the dispatch time of 150 orders over a month and ran descriptive statistics in JASP.\nResults: n = 150, mean = 31.0 hours, median = 20.0 hours, standard deviation = 22.4 hours, skewness = 1.8, minimum = 2 hours, maximum = 140 hours.\n21 orders took more than 72 hours to leave. 17 of these 21 were placed on Friday evening or at the weekend.\nManager’s note:\n\n\nThe dispatch times are ________ skewed, so the typical time is best reported with the ________.\n\n\nJudged by the typical time, the store ________ its 24-hour promise.\n\n\nThe mean sits well above the median because ________.\n\n\nThe problem the manager should target is ________.\n\n\nOne decision for next month is ________, because ________.\n\n\n\n\n\n\n\n\nTipModel answer\n\n\n\n\n\n\n\nPositively skewed. Median (20 hours).\n\n\nMeets the promise: the typical order leaves in 20 hours.\n\n\nA small number of very slow orders (up to 140 hours) pull the mean up.\n\n\nThe slow orders placed on Friday evening and at the weekend (17 of the 21 over 72 hours).\n\n\nFor example, a weekend packing shift or a later Friday cut-off message, because most slow orders fall at the weekend.",
+    "crumbs": [
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
+    ]
+  },
+  {
+    "objectID": "revision-question-bank.html#practice-note-2.-status-meeting-slots-the-normal-distribution",
+    "href": "revision-question-bank.html#practice-note-2.-status-meeting-slots-the-normal-distribution",
+    "title": "Revision Question Bank",
+    "section": "Practice note 2. Status meeting slots (the normal distribution)",
+    "text": "Practice note 2. Status meeting slots (the normal distribution)\nA project office books status meetings in 60-minute slots. Meeting lengths follow a normal distribution with a mean of 50 minutes and a standard deviation of 6 minutes. JASP gives the following.\nP(meeting longer than 60 minutes) = 0.048 (z = 1.67). The Q-Q plot points lie close to the line.\nWith 65-minute slots, P(meeting longer than 65 minutes) = 0.006 (z = 2.50).\nManager’s note:\n\n\nA normal model is fair here because ________.\n\n\nIn a month with 40 meetings, the manager should expect about ________ to overrun a 60-minute slot.\n\n\nMoving to 65-minute slots would ________, at the cost of ________.\n\n\nA cheaper option than longer slots is ________.\n\n\nMy recommendation is ________, because ________.\n\n\n\n\n\n\n\n\nTipModel answer\n\n\n\n\n\n\n\nThe Q-Q plot points lie close to the line.\n\n\nAbout 2 (0.048 × 40).\n\n\nCut overruns to about 0 in 40, at the cost of fewer meetings per room and manager each day.\n\n\nKeep 60-minute slots with a fixed agenda and a time-keeper.\n\n\nAny choice backed by the overrun figures and the cost of longer slots.",
+    "crumbs": [
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
+    ]
+  },
+  {
+    "objectID": "revision-question-bank.html#practice-note-3.-cabin-cleanliness-against-the-airline-target-one-sample-t-test",
+    "href": "revision-question-bank.html#practice-note-3.-cabin-cleanliness-against-the-airline-target-one-sample-t-test",
+    "title": "Revision Question Bank",
+    "section": "Practice note 3. Cabin cleanliness against the airline target (one-sample t-test)",
+    "text": "Practice note 3. Cabin cleanliness against the airline target (one-sample t-test)\nAn airline sets a target of 4.5 for cabin cleanliness on a 1 to 5 scale. The quality manager surveyed 100 passengers on one route and ran a one-sample t-test against 4.5, treating the score as scale.\nResults: n = 100, mean = 4.40, standard deviation = 0.45, t(99) = −2.22, p = .029, mean difference = −0.10, 95% confidence interval of the mean [4.31, 4.49].\nManager’s note:\n\n\nThe null hypothesis states that the route’s mean cleanliness score ________ the target of 4.5.\n\n\nSince p is ________ .05, the manager should ________ the null hypothesis.\n\n\nIn plain words for the head of cabin services: ________.\n\n\nThe confidence interval matters for the decision because ________.\n\n\nBefore the next survey, the manager should ________.\n\n\n\n\n\n\n\n\nTipModel answer\n\n\n\n\n\n\n\nEquals.\n\n\nLess than. Reject.\n\n\nPassengers rate cleanliness on this route slightly below the target, so the route is missing it.\n\n\nEvery plausible value lies below 4.5 (up to 4.49), so the shortfall is real but small, and targeted fixes are enough.\n\n\nFind the cabin areas with the most complaints, for example toilets or seat pockets, fix the weakest and survey again.",
+    "crumbs": [
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
+    ]
+  },
+  {
+    "objectID": "revision-question-bank.html#practice-note-4.-triage-software-paired-t-test",
+    "href": "revision-question-bank.html#practice-note-4.-triage-software-paired-t-test",
+    "title": "Revision Question Bank",
+    "section": "Practice note 4. Triage software (paired t-test)",
+    "text": "Practice note 4. Triage software (paired t-test)\nA clinic introduced triage software. The manager compared each of 20 nurses’ average assessment time in the month before and the month after the change with a paired t-test.\nResults: before, mean 12.4 minutes. After, mean 11.1 minutes. Mean difference −1.3 minutes, standard deviation of the differences 2.6 minutes.\nt(19) = −2.24, p = .038, 95% confidence interval of the difference [−2.52, −0.08].\nManager’s note:\n\n\nA paired test suits this study because ________.\n\n\nSince p is ________ .05, the manager should ________ the null hypothesis of no change.\n\n\nIn business terms, the software ________.\n\n\nThe test alone cannot prove that the software caused the change, because ________.\n\n\nThe decision the manager should take is ________.\n\n\n\n\n\n\n\n\nTipModel answer\n\n\n\n\n\n\n\nThe same nurses are measured before and after.\n\n\nLess than. Reject.\n\n\nCut assessment time by about 1.3 minutes (between 0.08 and 2.52).\n\n\nThere was no comparison group, and other changes such as fewer patients or more experienced staff could explain it.\n\n\nKeep the software and roll it out to a second clinic with a comparison clinic, then compare.",
+    "crumbs": [
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
+    ]
+  },
+  {
+    "objectID": "revision-question-bank.html#practice-note-5.-supplier-reliability-mann-whitney-u-test",
+    "href": "revision-question-bank.html#practice-note-5.-supplier-reliability-mann-whitney-u-test",
+    "title": "Revision Question Bank",
+    "section": "Practice note 5. Supplier reliability (Mann-Whitney U test)",
+    "text": "Practice note 5. Supplier reliability (Mann-Whitney U test)\nA construction firm uses 2 suppliers (Supplier A and Supplier B). Project managers rate each supplier’s delivery reliability on a 1 to 7 scale. The procurement manager compared the 2 suppliers with a Mann-Whitney U test.\nResults: Supplier A, n = 24, median = 6. Supplier B, n = 26, median = 4.\nU = 160, z = −2.95, p = .003, effect size r = 0.42.\nManager’s note:\n\n\nThe Mann-Whitney U test suits these data because ________.\n\n\nWith p ________ .05, the manager concludes that ________.\n\n\nAn effect size of r = 0.42 tells the manager that the difference is ________.\n\n\nSupplier ________ should be given more orders than Supplier ________, because ________.\n\n\nOne practical step, and the measure that will show it worked next quarter, is ________.\n\n\n\n\n\n\n\n\nTipModel answer\n\n\n\n\n\n\n\nThe ratings are ordinal and the 2 suppliers are independent groups.\n\n\nBelow. Delivery reliability is rated differently for the 2 suppliers, higher for Supplier A.\n\n\nMedium, large enough to act on.\n\n\nA, B, because A has the higher median (6 against 4).\n\n\nFor example, set delivery targets in Supplier B’s contract and review them monthly. Measure: Supplier B’s median rating next quarter.",
+    "crumbs": [
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
+    ]
+  },
+  {
+    "objectID": "revision-question-bank.html#practice-note-6.-on-time-collection-by-ordering-method-chi-squared-test",
+    "href": "revision-question-bank.html#practice-note-6.-on-time-collection-by-ordering-method-chi-squared-test",
+    "title": "Revision Question Bank",
+    "section": "Practice note 6. On-time collection by ordering method (chi-squared test)",
+    "text": "Practice note 6. On-time collection by ordering method (chi-squared test)\nA pharmacy compared on-time collection of repeat prescriptions between patients who ordered in its app and patients who ordered at the counter. A chi-squared test of independence was run on 240 patients.\nApp: 90 of 120 patients collected on time (75%). Counter: 70 of 120 patients collected on time (58%).\nχ²(1, N = 240) = 7.50, p = .006, Cramér’s V = 0.18. Smallest expected count = 40.\nManager’s note:\n\n\nThe test can be relied on because ________.\n\n\nWith p ________ .05, the manager concludes that on-time collection ________ ordering method.\n\n\nA Cramér’s V of 0.18 shows that the association is ________.\n\n\nThe pharmacy’s decision is to ________.\n\n\nThis result does not show that the app causes on-time collection, because ________.\n\n\n\n\n\n\n\n\nTipModel answer\n\n\n\n\n\n\n\nEvery expected count is above 5 (smallest 40).\n\n\nBelow. Depends on (is associated with).\n\n\nSmall (small to moderate accepted).\n\n\nEncourage counter patients to use the app, for example with help at the counter.\n\n\nPatients who choose the app may be younger or more organised, which could explain both.",
+    "crumbs": [
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
+    ]
+  },
+  {
     "objectID": "lecture-slides.html",
     "href": "lecture-slides.html",
     "title": "Lecture slides",
     "section": "",
     "text": "Lecture slides\nEach chapter has a lecture deck and a tutorial deck. Two further decks, for sessions 1 and 2, cover the coursework report.",
     "crumbs": [
-      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
     ]
   },
   {
@@ -3160,7 +3230,7 @@
     "section": "Chapter 1: Data, measurement scales and descriptive statistics",
     "text": "Chapter 1: Data, measurement scales and descriptive statistics\n\n\n\nDeck\nCovers\n\n\n\n\nChapter 1 lecture\nCases and variables, population and sample, measurement scales, frequency tables, centre and spread, and a staffing decision\n\n\nChapter 1 tutorial\nThe variable audit, four outputs in JASP or PocketStat, three questions from your own output, and the manager summary\n\n\n\nChapter: 1.",
     "crumbs": [
-      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
     ]
   },
   {
@@ -3170,7 +3240,7 @@
     "section": "Chapters 9 and 10: Spearman’s rho and chi-squared tests",
     "text": "Chapters 9 and 10: Spearman’s rho and chi-squared tests\n\n\n\nDeck\nCovers\n\n\n\n\nChapters 9 and 10 slides\nSpearman’s rho for ranked data, the chi-squared goodness-of-fit test, the chi-squared test of association with Cramér’s V, and a self-checking practice table\n\n\n\nChapters: 9 and 10.",
     "crumbs": [
-      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
     ]
   },
   {
@@ -3180,7 +3250,17 @@
     "section": "Chapters 11 and 12: Simple linear regression and data preparation",
     "text": "Chapters 11 and 12: Simple linear regression and data preparation\n\n\n\nDeck\nCovers\n\n\n\n\nChapters 11 and 12 slides\nPredictor and outcome, screening a file in Google Sheets, the fitted line, R², F and the slope’s t-test in JASP, predictions and the residual plot\n\n\n\nChapters: 11 and 12.",
     "crumbs": [
-      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
+    ]
+  },
+  {
+    "objectID": "lecture-slides.html#chapter-13-exploratory-factor-analysis",
+    "href": "lecture-slides.html#chapter-13-exploratory-factor-analysis",
+    "title": "Lecture slides",
+    "section": "Chapter 13: Exploratory factor analysis",
+    "text": "Chapter 13: Exploratory factor analysis\n\n\n\nDeck\nCovers\n\n\n\n\nChapter 13 slides\nFactors and loadings, communality, eigenvalues and parallel analysis, KMO and Bartlett’s test, EFA or PCA, an exploratory factor analysis of 12 event survey items in JASP, and the report sentence",
+    "crumbs": [
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
     ]
   },
   {
@@ -3190,7 +3270,7 @@
     "section": "Coursework sessions",
     "text": "Coursework sessions\nEach coursework session has one slide deck. A deck opens with the session’s activities and ends with a recap. It is a summary of the chapters it draws on, so read the chapter for the full explanation, the worked examples and the Try It exercises.\nThe decks open in the browser. Press F for full screen and Esc for an overview of every slide. The live tools in some decks need an internet connection.\n\nSession 1: Methods for the coursework report\n\n\n\nDeck\nCovers\n\n\n\n\nSession 1 slides\nDescribing a sample, the independent samples t-test with Levene’s test and Cohen’s d, Pearson correlation with R² and the scatterplot, Porter’s Five Forces, and how to put a report together\n\n\n\nChapters: 2, 5, 6 and 9.\n\n\nSession 2: Tests for one and two groups\n\n\n\nDeck\nCovers\n\n\n\n\nSession 2 slides\nHow a report is marked, RBV and VRIO, the one-sample t-test, the Wilcoxon signed-rank test, the Mann-Whitney U test and the paired samples t-test\n\n\n\nChapters: 4 and 5.\nFurther decks are added as each session is taught.",
     "crumbs": [
-      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
     ]
   }
 ]

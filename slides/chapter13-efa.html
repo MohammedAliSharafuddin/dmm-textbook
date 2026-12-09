@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="chapter13-efa_files/libs/clipboard/clipboard.min.js"></script>
+<script src="chapter13-efa_files/libs/quarto-html/tabby.min.js"></script>
+<script src="chapter13-efa_files/libs/quarto-html/popper.min.js"></script>
+<script src="chapter13-efa_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="chapter13-efa_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="chapter13-efa_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="chapter13-efa_files/libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.24">
+
+  <meta name="author" content="Mohammed Ali Sharafuddin">
+  <title>Chapter 13: Exploratory Factor Analysis</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="chapter13-efa_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="chapter13-efa_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="chapter13-efa_files/libs/revealjs/dist/theme/quarto-0fde88a82f0356838740f155f1088782.css">
+  <link href="chapter13-efa_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="chapter13-efa_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="chapter13-efa_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="chapter13-efa_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="chapter13-efa_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="chapter13-efa_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <style>
+    .demo-box { border: 1px solid #cfcfcf; border-radius: 12px; padding: 14px 18px; background: #fafafa; }
+    .small-note { font-size: 0.8em; }
+    .nb { display:inline-block; width:1.35em; height:1.35em; line-height:1.35em; border-radius:50%;
+          background:#D9A441; color:#23415A; text-align:center; font-weight:700; margin-right:0.3em; font-size:0.85em; }
+    .nb.t { background:#2A7F7F; color:#fff; } .nb.g { background:#8A97A3; color:#fff; }
+    .shot { display:block; margin:0 auto; max-width:100%; max-height:450px; border:1px solid #cfcfcf; border-radius:8px; }
+    .reveal { font-size: 38px; }   /* week 1 standard (owner, 2026-11-20) */
+    .reveal table { font-size: 0.85em; }
+    .reveal .slides section div.callout { font-size: 1em; }   /* div matches Quarto's own 0.7em rule, which wins otherwise */
+    .reveal .slides section div.callout .callout-body-container { font-size: 1em; }
+    .reveal ul li, .reveal ol li { margin-bottom: 0.15em; }
+    /* Activity-card opener, as in the Digital Marketing decks */
+    .reveal .lp-grid { display:grid; gap:0.6rem; }
+    .reveal .lp-grid.lp-5 { grid-template-columns:repeat(5,1fr); margin:1rem auto 0; }
+    .reveal .lp-card { background:#fff; border:1px solid #d1d9e6; border-top:5px solid #0063b2; border-radius:4px;
+                       padding:0.6rem 0.7rem; font-size:0.62em; line-height:1.4; text-align:left; }
+    .reveal .lp-card p { margin:0 0 0.3em; }
+    .reveal .badge { display:inline-block; font-size:0.75em; font-weight:700; padding:0.1em 0.45em; border-radius:3px;
+                     text-transform:uppercase; letter-spacing:0.04em; }
+    .reveal .bg-discussion { background:#fcd34d; color:#78350f; } .reveal .bg-acquisition { background:#34d399; color:#064e3b; }
+    .reveal .bg-practice { background:#60a5fa; color:#1e3a8a; } .reveal .bg-assessment { background:#f87171; color:#7f1d1d; }
+    .reveal .bg-investigation { background:#22d3ee; color:#164e63; } .reveal .bg-production { background:#fb923c; color:#7c2d12; }
+    .reveal .act-num { display:inline-flex; align-items:center; justify-content:center; width:1.5em; height:1.5em; border-radius:50%;
+                       background:#0063b2; color:#fff; font-weight:800; font-size:0.8em; margin-right:0.25em; }
+    .reveal .act-time { font-size:0.85em; color:#555f70; font-weight:600; }
+    /* Chapter decks (2026-11-19): 4-card lecture grid, CLO and objective tags, module arc, title slide. */
+    .reveal .lp-grid.lp-4 { grid-template-columns:repeat(4,1fr); margin:1rem auto 0; }
+    .reveal .clo-tag { display:inline-block; margin-left:0.35em; padding:0.02em 0.45em; border-radius:0.7em;
+                       background:#2A7F7F; color:#fff; font-weight:700; font-size:0.62em; vertical-align:0.12em; white-space:nowrap; }
+    .reveal .obj-tag { display:inline-block; padding:0.05em 0.5em; border-radius:3px; background:#eef3f2;
+                       color:#1F3347; border-left:4px solid #2A7F7F; font-size:0.6em; font-weight:700; }
+    .reveal .arc { display:flex; gap:0.3rem; margin:0.6rem 0 1rem; }
+    .reveal .arc > div { flex:1; background:#f4f6f9; color:#23415A; border:2px solid #d1d9e6; border-radius:8px;
+                         padding:0.45em 0.3em; font-size:0.6em; line-height:1.3; text-align:center; }
+    .reveal .arc > div.here { background:#2A7F7F; color:#fff; border-color:#2A7F7F; font-weight:700; }
+    /* Text-only slides (SLIDE_STYLE.md section 2), added 2026-11-19 for session 2. */
+    .reveal .slides section.big > p, .reveal .slides section.big ul, .reveal .slides section.big ol { font-size: 1.2em; }
+    .reveal .slides section.big table { font-size: 1.1em; }
+    .reveal .slides section.big div.callout { font-size: 1.25em; }
+    .reveal .work-time { font-size:1.6em; font-weight:800; color:#2A7F7F; text-align:center; margin:0.2em 0; }
+    /* Phone scroll view: show every bullet at once in place of stepping through them. */
+    .reveal-scroll .reveal .fragment { opacity: 1 !important; visibility: inherit !important; transform: none !important; }
+  </style>
+  <script>
+    // Reveal's template blocks pinch-zoom (user-scalable=no). Students reading a
+    // deck on a phone need to zoom into tables and screenshots, so allow it.
+    document.addEventListener("DOMContentLoaded", function () {
+      var m = document.querySelector('meta[name="viewport"]');
+      if (m) m.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes");
+    });
+  </script>
+  <!-- slides/_chapter-style.html: chapter decks only (week*-slides.qmd), included after _session-style.html.
+       The chapter deck standard from slides/SLIDE_STYLE.md, approved by the owner on 2026-11-19 with the
+       chapter 1 decks. The session decks never include this file. -->
+  <style>
+    /* Title over the dark book cover, in the empty band at the top right. */
+    .reveal .slides section#title-slide { text-align:left; top:14px !important; }
+    .reveal #title-slide h1, .reveal #title-slide p, .reveal #title-slide .quarto-title-author-name { text-shadow:0 1px 3px rgba(0,0,0,0.6); }
+    .reveal #title-slide .title, .reveal #title-slide .subtitle,
+    .reveal #title-slide .quarto-title-author-name, .reveal #title-slide .quarto-title-affiliation { color:#fff; }
+    .reveal #title-slide .title { font-size:1.05em; line-height:1.15; margin:0 0 0.15em 49%; }
+    .reveal #title-slide .subtitle { font-size:0.62em; margin:0 0 0.1em 49%; color:#D9E8F5; }
+    .reveal #title-slide .quarto-title-author-name { font-size:0.55em; }
+    .reveal #title-slide .quarto-title-authors { margin-left:48%; justify-content:flex-start; }
+
+    /* Type sizes. */
+    .reveal { font-size: 38px; }
+    .reveal .lp-card { font-size: 0.72em; }
+    .reveal table { font-size: 0.85em; }
+    .reveal .slides section .callout { font-size: 1em; }
+    .reveal .slides section .callout .callout-body-container { font-size: 1em; }
+    .reveal .obj-tag { font-size: 0.55em; }
+    .reveal pre { font-size: 0.8em; }
+
+    /* Module arc: the current block is three times wider than the others. */
+    .reveal .arc { align-items: stretch; margin-top: 0; }
+    .reveal .arc > div { font-size: 0.55em; display: flex; align-items: center; justify-content: center; }
+    .reveal .arc > div.here { flex: 3; font-size: 1.1em; padding: 0.6em 0.4em; }
+
+    /* Text-only slides (class big): larger body text to fill the slide. Headings unchanged. */
+    .reveal .slides section.big > p, .reveal .slides section.big ul, .reveal .slides section.big ol { font-size: 1.2em; }
+    .reveal .slides section.big table { font-size: 1.1em; }
+    .reveal .slides section.big .callout { font-size: 1.25em; }
+    .reveal .slides section.big > p .obj-tag { font-size: 0.5em; }
+  </style>
+  <!-- slides/_answer-fields.html
+       Interactive practice for the class decks, used on the public deck by students on their own
+       laptop or phone (owner, 2026-11-20).
+       1. Every "Your answer:" callout: each ____ blank becomes a text field, a "Managerial decision"
+          box is added (unless the template already asks for the manager), and a Copy answer button
+          puts the filled-in write-up on the clipboard for a Word file or a Moodle forum post.
+          A callout holding ::: {.af-key answers="a | b/c | d"} gets a Check button: answers follow
+          the order of the blanks, "/" separates accepted alternatives, and data-unordered="0,1"
+          accepts those blanks in either order. A callout holding ::: {.af-model} gets a Sample
+          decision button that shows or hides it (added 2026-11-25). label="Sample answer" on the
+          .af-model renames that button (2026-12-02).
+       2. Every .check-table: inputs carry data-a (answer), data-tol (tolerance) and data-abs (sign
+          ignored), and a select is right when its value equals data-a. Check marks cells green or
+          red, Clear empties them, Copy copies the table as text. An optional
+          .ct-show button fills in the answers (data-show, or data-a) (2026-12-02).
+       Entries are kept in the browser (localStorage) so a reload keeps them. -->
+  <style>
+    .reveal .af-key { display: none; }
+    .reveal .af-model { display: none; position: absolute; left: 0; right: 0; top: 0; z-index: 30;
+      padding: 0.4em 0.7em; font-size: 0.62em; text-align: left; cursor: pointer;
+      border-left: 6px solid #2A7F7F; background: #eef6f5; box-shadow: 0 3px 10px rgba(0,0,0,0.18); }
+    .reveal .af-model.af-show { display: block; }
+    .reveal .af-model.af-inline { position: static; box-shadow: none; margin-top: 0.3em; }
+    .reveal .af-model p { margin: 0; }
+    .reveal .af-blank.ct-ok { background: #e3f2f1; border-bottom-color: #2A7F7F; }
+    .reveal .af-blank.ct-no { background: #fbeaea; border-bottom-color: #b03a2e; }
+    .reveal .check-table select { font: inherit; font-size: 0.85em; padding: 0.05em 0.2em;
+      border: 2px solid #9aa6b2; border-radius: 6px; background: #fff; width: 100%; box-sizing: border-box; }
+    .reveal .check-table select.ct-ok { border-color: #2A7F7F; background: #e3f2f1; }
+    .reveal .check-table select.ct-no { border-color: #b03a2e; background: #fbeaea; }
+    .reveal .check-table input.ct-num { width: 2.4em; }
+    .reveal .check-table td.ct-left { text-align: left; }
+    .reveal .af-blank { font: inherit; width: 5em; padding: 0 0.2em; margin: 0 0.1em; text-align: center;
+      border: 0; border-bottom: 2px solid #23415A; background: #f3f6f9; border-radius: 4px 4px 0 0; }
+    .reveal .af-blank:focus, .reveal .af-manager:focus, .reveal .check-table input:focus { outline: 3px solid #D9A441; }
+    .reveal .af-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em; margin-top: 0.3em; font-size: 0.72em; }
+    .reveal .af-row label { font-family: Inter, sans-serif; font-weight: 600; color: #23415A; white-space: nowrap; }
+    .reveal .af-manager { font: inherit; flex: 1; min-width: 6em; box-sizing: border-box; padding: 0.1em 0.4em; height: 1.7em;
+      border: 2px solid #9aa6b2; border-radius: 6px; resize: vertical; }
+    .reveal .ct-bar { margin-top: 0.3em; font-size: 0.8em; }
+    .reveal .af-row button, .reveal .ct-bar button { font: inherit; padding: 0.08em 0.7em; margin-right: 0;
+      border: 2px solid #23415A; white-space: nowrap; border-radius: 6px; background: #23415A; color: #fff; cursor: pointer; }
+    .reveal .af-row button.af-alt, .reveal .ct-bar button.af-alt { background: #fff; color: #23415A; }
+    .reveal .af-msg, .reveal .ct-msg { margin-left: 0.4em; font-weight: 600; color: #23415A; }
+    .reveal .check-table { font-size: 0.95em; }
+    .reveal .check-table table { border-collapse: collapse; margin: 0 0 0.2em 0; }
+    .reveal .check-table th, .reveal .check-table td { padding: 0.12em 0.7em; border-bottom: 1px solid #cfd6dd; text-align: center; }
+    .reveal .check-table th { font-family: Inter, sans-serif; font-weight: 600; border-bottom: 2px solid #23415A; }
+    .reveal .check-table input { width: 4.2em; font: inherit; text-align: center; padding: 0.05em 0.2em;
+      border: 2px solid #9aa6b2; border-radius: 6px; background: #fff; }
+    .reveal .check-table input.ct-ok { border-color: #2A7F7F; background: #e3f2f1; }
+    .reveal .check-table input.ct-no { border-color: #b03a2e; background: #fbeaea; }
+  </style>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var store = {
+      key: function (el, i) { var s = el.closest("section"); return "dmm:" + location.pathname + ":" + (s ? s.id : "") + ":" + i; },
+      get: function (k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
+      set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+    function num(s) { s = String(s).trim().replace(/−/g, "-").replace(/,/g, "."); return s === "" ? NaN : Number(s); }
+    // Answer-box matching: case, spaces and a leading zero are ignored; numbers allow ±0.005.
+    function norm(s) { return String(s).toLowerCase().replace(/−/g, "-").replace(/\s+/g, "").replace(/(^|[^0-9])0\./g, "$1."); }
+    function matches(v, alts) {
+      if (v === "") return false;
+      return alts.some(function (a) {
+        if (a === "*" || v === a) return true;   // "*" accepts any answer (free-text blank)
+        var x = Number(v), y = Number(a);
+        return !isNaN(x) && !isNaN(y) && Math.abs(x - y) <= 0.005;
+      });
+    }
+    function copy(text, msg) {
+      function done(ok) { msg.textContent = ok ? "Copied" : "Select the text and copy it by hand"; }
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); return; }
+      var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); done(ok);
+    }
+    function button(label, cls) { var b = document.createElement("button"); b.type = "button"; b.textContent = label; if (cls) b.className = cls; return b; }
+    function heading(el) { var s = el.closest("section"), h = s && s.querySelector("h2"); return h ? h.textContent.trim() : ""; }
+
+    // 1. "Your answer:" boxes
+    var n = 0;
+    document.querySelectorAll(".reveal .callout-note p").forEach(function (p) {
+      var lead = p.querySelector("strong");
+      if (!lead || lead.textContent.trim() !== "Your answer:") return;
+      var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [];
+      while (walker.nextNode()) if (/_{3,}/.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        var parts = node.nodeValue.split(/(_{3,})/), frag = document.createDocumentFragment();
+        parts.forEach(function (part) {
+          if (/^_{3,}$/.test(part)) {
+            var inp = document.createElement("input"); inp.className = "af-blank"; inp.setAttribute("aria-label", "answer blank");
+            // Fixed width: a blank that grows while typing re-wraps the sentence and pushes the slide down.
+            frag.appendChild(inp);
+          } else if (part) frag.appendChild(document.createTextNode(part));
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+      var box = p.parentNode, inputs = p.querySelectorAll(".af-blank"), id = n++;
+      var area = null, bar = document.createElement("div"); bar.className = "af-row";
+      if (!/manager/i.test(p.textContent)) {
+        var lab = document.createElement("label"); lab.textContent = "Managerial decision";
+        area = document.createElement("textarea"); area.className = "af-manager"; area.rows = 1;
+        area.setAttribute("aria-label", "managerial decision"); area.placeholder = "What should the manager do, and why?";
+        bar.appendChild(lab); bar.appendChild(area);
+      }
+      var callout = p.closest(".callout") || box;
+      var key = callout.querySelector(".af-key"), model = callout.querySelector(".af-model");
+      var cp = button("Copy answer"), cl = button("Clear", "af-alt"), msg = document.createElement("span"); msg.className = "af-msg";
+      var ck = key ? button("Check") : null, sm = model ? button(model.dataset.label || model.getAttribute("label") || "Sample decision", "af-alt") : null;
+      if (ck) bar.appendChild(ck);
+      bar.appendChild(cp); bar.appendChild(cl); if (sm) bar.appendChild(sm); bar.appendChild(msg); box.appendChild(bar);
+      // The sample sits over the top of the slide (the title), clear of the answer box and its buttons, so opening it never pushes the slide content down.
+      if (model) { model.title = "Click to close"; model.addEventListener("click", function () { model.classList.remove("af-show"); }); }
+      var fields = Array.prototype.slice.call(inputs); if (area) fields.push(area);
+      fields.forEach(function (f, i) { var k = store.key(p, id + "." + i); f.value = store.get(k); f.dispatchEvent(new Event("input"));
+        f.addEventListener("input", function () { store.set(k, f.value); msg.textContent = ""; f.classList.remove("ct-ok", "ct-no"); }); });
+      if (ck) ck.addEventListener("click", function () {
+        var keys = key.dataset.answers.split("|").map(function (s) { return s.split("/").map(norm); });
+        var vals = Array.prototype.map.call(inputs, function (el) { return norm(el.value); });
+        var good = vals.map(function (v, i) { return keys[i] ? matches(v, keys[i]) : true; });
+        if (key.dataset.unordered) {
+          var ix = key.dataset.unordered.split(",").map(Number), a = ix[0], b = ix[1];
+          if (matches(vals[a], keys[b]) && matches(vals[b], keys[a])) { good[a] = true; good[b] = true; }
+        }
+        var ok = 0;
+        Array.prototype.forEach.call(inputs, function (el, i) { el.classList.toggle("ct-ok", good[i]); el.classList.toggle("ct-no", !good[i]); if (good[i]) ok++; });
+        msg.textContent = ok === inputs.length ? "All " + ok + " correct" : ok + " of " + inputs.length + " correct: fix the red blanks";
+      });
+      if (sm) sm.addEventListener("click", function () {
+        // Slide mode: overlay on the slide stage. Phone scroll view: inline under the box, where scrolling is natural.
+        var scroll = window.Reveal && Reveal.isScrollView && Reveal.isScrollView();
+        var stage = scroll ? box : (document.querySelector(".reveal .slides") || box);
+        if (model.parentNode !== stage) stage.appendChild(model);
+        model.classList.toggle("af-inline", !!scroll);
+        model.classList.toggle("af-show");
+      });
+      function text() {
+        var c = p.cloneNode(true), src = p.querySelectorAll(".af-blank");
+        c.querySelectorAll(".af-blank").forEach(function (inp, i) { inp.replaceWith(document.createTextNode(src[i].value.trim() || "____")); });
+        var s = c.textContent.replace(/^\s*Your answer:\s*/, "").replace(/\s+/g, " ").trim();
+        var out = heading(p) + "\n" + s;
+        if (area && area.value.trim()) out += "\nManagerial decision: " + area.value.trim();
+        return out;
+      }
+      p.dataset.afText = "";
+      cp.addEventListener("click", function () { p.dataset.afText = text(); copy(p.dataset.afText, msg); });
+      cl.addEventListener("click", function () { fields.forEach(function (f) { f.value = ""; f.dispatchEvent(new Event("input")); }); });
+    });
+
+    // 2. Self-checking tables
+    document.querySelectorAll(".reveal .check-table").forEach(function (box, t) {
+      var inputs = box.querySelectorAll("input, select"), msg = box.querySelector(".ct-msg");
+      inputs.forEach(function (el, i) { var k = store.key(box, "t" + t + "." + i); var s = store.get(k); if (s || el.tagName !== "SELECT") el.value = s;
+        function save() { store.set(k, el.value); el.classList.remove("ct-ok", "ct-no"); }
+        el.addEventListener("input", save); el.addEventListener("change", save); });
+      box.querySelector(".ct-check").addEventListener("click", function () {
+        var ok = 0;
+        inputs.forEach(function (el) {
+          var good;
+          if (el.tagName === "SELECT") good = el.value !== "" && el.value === el.dataset.a;
+          else {
+            var v = num(el.value), a = Number(el.dataset.a), tol = Number(el.dataset.tol || 0);
+            good = !isNaN(v) && (el.dataset.abs ? Math.abs(Math.abs(v) - Math.abs(a)) <= tol : Math.abs(v - a) <= tol);
+          }
+          el.classList.toggle("ct-ok", good); el.classList.toggle("ct-no", !good); if (good) ok++;
+        });
+        msg.textContent = ok === inputs.length ? "All " + ok + " correct" : ok + " of " + inputs.length + " correct: fix the red cells";
+      });
+      box.querySelector(".ct-clear").addEventListener("click", function () {
+        inputs.forEach(function (el) { el.value = ""; el.dispatchEvent(new Event("input")); }); msg.textContent = "";
+      });
+      var sh = box.querySelector(".ct-show");
+      if (sh) sh.addEventListener("click", function () {
+        inputs.forEach(function (el) { el.value = el.dataset.show || el.dataset.a; el.dispatchEvent(new Event("input")); });
+        box.querySelector(".ct-check").click(); msg.textContent = "Answers shown";
+      });
+      box.querySelector(".ct-copy").addEventListener("click", function () {
+        var lines = [heading(box)];
+        box.querySelectorAll("tr").forEach(function (tr) {
+          lines.push(Array.prototype.map.call(tr.children, function (c) {
+            var i = c.querySelector("input, select");
+            if (!i) return c.textContent.trim();
+            if (i.tagName === "SELECT") return i.value ? i.options[i.selectedIndex].text : "____";
+            return i.value.trim() || "____";
+          }).join("\t"));
+        });
+        box.querySelectorAll(".ct-line").forEach(function (l) {
+          var c = l.cloneNode(true); c.querySelectorAll("input").forEach(function (i, k) { i.replaceWith(document.createTextNode(l.querySelectorAll("input")[k].value.trim() || "____")); });
+          lines.push(c.textContent.replace(/\s+/g, " ").trim());
+        });
+        box.dataset.ctText = lines.join("\n"); copy(box.dataset.ctText, msg);
+      });
+    });
+    if (window.Reveal && Reveal.on) Reveal.on("slidechanged", function () { document.querySelectorAll(".reveal .af-model.af-show").forEach(function (m) { m.classList.remove("af-show"); }); });
+  });
+  </script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-color="#15263A" data-background-image="../assets/images/cover-landscape.png" data-background-position="center" data-background-size="contain" class="quarto-title-block center">
+  <h1 class="title">Chapter 13: Exploratory Factor Analysis</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Mohammed Ali Sharafuddin 
+</div>
+</div>
+</div>
+
+</section>
+<section id="where-this-chapter-sits" class="slide level2 unnumbered center">
+<h2></h2>
+<div class="arc">
+<div>
+<p>Chapters 1⁠–⁠2<br>Describing data</p>
+</div>
+<div>
+<p>Chapter 3<br>Decision tools</p>
+</div>
+<div>
+<p>Chapters 4⁠–⁠5<br>Testing differences</p>
+</div>
+<div>
+<p>Chapters 6⁠–⁠8<br>Strategy and ethics</p>
+</div>
+<div>
+<p>Chapters 9⁠–⁠12<br>Relationships</p>
+</div>
+<div class="here">
+<p>Chapters 13⁠–⁠15<br>Measurement models</p>
+</div>
+</div>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>The decision question</strong></p>
+</div>
+<div class="callout-content">
+<p>The events manager wants to track three qualities of every event: its content, its value and its networking. The survey asks 12 questions. <strong>Do the 12 answers group into those three qualities, so the manager can report three scores?</strong></p>
+</div>
+</div>
+</div>
+</section>
+<section id="class-activities" class="slide level2 unnumbered center">
+<h2>Class activities</h2>
+<div class="lp-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 70%; margin: 1rem auto 0">
+<div class="lp-card lecture">
+<p><span class="badge bg-acquisition">Acquisition</span></p>
+<p><strong><span class="act-num">1</span> Understanding EFA</strong></p>
+<p><span class="act-time">⏱ 30 min</span></p>
+<p>Factors, loadings and communality, and the checks before an EFA</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-investigation">Investigation</span></p>
+<p><strong><span class="act-num">2</span> Run the EFA</strong></p>
+<p><span class="act-time">⏱ 35 min</span></p>
+<p>The 12 event items in JASP: KMO, parallel analysis and the loadings</p>
+</div>
+</div>
+</section>
+<section id="learning-objectives" class="slide level2 unnumbered center">
+<h2>Learning objectives</h2>
+<p>After studying this chapter you should be able to:</p>
+<div style="font-size: 0.9em">
+<ol type="1">
+<li>Explain what a factor loading says about a survey item. <span class="clo-tag">CLO 5</span></li>
+<li>Interpret the KMO measure of sampling adequacy before an EFA. <span class="clo-tag">CLO 5</span></li>
+<li>Run an exploratory factor analysis on the twelve event items in JASP. <span class="clo-tag">CLO 5</span></li>
+<li>Calculate an item’s communality from its loadings by hand. <span class="clo-tag">CLO 5</span></li>
+<li>Select the number of factors to keep using parallel analysis. <span class="clo-tag">CLO 5</span></li>
+<li>Assess whether an item belongs to its factor from its loadings and cross-loadings. <span class="clo-tag">CLO 5</span></li>
+</ol>
+</div>
+</section>
+<section>
+<section id="activity-1-understanding-efa" class="title-slide slide level1 center">
+<h1>Activity 1: Understanding EFA</h1>
+
+</section>
+<section id="twelve-answers-three-scores" class="slide level2 unnumbered center">
+<h2>Twelve answers, three scores</h2>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Question for the room</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>The manager has 12 survey answers from 200 customers. Which questions would you add together into one score, and why those?</strong></p>
+</div>
+</div>
+</div>
+<p><img data-src="../assets/images/slides/chapter13/data-items.png" class="shot" style="max-height: 250px" alt="The JASP data view scrolled to the 12 survey items, first ten customers. Box 1, gold, marks Content_Q1 to Content_Q4. Box 2, teal, marks Value_Q1 to Value_Q4. Box 3, gold, marks Network_Q1 to Network_Q4. Every cell holds a rating from 1 to 5."></p>
+<ul>
+<li class="fragment"><span class="nb">1</span> <strong>Content</strong>, <span class="nb t">2</span> <strong>value</strong>, <span class="nb">3</span> <strong>networking</strong>: four ratings each, from <strong>1</strong> to <strong>5</strong></li>
+</ul>
+</section>
+<section id="what-is-exploratory-factor-analysis" class="slide level2 unnumbered center" style="font-size: 0.92em">
+<h2>What is exploratory factor analysis?</h2>
+<ul>
+<li class="fragment"><strong>Exploratory factor analysis (EFA):</strong> a statistical method that finds a small number of <strong>unobserved factors</strong> that explain the <strong>correlations</strong> among a larger set of measured items</li>
+<li class="fragment"><strong>Exploratory:</strong> the data shows how the items group. We fix no groups in advance</li>
+<li class="fragment"><strong>For the event survey:</strong> do the 12 answers reduce to <strong>3</strong> underlying qualities?</li>
+<li class="fragment">Chapter 14, <strong>confirmatory</strong> factor analysis (CFA): we name the groups first, then test them</li>
+</ul>
+</section>
+<section id="what-is-a-factor-in-efa" class="slide level2 unnumbered center" style="font-size: 0.86em">
+<h2>What is a factor in EFA?</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><img data-src="../assets/images/slides/chapter13/path-diagram.png" class="shot" style="max-height: 540px" alt="JASP path diagram for a three-factor EFA of the 12 items. Three circles, RC1, RC2 and RC3, sit on the left. Thick green arrows run from RC3 to the four Value items, from RC2 to the four Network items and from RC1 to the four Content items. A gold box marks RC1 and its four arrows to Content_Q1 to Q4."></p>
+</div><div class="column" style="width:55%;">
+<ul>
+<li class="fragment"><strong>Factor:</strong> an unobserved, underlying variable, a <strong>latent construct</strong>, that explains why a group of measured items correlate with each other</li>
+<li class="fragment"><strong>Observed:</strong> the items we ask, in boxes. <strong>Latent:</strong> the factor we infer, in circles</li>
+<li class="fragment"><span class="nb">1</span> <strong>Content quality</strong> (RC1) drives all four content answers: a customer who enjoyed the content rates all four higher</li>
+<li class="fragment">Each item also carries a <strong>unique</strong> part: its own wording, and noise</li>
+</ul>
+</div></div>
+</section>
+<section id="why-efa-matters" class="slide level2 unnumbered center" style="font-size: 0.82em">
+<h2>Why EFA matters</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Developing and testing a questionnaire</strong></p>
+<ul>
+<li class="fragment">Shows whether each item measures the quality it was <strong>written to measure</strong></li>
+<li class="fragment">Finds items that measure <strong>two things</strong> or <strong>nothing</strong>, so they can be reworded or removed</li>
+<li class="fragment">Justifies adding items into a <strong>score</strong>, the kind of score used in chapters 4 to 11</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Making decisions</strong></p>
+<ul>
+<li class="fragment">The manager reports <strong>3 scores</strong>, one per quality, in place of 12 answers</li>
+<li class="fragment">A wrong grouping puts a decision on the <strong>wrong score</strong>: a price change judged on a “value” score that partly measures content</li>
+<li class="fragment">Scores built from tested items are <strong>defensible</strong> to a board or an auditor</li>
+</ul>
+</div></div>
+</section>
+<section id="six-steps-of-an-exploratory-factor-analysis" class="slide level2 unnumbered center">
+<h2>Six steps of an exploratory factor analysis</h2>
+<ol type="1">
+<li><strong>Correlations:</strong> do the items correlate in groups?</li>
+<li><strong>Suitability:</strong> KMO and Bartlett’s test. Do the items share enough to factor?</li>
+<li><strong>Number of factors:</strong> eigenvalues, scree plot and parallel analysis</li>
+<li><strong>Extract and rotate:</strong> JASP’s defaults, minimum residual and promax</li>
+<li><strong>Read the loadings:</strong> keep, reword or delete each item, then run again</li>
+<li><strong>Name and report:</strong> a name for each factor, and the report sentence</li>
+</ol>
+</section>
+<section id="step-1-reading-a-correlation-matrix" class="slide level2 unnumbered center">
+<h2>Step 1: reading a correlation matrix</h2>
+<p><img data-src="../assets/images/slides/chapter13/correlation-table.png" class="shot" style="max-height: 330px" alt="JASP Pearson's Correlations table for the 12 items, lower half filled. A gold box marks the cell in the Content_Q2 row and Content_Q1 column, 0.646. A teal box marks the cell in the Value_Q1 row and Content_Q1 column, −0.083. Dashes run down the diagonal."></p>
+<ul>
+<li class="fragment"><strong>One cell, one pair:</strong> read along the <strong>row</strong>, down the <strong>column</strong>. The dash: an item with itself</li>
+<li class="fragment"><span style="color:#B8862B">Gold</span> <strong>Content_Q2 with Content_Q1: r = .646</strong>, strong and positive</li>
+<li class="fragment"><span style="color:#2A7F7F">Teal</span> <strong>Value_Q1 with Content_Q1: r = −.083</strong>, close to zero</li>
+</ul>
+</section>
+<section id="step-1-decision-rule-for-the-correlations" class="slide level2 unnumbered center" style="font-size: 0.86em">
+<h2>Step 1: decision rule for the correlations</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Decision rule for a correlation matrix before an EFA</strong></p>
+</div>
+<div class="callout-content">
+<table class="caption-top">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 17%">
+<col style="width: 58%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If</th>
+<th>Reading</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>r <strong>.30 or more</strong> between two items</td>
+<td>They share something</td>
+<td>They may belong to the <strong>same factor</strong></td>
+</tr>
+<tr class="even">
+<td>r <strong>below .30</strong></td>
+<td>Little in common</td>
+<td>Probably <strong>different factors</strong></td>
+</tr>
+<tr class="odd">
+<td>An item below .30 with <strong>every</strong> other item</td>
+<td>It shares nothing</td>
+<td>Expect a <strong>weak item</strong>, check it later</td>
+</tr>
+<tr class="even">
+<td><strong>Blocks</strong> of items at .30 or more</td>
+<td>Groups exist</td>
+<td><strong>Go ahead</strong> to step 2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="step-1-the-heatmap-shows-the-same-matrix-in-colour" class="slide level2 unnumbered center" style="font-size: 0.86em">
+<h2>Step 1: the heatmap shows the same matrix in colour</h2>
+<div class="columns">
+<div class="column" style="width:62%;">
+<p><img data-src="../assets/images/slides/chapter13/heatmap.png" class="shot" style="max-height: 470px" alt="JASP Pearson's r heatmap for the 12 items. Three dashed boxes run down the diagonal: Content_Q1 to Q4 (gold), Value_Q1 to Q4 (teal) and Network_Q1 to Q4 (gold). Inside each box the cells are dark purple, with correlations from 0.519 to 0.689. Every cell outside the boxes is pale, with correlations from −0.117 to 0.106."></p>
+</div><div class="column" style="width:38%;">
+<ul>
+<li class="fragment"><strong>Same 66 correlations</strong>, both halves filled, coloured by size</li>
+<li class="fragment"><strong>Dark purple:</strong> a strong correlation. <strong>Pale:</strong> close to zero</li>
+<li class="fragment"><strong>Inside the boxes:</strong> same group, r <strong>.52 to .69</strong>, all above .30</li>
+<li class="fragment"><strong>Outside the boxes:</strong> different groups, r <strong>−.12 to .11</strong>, all below .30</li>
+</ul>
+</div></div>
+</section>
+<section id="practice-question-read-four-correlations" class="slide level2 unnumbered center">
+<h2>Practice question: read four correlations</h2>
+<p><strong>Use the correlation table or the heatmap. Enter r, then judge each pair, and press Check.</strong></p>
+<div class="check-table">
+
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Pair</th>
+<th data-quarto-table-cell-role="th">r</th>
+<th data-quarto-table-cell-role="th">.30 or more?</th>
+<th data-quarto-table-cell-role="th">Same factor?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Content_Q3 with Content_Q2</td>
+<td><input data-a="0.689" data-tol="0.0015" aria-label="r for Content_Q3 with Content_Q2"></td>
+<td><select data-a="yes" aria-label="Content_Q3 with Content_Q2 at .30 or more"><option value="">–</option><option value="yes">yes</option><option value="no">no</option></select></td>
+<td><select data-a="likely" aria-label="Content_Q3 with Content_Q2 same factor"><option value="">–</option><option value="likely">likely</option><option value="unlikely">unlikely</option></select></td>
+</tr>
+<tr class="even">
+<td>Value_Q4 with Value_Q1</td>
+<td><input data-a="0.627" data-tol="0.0015" aria-label="r for Value_Q4 with Value_Q1"></td>
+<td><select data-a="yes" aria-label="Value_Q4 with Value_Q1 at .30 or more"><option value="">–</option><option value="yes">yes</option><option value="no">no</option></select></td>
+<td><select data-a="likely" aria-label="Value_Q4 with Value_Q1 same factor"><option value="">–</option><option value="likely">likely</option><option value="unlikely">unlikely</option></select></td>
+</tr>
+<tr class="odd">
+<td>Network_Q1 with Content_Q4</td>
+<td><input data-a="-0.117" data-tol="0.0015" aria-label="r for Network_Q1 with Content_Q4"></td>
+<td><select data-a="no" aria-label="Network_Q1 with Content_Q4 at .30 or more"><option value="">–</option><option value="yes">yes</option><option value="no">no</option></select></td>
+<td><select data-a="unlikely" aria-label="Network_Q1 with Content_Q4 same factor"><option value="">–</option><option value="likely">likely</option><option value="unlikely">unlikely</option></select></td>
+</tr>
+<tr class="even">
+<td>Value_Q4 with Content_Q2</td>
+<td><input data-a="0.106" data-tol="0.0015" aria-label="r for Value_Q4 with Content_Q2"></td>
+<td><select data-a="no" aria-label="Value_Q4 with Content_Q2 at .30 or more"><option value="">–</option><option value="yes">yes</option><option value="no">no</option></select></td>
+<td><select data-a="unlikely" aria-label="Value_Q4 with Content_Q2 same factor"><option value="">–</option><option value="likely">likely</option><option value="unlikely">unlikely</option></select></td>
+</tr>
+</tbody>
+</table>
+
+<div class="ct-bar"><button type="button" class="ct-check">Check</button><button type="button" class="ct-clear af-alt">Clear</button><button type="button" class="ct-copy af-alt">Copy table</button><button type="button" class="ct-show af-alt">Show answers</button><span class="ct-msg" aria-live="polite"></span></div>
+</div>
+</section>
+<section id="three-blocks-in-the-heatmap" class="slide level2 unnumbered center">
+<h2>Three blocks in the heatmap</h2>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Question for the room</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>The heatmap shows three dark blocks. What do they tell the manager about the 12 questions?</strong></p>
+</div>
+</div>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> the 12 questions form ____ groups. Inside a group r runs from ____ to ____, above .30, so each group may measure one ____.</p>
+<div class="af-key" data-answers="3/three | .52/.519 | .69/.689 | factor/quality/construct/latentconstruct">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> the 12 questions form <strong>3</strong> groups. Inside a group r runs from <strong>.52</strong> to <strong>.69</strong>, above .30, so each group may measure one <strong>factor</strong>.</p>
+<p><strong>Managerial decision:</strong> go ahead to step 2. If the checks hold, the manager can plan three scores, content, value and networking, in place of 12 answers.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-2-kmo-is-there-enough-shared-variation" class="slide level2 unnumbered center">
+<h2>Step 2: KMO, is there enough shared variation?</h2>
+<p><img data-src="../assets/images/slides/chapter13/kmo-bartlett.png" class="shot" style="height: 260px" alt="JASP Kaiser-Meyer-Olkin Test trimmed to the header, the Overall MSA and the Value_Q4 row, above Bartlett's Test. A gold box marks the overall MSA, 0.817. A teal box marks Value_Q4, 0.755, the lowest item. A teal box marks chi-squared, 1438.322, and df, 66. A gold box marks p, less than .001."></p>
+<ul>
+<li class="fragment"><strong>KMO</strong> (Kaiser-Meyer-Olkin), from 0 to 1: how much of the correlation the items <strong>share</strong></li>
+<li class="fragment"><strong>Overall .60 or above:</strong> go ahead. Here <strong>.817</strong></li>
+<li class="fragment"><strong>An item’s own KMO below .50:</strong> that item shares too little. Lowest here: Value_Q4, <strong>.755</strong></li>
+</ul>
+</section>
+<section id="step-2-bartletts-test-do-the-items-correlate-at-all" class="slide level2 unnumbered center">
+<h2>Step 2: Bartlett’s test, do the items correlate at all?</h2>
+<p><img data-src="../assets/images/slides/chapter13/kmo-bartlett.png" class="shot" style="height: 210px" alt="The same JASP KMO and Bartlett's test tables. Bartlett's test shows chi-squared 1438.322, df 66 and p less than .001."></p>
+<ul>
+<li class="fragment"><strong>H₀:</strong> every correlation between the items is zero, so there is nothing to factor</li>
+<li class="fragment"><em>p</em> <strong>below .05:</strong> reject H₀ and go ahead. Here χ²(66) = <strong>1438.32</strong>, <em>p</em> <strong>&lt; .001</strong></li>
+<li class="fragment"><strong>A pass means one thing only:</strong> the correlations are bigger than zero</li>
+<li class="fragment"><strong>It does not mean they are strong.</strong> Strength is checked in step 1: <em>r</em> of <strong>.30</strong> or more</li>
+</ul>
+</section>
+<section id="step-2-decision-rule-for-the-checks" class="slide level2 unnumbered center">
+<h2>Step 2: decision rule for the checks</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Decision rule for KMO and Bartlett’s test</strong></p>
+</div>
+<div class="callout-content">
+<table class="caption-top">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 17%">
+<col style="width: 58%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If</th>
+<th>Decision</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>KMO .60 or above <strong>and</strong> Bartlett <em>p</em> below .05</td>
+<td>Go ahead</td>
+<td>The items <strong>suit</strong> a factor analysis</td>
+</tr>
+<tr class="even">
+<td>KMO below .60</td>
+<td>Stop</td>
+<td>The items <strong>share too little</strong> to factor</td>
+</tr>
+<tr class="odd">
+<td>Bartlett <em>p</em> .05 or above</td>
+<td>Stop</td>
+<td><strong>No evidence</strong> the items correlate</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="step-2-writing-up-the-checks" class="slide level2 unnumbered center">
+<h2>Step 2: writing up the checks</h2>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Template:</strong> KMO = [value], [above / below] .60, and Bartlett’s test χ²([df]) = [value], <em>p</em> [value]. The items [suit / do not suit] a factor analysis.</p>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment"><strong>Worked example, the 12 event items:</strong> KMO = .82, above .60, and Bartlett’s test χ²(66) = 1438.32, <em>p</em> &lt; .001. The items <strong>suit</strong> a factor analysis</li>
+<li class="fragment"><strong>For the manager:</strong> the 12 answers share enough to look for underlying qualities</li>
+<li class="fragment"><strong>Check every item’s KMO too:</strong> the lowest, Value_Q4 at .76, is above .50, so no item is dropped</li>
+</ul>
+</section>
+<section id="practice-question-a-hotels-seven-questions" class="slide level2 unnumbered center">
+<h2>Practice question: a hotel’s seven questions</h2>
+<p><strong>A hotel ran the checks on 7 guest survey items: KMO = .55, Bartlett’s test χ²(21) = 96.40, <em>p</em> &lt; .001. The lowest item, Wifi_Q1, has a KMO of .41. Write up the checks and decide.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> KMO = ____, below ____, so the items ____ a factor analysis. First step: drop ____, since its KMO is below ____.</p>
+<div class="af-key" data-answers=".55 | .60 | donotsuit/don'tsuit/arenotsuitable/notsuit | wifi_q1 | .50">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> KMO = <strong>.55</strong>, below <strong>.60</strong>, so the items <strong>do not suit</strong> a factor analysis. First step: drop <strong>Wifi_Q1</strong>, since its KMO is below <strong>.50</strong>.</p>
+<p><strong>Managerial decision:</strong> Bartlett’s test passes, but KMO fails, and both checks must pass. Remove Wifi_Q1, run the checks again on the 6 remaining items, and reword the wifi question for the next survey.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-3-eigenvalue-how-much-a-factor-explains" class="slide level2 unnumbered center">
+<h2>Step 3: eigenvalue, how much a factor explains</h2>
+<p><img data-src="../assets/images/slides/chapter13/eigenvalues99.png" class="shot" style="width: 85%; max-height: 300px" alt="JASP Parallel Analysis table, components 1 to 4. Gold boxes mark the real data eigenvalues 3.320, 3.038 and 2.806. A teal box marks the fourth, 0.445."></p>
+<ul>
+<li class="fragment"><strong>Eigenvalue:</strong> how much of the items’ variation one factor explains</li>
+<li class="fragment">Each item brings <strong>1</strong> unit of variation, so the 12 items bring <strong>12</strong> in all</li>
+<li class="fragment">Factor 1: <strong>3.320</strong> of 12, so <strong>27.7%</strong>. Factor 4: <strong>0.445</strong> of 12, so <strong>3.7%</strong></li>
+</ul>
+</section>
+<section id="step-3-what-an-eigenvalue-tells-you" class="slide level2 unnumbered center">
+<h2>Step 3: what an eigenvalue tells you</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>For the manager</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li class="fragment">Factor 1 does the work of <strong>3.3 questions</strong>: <strong>one score</strong> can replace them</li>
+<li class="fragment">Factor 4 explains <strong>less than one question</strong>: it earns <strong>no score</strong></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>For the analyst</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li class="fragment">Factors 1 to 3 explain <strong>9.164</strong> of 12, <strong>76.4%</strong>. Factor 4 adds <strong>3.7%</strong></li>
+<li class="fragment">Eigenvalues <strong>rank</strong> factors. Parallel analysis decides <strong>where to stop</strong></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="step-3-scree-plot-real-data-against-random-data" class="slide level2 unnumbered center">
+<h2>Step 3: scree plot, real data against random data</h2>
+<p><img data-src="../assets/images/slides/chapter13/scree99.png" class="shot" style="height: 335px" alt="JASP scree plot for the 12 items. The solid line with circles, the real data, starts at 3.3 for component 1, stays near 3 for components 2 and 3, then drops to about 0.45 at component 4 and flattens. The dotted line with triangles, the simulated data, falls slowly from about 1.5 to 0.7. A horizontal line marks an eigenvalue of 1. The two lines cross between components 3 and 4."></p>
+<ul>
+<li class="fragment"><strong>Scree plot:</strong> each factor’s eigenvalue, largest first. <strong>Circles:</strong> our data</li>
+<li class="fragment"><strong>Elbow:</strong> where the line drops, then flattens. Keep the factors <strong>before</strong> it: here <strong>3</strong></li>
+<li class="fragment"><strong>Triangles:</strong> random data. Our circles beat them for factors <strong>1 to 3</strong> only</li>
+</ul>
+</section>
+<section id="step-3-what-the-scree-plot-tells-you" class="slide level2 unnumbered center">
+<h2>Step 3: what the scree plot tells you</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>For the manager</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li class="fragment"><strong>3 factors</strong> stand clear of the rest: the survey measures <strong>3 qualities</strong></li>
+<li class="fragment">The flat run after the elbow is <strong>noise</strong>: report <strong>3 scores</strong>, no more</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>For the analyst</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li class="fragment">A <strong>clear elbow</strong> means each factor has strong items. Messy data gives a <strong>gentle slope</strong></li>
+<li class="fragment">The elbow is a <strong>judgement</strong>. Confirm it with parallel analysis, next slide</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="step-3-parallel-analysis-how-many-factors-to-keep" class="slide level2 unnumbered center">
+<h2>Step 3: parallel analysis, how many factors to keep</h2>
+<p><img data-src="../assets/images/slides/chapter13/parallel99.png" class="shot" style="width: 85%; max-height: 250px" alt="JASP Parallel Analysis table, components 1 to 4. Gold boxes mark the real data eigenvalues 3.320, 3.038, 2.806 and 0.445. Teal boxes mark the simulated 95th percentile eigenvalues 1.537, 1.383, 1.269 and 1.176. Components 1 to 3 carry an asterisk."></p>
+<ul>
+<li class="fragment"><strong>Parallel analysis:</strong> tests each eigenvalue against <strong>chance alone</strong></li>
+<li class="fragment"><strong>Random data</strong>, same size (200 × 12), with <strong>no factors</strong> in it</li>
+<li class="fragment"><strong>Keep</strong> while gold <strong>beats</strong> teal. <strong>Stop</strong> at the first loss</li>
+</ul>
+</section>
+<section id="step-3-what-parallel-analysis-tells-you" class="slide level2 unnumbered center">
+<h2>Step 3: what parallel analysis tells you</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>For the manager</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li class="fragment">Beats chance: a <strong>real pattern</strong> in customers’ answers</li>
+<li class="fragment">Loses to chance: a score built on it reports <strong>noise</strong></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>For the analyst</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li class="fragment">The <strong>most trusted</strong> rule. Eigenvalue-1 keeps too many</li>
+<li class="fragment">When rules <strong>disagree</strong>, parallel analysis <strong>decides</strong></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="how-many-factors-for-the-12-items" class="slide level2 unnumbered center">
+<h2>How many factors for the 12 items?</h2>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Question for the room</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Compare each real eigenvalue with its simulated one. How many factors should the manager keep?</strong></p>
+</div>
+</div>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> keep ____ factors, since factor 4 has a real eigenvalue of ____ against ____.</p>
+<div class="af-key" data-answers="3/three | .445 | 1.176">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> keep <strong>3</strong> factors, since factor 4 has a real eigenvalue of <strong>0.445</strong> against <strong>1.176</strong>.</p>
+<p><strong>Managerial decision:</strong> plan three scores. The data supports the three qualities the questionnaire was written to measure.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-4-factor-loading-an-items-link-to-its-factor" class="slide level2 unnumbered center">
+<h2>Step 4: factor loading, an item’s link to its factor</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><img data-src="../assets/images/slides/chapter13/path-content.png" class="shot" style="max-height: 300px" alt="JASP path diagram cropped to RC1 and its four thick green arrows to Content_Q4, Content_Q3, Content_Q2 and Content_Q1."></p>
+</div><div class="column" style="width:55%;">
+<p><img data-src="../assets/images/slides/chapter13/loadings-content.png" class="shot" style="max-height: 300px" alt="JASP Factor Loadings trimmed to the four content rows. A gold box marks the factor 1 loadings: Content_Q2 0.895, Content_Q3 0.880, Content_Q4 0.826, Content_Q1 0.817."></p>
+</div></div>
+<ul>
+<li class="fragment"><strong>Loading:</strong> the strength of the link between an <strong>item</strong> and a <strong>factor</strong>, from −1 to 1</li>
+<li class="fragment">A <strong>thicker arrow</strong> in the diagram is a <strong>larger loading</strong> in the table</li>
+</ul>
+</section>
+<section id="step-4-what-a-loading-tells-you" class="slide level2 unnumbered center">
+<h2>Step 4: what a loading tells you</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>For the manager</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li class="fragment">High loading: the question <strong>measures</strong> the quality, so it <strong>counts</strong></li>
+<li class="fragment">Low loading: it measures <strong>something else</strong>, so leave it <strong>out</strong></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>For the analyst</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li class="fragment">Loadings <strong>name</strong> the factor: 4 content items load high, so <strong>content</strong></li>
+<li class="fragment">They sort each item: <strong>belongs</strong>, <strong>cross-loads</strong> or <strong>weak</strong></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="step-5-when-a-loading-is-strong" class="slide level2 unnumbered center">
+<h2>Step 5: when a loading is strong</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="../assets/images/slides/chapter13/loadings-blocks.png" class="shot" style="max-height: 520px" alt="JASP Factor Loadings for 12 items and three factors. Gold boxes mark three blocks: Content_Q1 to Q4 load 0.817 to 0.895 on factor 1, Network_Q1 to Q4 load 0.798 to 0.837 on factor 2, and Value_Q1 to Q4 load 0.774 to 0.872 on factor 3. Every other cell is blank."></p>
+</div><div class="column" style="width:50%;">
+<ul>
+<li class="fragment"><strong>.50 or more:</strong> the item measures that factor <strong>well</strong></li>
+<li class="fragment"><strong>Below .30:</strong> the item has little to do with that factor</li>
+<li class="fragment"><strong>Blank cell:</strong> JASP hides loadings below <strong>.40</strong></li>
+<li class="fragment">Here every item loads <strong>.77 or more</strong> on one factor and is blank on the other two</li>
+</ul>
+</div></div>
+</section>
+<section id="step-5-writing-up-a-loading" class="slide level2 unnumbered center">
+<h2>Step 5: writing up a loading</h2>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Template:</strong> [item] is a [strong / weak] measure of factor [number] ([name]), since its loading of [value] is [above / below] .50 and it is below .30 on every other factor.</p>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment"><strong>Worked example, Content_Q3:</strong> Content_Q3 is a <strong>strong</strong> measure of factor <strong>1</strong> (content), since its loading of <strong>.880</strong> is <strong>above</strong> .50 and it is blank, below .40, on factors 2 and 3</li>
+<li class="fragment"><strong>For the manager:</strong> Content_Q3 can stay in the content score</li>
+</ul>
+</section>
+<section id="reading-the-loading-for-content_q2" class="slide level2 unnumbered center">
+<h2>Reading the loading for Content_Q2</h2>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Question for the room</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Content_Q2 loads .895 on factor 1. What does that tell the manager about Content_Q2?</strong></p>
+</div>
+</div>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> Content_Q2 is a ____ measure of factor ____, since its loading is above ____.</p>
+<div class="af-key" data-answers="strong/good | 1/one | .50/.5">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> Content_Q2 is a <strong>strong</strong> measure of factor <strong>1</strong>, since its loading is above <strong>.50</strong>.</p>
+<p><strong>Managerial decision:</strong> keep Content_Q2 in the content score. It is the best single measure of content quality in the survey.</p>
+</div>
+</div>
+</div>
+</div>
+<p><img data-src="../assets/images/slides/chapter13/loading-content-q2.png" class="shot" style="max-height: 150px" alt="JASP Factor Loadings, trimmed to the header and the Content_Q2 row. A gold box marks the loading on factor 1, 0.895. A teal box marks the uniqueness, 0.200."></p>
+</section>
+<section id="step-5-communality-the-share-the-factors-explain" class="slide level2 unnumbered center">
+<h2>Step 5: communality, the share the factors explain</h2>
+<p><img data-src="../assets/images/slides/chapter13/loading-content-q2.png" class="shot" style="width: 75%; max-height: 220px" alt="JASP Factor Loadings, trimmed to the header and the Content_Q2 row. A gold box marks the loading on factor 1, 0.895. A teal box marks the uniqueness, 0.200."></p>
+<ul>
+<li class="fragment"><strong>Communality:</strong> the share of an item’s variation the factors explain</li>
+<li class="fragment">With factors that barely correlate: communality ≈ the <strong>squared loadings, added</strong></li>
+<li class="fragment"><strong>Content_Q2:</strong> 0.895 × 0.895 = <strong>0.801</strong>, so about <strong>80%</strong> of its variation is content quality</li>
+</ul>
+</section>
+<section id="step-5-uniqueness-the-share-left-to-the-item" class="slide level2 unnumbered center">
+<h2>Step 5: uniqueness, the share left to the item</h2>
+<p><img data-src="../assets/images/slides/chapter13/loading-content-q2.png" class="shot" style="width: 75%; max-height: 220px" alt="The same JASP row for Content_Q2. The teal box marks the uniqueness, 0.200."></p>
+<ul>
+<li class="fragment"><strong>Uniqueness</strong> = 1 − communality. JASP prints <strong>0.200</strong>, so communality = <strong>0.800</strong></li>
+<li class="fragment"><strong>Communality below .40:</strong> the factors explain under 40% of the item, a <strong>weak item</strong></li>
+<li class="fragment"><strong>For the manager:</strong> 20% of the Content_Q2 answers is the question’s own wording, and noise</li>
+</ul>
+</section>
+<section id="step-5-what-communality-tells-you" class="slide level2 unnumbered center">
+<h2>Step 5: what communality tells you</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>For the manager</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li class="fragment">High communality: the answer is mostly the <strong>quality itself</strong>, so the question earns its place</li>
+<li class="fragment">Below <strong>.40</strong>: most of the answer is <strong>wording and noise</strong>, so reword the question next time</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>For the analyst</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li class="fragment">Communality is the item’s <strong>fit</strong> to the model. Uniqueness is the <strong>rest</strong></li>
+<li class="fragment">Below <strong>.40</strong> flags the item for the <strong>deletion checks</strong>, coming up</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="step-5-belongs-cross-loads-or-weak" class="slide level2 unnumbered center" style="font-size: 0.9em">
+<h2>Step 5: belongs, cross-loads or weak</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Decision rule for each item</strong></p>
+</div>
+<div class="callout-content">
+<table class="caption-top">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 17%">
+<col style="width: 58%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If</th>
+<th>The item</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>.50 or more</strong> on one factor, <strong>below .30</strong> on the others</td>
+<td><strong>Belongs</strong></td>
+<td>Keep</td>
+</tr>
+<tr class="even">
+<td><strong>.30 or more</strong> on a second factor too</td>
+<td><strong>Cross-loads</strong></td>
+<td>Candidate to delete</td>
+</tr>
+<tr class="odd">
+<td><strong>No loading</strong> reaches .50</td>
+<td><strong>Weak</strong></td>
+<td>Candidate to delete</td>
+</tr>
+<tr class="even">
+<td>Communality <strong>below .40</strong></td>
+<td><strong>Weak</strong></td>
+<td>Candidate to delete</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="a-real-cross-loading-too-many-factors" class="slide level2 unnumbered center">
+<h2>A real cross-loading: too many factors</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><img data-src="../assets/images/slides/chapter13/cross4.png" class="shot" style="max-height: 500px" alt="JASP Factor Loadings for the 12 items with Number of factors set to 4. Content, network and value items load on factors 1 to 3. Gold boxes mark Content_Q1: 0.821 on factor 1 and 0.424 on factor 4. Factor 4 has no other loading shown."></p>
+</div><div class="column" style="width:45%;">
+<ul>
+<li class="fragment">Same 12 items, <strong>4 factors</strong> forced in place of 3</li>
+<li class="fragment"><strong>Content_Q1:</strong> .821 on content and <strong>.424</strong> on factor 4, so it <strong>cross-loads</strong></li>
+<li class="fragment">Factor 4 has <strong>one item</strong> above .30. A factor needs <strong>at least 3</strong></li>
+<li class="fragment"><strong>Cause:</strong> too many factors. Parallel analysis said 3</li>
+</ul>
+</div></div>
+</section>
+<section id="a-real-weak-item-an-outcome-among-the-qualities" class="slide level2 unnumbered center">
+<h2>A real weak item: an outcome among the qualities</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><img data-src="../assets/images/slides/chapter13/ri13.png" class="shot" style="max-height: 500px" alt="JASP Factor Loadings for 13 items, the 12 event items and Return_Intention, three factors, loadings shown above 0.2. Gold boxes mark Return_Intention: 0.499 on factor 1, content, and uniqueness 0.674. A teal box marks 0.237 on factor 3, value."></p>
+</div><div class="column" style="width:45%;">
+<ul>
+<li class="fragment"><strong>Return_Intention</strong> added as a 13th question, 3 factors</li>
+<li class="fragment">Loads <strong>.499</strong> on content, just under .50, and <strong>.237</strong> on value</li>
+<li class="fragment">Uniqueness <strong>.674</strong>, so communality <strong>.33</strong>, below .40: <strong>weak</strong> on both rules</li>
+<li class="fragment">It asks what the customer will <strong>do</strong>: an <strong>outcome</strong> of the qualities</li>
+</ul>
+</div></div>
+</section>
+<section id="deleting-an-item-why" class="slide level2 unnumbered big center">
+<h2>Deleting an item: why</h2>
+<ul>
+<li class="fragment">A <strong>cross-loading</strong> item blurs two scores: the manager cannot say which quality it reports</li>
+<li class="fragment">A <strong>weak</strong> item adds <strong>noise</strong>: the factors explain under 40% of it</li>
+<li class="fragment">Either one weakens the <strong>score</strong> the manager will act on</li>
+<li class="fragment"><strong>Deleting is a last resort:</strong> every deleted question is information the survey paid for</li>
+</ul>
+</section>
+<section id="deleting-an-item-when" class="slide level2 unnumbered center" style="font-size: 0.88em">
+<h2>Deleting an item: when</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Delete an item only when all three hold</strong></p>
+</div>
+<div class="callout-content">
+<table class="caption-top">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 71%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. <strong>Number of factors</strong> chosen by parallel analysis</td>
+<td>Content_Q1 cross-loaded only with 4: <strong>keep</strong></td>
+</tr>
+<tr class="even">
+<td>2. <strong>Figures</strong> fail: cross-loading, loading, or communality</td>
+<td>Return_Intention: communality .33</td>
+</tr>
+<tr class="odd">
+<td>3. <strong>Meaning</strong> fails: the question measures something else</td>
+<td>Return_Intention is an outcome: <strong>delete</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="deleting-an-item-how" class="slide level2 unnumbered center">
+<h2>Deleting an item: how</h2>
+<ol type="1">
+<li><strong>One item at a time</strong>, the worst first: the largest cross-loading or the lowest communality</li>
+<li><strong>Run the EFA again:</strong> KMO, parallel analysis and loadings, since every figure can change</li>
+<li><strong>Repeat</strong> until every item belongs</li>
+<li><strong>Keep at least 3 items</strong> per factor. If a deletion would leave 2, keep the item and flag it</li>
+<li><strong>Record</strong> each deleted item, the figure that failed and the reason, for the report</li>
+</ol>
+</section>
+<section id="writing-up-a-deleted-item" class="slide level2 unnumbered center">
+<h2>Writing up a deleted item</h2>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Template:</strong> [item] was removed because [figure] was [value], [above / below] [threshold], and [reason from its meaning]. The EFA was run again on the [number] remaining items, and [result].</p>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment"><strong>Worked example:</strong> Return_Intention was removed because its communality was <strong>.33</strong>, below <strong>.40</strong>, and it asks about an outcome of the event’s qualities. The EFA was run again on the <strong>12</strong> remaining items, and all 12 loaded <strong>.77 or more</strong> on one of 3 factors</li>
+<li class="fragment"><strong>For the manager:</strong> report three quality scores, and analyse intention to return as their outcome</li>
+</ul>
+</section>
+<section id="practice-question-a-hotels-guest-survey" class="slide level2 unnumbered center" style="font-size: 0.9em">
+<h2>Practice question: a hotel’s guest survey</h2>
+<p><strong>Assess each item, then decide what the hotel should do with the two problem items.</strong></p>
+<div style="font-size: 0.8em">
+<table class="tbl-apa caption-top">
+<caption>A hotel’s loadings, illustrative figures</caption>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Factor 1: service</th>
+<th>Factor 2: value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Staff_Q1</td>
+<td>.78</td>
+<td>.05</td>
+</tr>
+<tr class="even">
+<td>Staff_Q2</td>
+<td>.81</td>
+<td>.02</td>
+</tr>
+<tr class="odd">
+<td>Staff_Q3</td>
+<td>.52</td>
+<td>.47</td>
+</tr>
+<tr class="even">
+<td>Price_Q1</td>
+<td>.03</td>
+<td>.74</td>
+</tr>
+<tr class="odd">
+<td>Price_Q2</td>
+<td>.08</td>
+<td>.32</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> Staff_Q1 ____. Staff_Q3 ____. Price_Q2 ____. Deleting Staff_Q3 would leave service with ____ items, so it stays and is flagged.</p>
+<div class="af-key" data-answers="belongs | cross-loads/crossloads/crossload | weak | 2/two">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> Staff_Q1 <strong>belongs</strong> (.78, and .05). Staff_Q3 <strong>cross-loads</strong> (.52 and .47). Price_Q2 is <strong>weak</strong> (.32 at most). Deleting Staff_Q3 would leave service with <strong>2</strong> items, so it stays and is flagged.</p>
+<p><strong>Managerial decision:</strong> delete neither item. Service would fall to 2 items and value to 1, below the minimum of 3. Report both as flagged, and for the next survey reword Staff_Q3 and Price_Q2 and add questions so each factor has at least 3 strong items.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="jasps-factor-menu" class="slide level2 unnumbered center">
+<h2>JASP’s Factor menu</h2>
+<p><img data-src="../assets/images/slides/chapter13/factor-menu.png" class="shot" style="height: 300px" alt="The JASP Factor menu open, listing Number of Factors/Components, Principal Component Analysis, Exploratory Factor Analysis, Confirmatory Factor Analysis and Latent Class Analysis. A gold box marks Exploratory Factor Analysis and a teal box marks Confirmatory Factor Analysis."></p>
+<ul>
+<li class="fragment"><strong>Today:</strong> Exploratory Factor Analysis (gold): the data shows the groups</li>
+<li class="fragment"><strong>Next week:</strong> Confirmatory Factor Analysis (teal): we name the groups and test them</li>
+</ul>
+</section>
+<section id="break" class="slide level2 unnumbered big center">
+<h2>Break</h2>
+<p>10 minutes</p>
+</section></section>
+<section>
+<section id="activity-2-run-the-efa" class="title-slide slide level1 center">
+<h1>Activity 2: Run the EFA</h1>
+
+</section>
+<section id="number-of-factors-in-jasp" class="slide level2 unnumbered center">
+<h2>Number of factors in JASP</h2>
+<p><img data-src="../assets/images/slides/chapter13/nof-panel099.png" class="shot" style="max-height: 330px" alt="The JASP Number of Factors/Components panel in two annotated parts. Box 1, gold, marks the Variables list holding Content_Q1 to Q4, Value_Q1 to Q4 and Network_Q1 to Q4. Box 2, teal, marks Set seed, ticked, with seed 1. Box 3, teal, marks Polychoric/tetrachoric under Correlation Matrix, selected."></p>
+<p><strong>Factor → Number of Factors/Components:</strong> <span class="nb">1</span> the 12 items in <strong>Variables</strong> <span class="nb t">2</span><strong>Set seed</strong>, 1 <span class="nb t">3</span><strong>Polychoric</strong>, chosen by JASP for 1-to-5 items</p>
+</section>
+<section id="exploratory-factor-analysis-in-jasp-items-and-factors" class="slide level2 unnumbered center">
+<h2>Exploratory factor analysis in JASP: items and factors</h2>
+<p><img data-src="../assets/images/slides/chapter13/efa-panel099.png" class="shot" style="max-height: 330px" alt="The JASP Exploratory Factor Analysis panel in two annotated parts. Box 1, gold, marks the Variables list holding the 12 items. Box 2, gold, marks Number of factors, set to 3. Box 3, teal, marks Oblique with promax under Rotation Method. Box 4, teal, marks Polychoric/tetrachoric correlation matrix under Base Decomposition on, selected."></p>
+<p><strong>Factor → Exploratory Factor Analysis:</strong> <span class="nb">1</span> the 12 items in <strong>Variables</strong> <span class="nb">2</span><strong>Number of factors: 3</strong>, from parallel analysis. <strong>Analysis Options:</strong> <span class="nb t">3</span><strong>Oblique, promax</strong> <span class="nb t">4</span><strong>Polychoric</strong>, both defaults</p>
+</section>
+<section id="exploratory-factor-analysis-in-jasp-output-options" class="slide level2 unnumbered center">
+<h2>Exploratory factor analysis in JASP: output options</h2>
+<p><img data-src="../assets/images/slides/chapter13/efa-options099.png" class="shot" style="max-height: 360px" alt="JASP Exploratory Factor Analysis Output Options, Tables and Assumption checks. Box 5, teal, marks Factor correlations, ticked. Box 6, gold, marks KMO test, ticked. Box 7, gold, marks Bartlett's test, ticked."></p>
+<p><strong>Output Options:</strong> <span class="nb t">5</span><strong>Factor correlations</strong> <span class="nb">6</span><strong>KMO test</strong> <span class="nb">7</span><strong>Bartlett’s test</strong></p>
+</section>
+<section id="check-your-output-kmo-and-bartlett" class="slide level2 unnumbered center">
+<h2>Check your output: KMO and Bartlett</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Check your output</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Do your KMO and Bartlett figures match these? If so, the manager can go ahead.</strong></p>
+</div>
+</div>
+</div>
+<p><img data-src="../assets/images/slides/chapter13/kmo-bartlett.png" class="shot" style="height: 340px" alt="JASP Kaiser-Meyer-Olkin Test trimmed to the header, the Overall MSA and the Value_Q4 row, above Bartlett's Test. A gold box marks the overall MSA, 0.817. A teal box marks Value_Q4, 0.755, the lowest item. A teal box marks chi-squared, 1438.322, and df, 66. A gold box marks p, less than .001."></p>
+</section>
+<section id="check-your-output-how-many-factors" class="slide level2 unnumbered center">
+<h2>Check your output: how many factors</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Check your output</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Do your real and simulated eigenvalues match these? Three factors beat the random data.</strong></p>
+</div>
+</div>
+</div>
+<p><img data-src="../assets/images/slides/chapter13/parallel99.png" class="shot" style="width: 85%; max-height: 300px" alt="JASP Parallel Analysis table, components 1 to 4. Gold boxes mark the real data eigenvalues 3.320, 3.038, 2.806 and 0.445. Teal boxes mark the simulated 95th percentile eigenvalues 1.537, 1.383, 1.269 and 1.176. Components 1 to 3 carry an asterisk."></p>
+</section>
+<section id="loadings-three-clean-factors" class="slide level2 unnumbered center">
+<h2>Loadings: three clean factors</h2>
+<p><img data-src="../assets/images/slides/chapter13/loadings-blocks.png" class="shot" style="max-height: 420px" alt="JASP Factor Loadings for 12 items and three factors. Gold boxes mark three blocks: Content_Q1 to Q4 load 0.817 to 0.895 on factor 1, Network_Q1 to Q4 load 0.798 to 0.837 on factor 2, and Value_Q1 to Q4 load 0.774 to 0.872 on factor 3. Every other cell is blank."></p>
+<ul>
+<li class="fragment"><strong>Factor 1 = content</strong>, factor 2 = <strong>network</strong>, factor 3 = <strong>value</strong></li>
+<li class="fragment">Every item: <strong>.77 or above</strong> on its own factor, blank elsewhere</li>
+</ul>
+</section>
+<section id="factor-characteristics-variance-explained" class="slide level2 unnumbered center">
+<h2>Factor characteristics: variance explained</h2>
+
+<img data-src="../assets/images/slides/chapter13/characteristics.png" class="shot r-stretch" alt="JASP Factor Characteristics. Under Rotated solution, teal boxes mark SumSq. Loadings, 2.950, 2.672 and 2.608. Gold boxes mark Proportion var., 0.246, 0.223 and 0.217, and the cumulative 0.686 for factor 3."><ul>
+<li class="fragment"><strong>Factor 1:</strong> 2.950 ÷ 12 items = <strong>0.246</strong>, a quarter of the variation</li>
+<li class="fragment"><strong>Three factors together: 68.6%</strong></li>
+</ul>
+</section>
+<section id="variance-explained-by-factor-2" class="slide level2 unnumbered center">
+<h2>Variance explained by factor 2</h2>
+<p><strong>Calculate factor 2’s share of the variation from its SumSq. Loadings, 2.672.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> ____ ÷ ____ = ____, about ____%.</p>
+<div class="af-key" data-answers="2.672 | 12 | .223/.22 | 22/22.3">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> <strong>2.672</strong> ÷ <strong>12</strong> = <strong>0.223</strong>, about <strong>22</strong>%.</p>
+<p><strong>Managerial decision:</strong> network quality accounts for a little over a fifth of the variation in the 12 answers, so the networking score carries real weight in the report.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="factor-correlations-three-separate-qualities" class="slide level2 unnumbered center">
+<h2>Factor correlations: three separate qualities</h2>
+<p><img data-src="../assets/images/slides/chapter13/factor-correlations.png" class="shot" style="max-height: 280px" alt="JASP Factor Correlations for three factors. Gold boxes mark the correlations between factors: −0.068 for factors 1 and 2, −0.018 for factors 1 and 3, and −0.040 for factors 2 and 3."></p>
+<ul>
+<li class="fragment">All three correlations close to <strong>0</strong>, the largest <strong>−0.068</strong></li>
+<li class="fragment"><strong>For the manager:</strong> a good content score says <strong>nothing</strong> about value or networking</li>
+</ul>
+</section>
+<section id="practice-question-communality-for-four-items" class="slide level2 unnumbered center">
+<h2>Practice question: communality for four items</h2>
+<p><strong>On your laptop or phone: calculate each communality to 3 decimals, then press Check.</strong></p>
+<p><img data-src="../assets/images/slides/chapter13/loadings-practice.png" class="shot" style="max-height: 110px" alt="JASP Factor Loadings trimmed to four rows. Gold boxes mark the loadings: Content_Q2 0.895 on factor 1, Network_Q1 0.808 on factor 2, Value_Q4 0.872 on factor 3 and Value_Q1 0.774 on factor 3. Teal boxes mark the uniqueness: 0.200, 0.343, 0.233 and 0.394."></p>
+<div class="check-table">
+
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Item</th>
+<th data-quarto-table-cell-role="th">Loading × loading</th>
+<th data-quarto-table-cell-role="th">1 − uniqueness</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Content_Q2</td>
+<td><input data-a="0.801" data-tol="0.0015" aria-label="Content_Q2 loading squared"></td>
+<td><input data-a="0.800" data-tol="0.0015" aria-label="Content_Q2 one minus uniqueness"></td>
+</tr>
+<tr class="even">
+<td>Network_Q1</td>
+<td><input data-a="0.653" data-tol="0.0015" aria-label="Network_Q1 loading squared"></td>
+<td><input data-a="0.657" data-tol="0.0015" aria-label="Network_Q1 one minus uniqueness"></td>
+</tr>
+<tr class="odd">
+<td>Value_Q4</td>
+<td><input data-a="0.760" data-tol="0.0015" aria-label="Value_Q4 loading squared"></td>
+<td><input data-a="0.767" data-tol="0.0015" aria-label="Value_Q4 one minus uniqueness"></td>
+</tr>
+<tr class="even">
+<td>Value_Q1</td>
+<td><input data-a="0.599" data-tol="0.0015" aria-label="Value_Q1 loading squared"></td>
+<td><input data-a="0.606" data-tol="0.0015" aria-label="Value_Q1 one minus uniqueness"></td>
+</tr>
+</tbody>
+</table>
+
+<div class="ct-bar"><button type="button" class="ct-check">Check</button><button type="button" class="ct-clear af-alt">Clear</button><button type="button" class="ct-copy af-alt">Copy table</button><button type="button" class="ct-show af-alt">Show answers</button><span class="ct-msg" aria-live="polite"></span></div>
+</div>
+</section>
+<section id="forum-post-communality-for-four-items" class="slide level2 unnumbered center">
+<h2>Forum post: communality for four items</h2>
+<ul>
+<li class="fragment"><strong>Copy table</strong> and paste your checked figures into the <strong>chapter 13 forum</strong> on Moodle</li>
+<li class="fragment">Add one sentence: which of the four questions would you <strong>reword</strong> first, and why?</li>
+<li class="fragment">Read two classmates’ posts and reply to one</li>
+</ul>
+</section>
+<section id="break-1" class="slide level2 unnumbered big center">
+<h2>Break</h2>
+<p>10 minutes</p>
+</section>
+<section id="your-turn-content-and-value-only" class="slide level2 unnumbered big center">
+<h2>Your turn: content and value only</h2>
+<div class="work-time">
+<p>10 minutes</p>
+</div>
+<ul>
+<li>Remove the four <strong>Network</strong> items from <strong>Variables</strong>, in <strong>both</strong> analyses</li>
+<li><strong>Number of Factors/Components</strong> first, then the EFA with that number</li>
+<li>Then answer questions 1 to 3</li>
+</ul>
+</section>
+<section id="question-1-can-the-eight-items-be-factored" class="slide level2 unnumbered center">
+<h2>Question 1: can the eight items be factored?</h2>
+<p><strong>Read KMO and Bartlett’s test and decide.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> KMO = ____, Bartlett <em>p</em> ____. Decision: ____.</p>
+<div class="af-key" data-answers=".825/.83 | <.001 | goahead/proceed/go">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> KMO = <strong>.825</strong>, Bartlett <em>p</em> <strong>&lt; .001</strong>. Decision: <strong>go ahead</strong>, since KMO is above .60 and <em>p</em> is below .05.</p>
+<p><strong>Managerial decision:</strong> the eight content and value items share enough to look for factors.</p>
+</div>
+</div>
+</div>
+</div>
+<p><img data-src="../assets/images/slides/chapter13/yourturn-eight-checks.png" class="shot" style="max-height: 300px" alt="JASP output for the eight Content and Value items, trimmed to the overall KMO and Bartlett's test. A gold box marks the overall MSA, 0.825. A gold box marks Bartlett's p, less than .001."></p>
+</section>
+<section id="question-2-how-many-factors-for-eight-items" class="slide level2 unnumbered center">
+<h2>Question 2: how many factors for eight items?</h2>
+<p><strong>Compare the real and simulated eigenvalues and select the number of factors.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> keep ____ factors, since factor ____ has a real eigenvalue of ____ against ____.</p>
+<div class="af-key" data-answers="2/two | 3/three | .444 | 1.138">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> keep <strong>2</strong> factors, since factor <strong>3</strong> has a real eigenvalue of <strong>0.444</strong> against <strong>1.138</strong>.</p>
+<p><strong>Managerial decision:</strong> the shorter survey measures two qualities, content and value, so the manager plans two scores. Type 2 in the EFA’s Number of factors.</p>
+</div>
+</div>
+</div>
+</div>
+<p><img data-src="../assets/images/slides/chapter13/yourturn-eight-parallel099.png" class="shot" style="max-height: 240px" alt="JASP Parallel Analysis for the eight content and value items, components 1 to 3. Gold boxes mark the real eigenvalues 3.210, 2.934 and 0.444. Teal boxes mark the simulated 95th percentile eigenvalues 1.395, 1.245 and 1.138. Components 1 and 2 carry an asterisk."></p>
+</section>
+<section id="question-3-where-does-value_q4-belong" class="slide level2 unnumbered center">
+<h2>Question 3: where does Value_Q4 belong?</h2>
+<p><strong>Assess whether Value_Q4 belongs to its factor.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> Value_Q4 loads ____ on factor ____ and below ____ on the other, so it ____.</p>
+<div class="af-key" data-answers=".873/.87 | 2/two | .40/.4/.30/.3 | belongs/belong">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> Value_Q4 loads <strong>.873</strong> on factor <strong>2</strong> and below <strong>.40</strong> on the other, so it <strong>belongs</strong>.</p>
+<p><strong>Managerial decision:</strong> keep Value_Q4 in the value score. Its loading is the highest of the value items.</p>
+</div>
+</div>
+</div>
+</div>
+<p><img data-src="../assets/images/slides/chapter13/yourturn-eight-loadings.png" class="shot" style="max-height: 300px" alt="JASP Factor Loadings for the eight items and two factors. Content_Q1 to Q4 load 0.815 to 0.891 on factor 1. Value_Q1 to Q4 load 0.773 to 0.873 on factor 2. A gold box marks Value_Q4's loading on factor 2, 0.873. A teal box marks its uniqueness, 0.234."></p>
+</section>
+<section id="self-study-force-two-factors-on-all-twelve" class="slide level2 unnumbered big center">
+<h2>Self-study: force two factors on all twelve</h2>
+<div class="work-time">
+<p>After class</p>
+</div>
+<ul>
+<li>Put the four <strong>Network</strong> items back</li>
+<li><strong>Number of factors:</strong> type <strong>2</strong> in the EFA</li>
+<li>Then answer question 4</li>
+</ul>
+</section>
+<section id="self-study-question-4-what-happens-to-the-value-items" class="slide level2 unnumbered center" style="font-size: 0.9em">
+<h2>Self-study question 4: what happens to the value items?</h2>
+<p><strong>Assess where the four Value items belong with two factors.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> the Value items load ____ and have uniqueness ____ to ____, so they ____. The manager should keep ____ factors.</p>
+<div class="af-key" data-answers="below.40/below.4/blank/below.40onboth/weakly | .969 | .980/.98 | belongtoneither/areweak/belongtonofactor/neither | 3/three">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> the Value items load <strong>below .40 on both factors</strong> and have uniqueness <strong>.969</strong> to <strong>.980</strong>, so they <strong>belong to neither factor</strong>. The manager should keep <strong>3</strong> factors.</p>
+<p><strong>Managerial decision:</strong> forcing two scores throws the value quality away. Keep three factors, as parallel analysis said. This is a case where the fix is the number of factors, and no item is deleted.</p>
+</div>
+</div>
+</div>
+</div>
+<p><img data-src="../assets/images/slides/chapter13/yourturn-two-factors.png" class="shot" style="max-height: 220px" alt="JASP Factor Loadings for 12 items with two factors forced. Content_Q1 to Q4 load 0.828 to 0.894 on factor 1, Network_Q1 to Q4 load 0.788 to 0.839 on factor 2. The four Value rows have no loading shown. A gold box marks their uniqueness, 0.974, 0.980, 0.969 and 0.973."></p>
+</section>
+<section id="what-to-report-for-an-exploratory-factor-analysis" class="slide level2 unnumbered center" style="font-size: 0.86em">
+<h2>What to report for an exploratory factor analysis</h2>
+<ul>
+<li class="fragment">the <strong>items</strong>, <strong>method</strong> and <strong>rotation</strong>, then <strong>KMO</strong> and <strong>Bartlett’s</strong> χ²(df), <em>p</em></li>
+<li class="fragment">the <strong>number of factors</strong>, the <strong>variance explained</strong> and the <strong>loadings</strong></li>
+<li class="fragment">every <strong>removed item</strong>, the figure that failed and the reason, or “no item was removed”</li>
+</ul>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Report sentence for the 12 event items</strong></p>
+</div>
+<div class="callout-content">
+<p>An exploratory factor analysis of the 12 items (minimum residual, promax rotation) gave KMO = .82, and Bartlett’s test was significant, χ²(66) = 1438.32, <em>p</em> &lt; .001. Parallel analysis retained three factors, content, network and value, which explained 69% of the variance. Every item loaded .77 or above on its own factor, with no other loading above .10. No item was removed.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="recap-from-twelve-answers-to-three-scores" class="slide level2 unnumbered center">
+<h2>Recap: from twelve answers to three scores</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Six steps for an exploratory factor analysis</strong></p>
+</div>
+<div class="callout-content">
+<ol type="1">
+<li class="fragment"><strong>Correlations:</strong> blocks of items at r .30 or more</li>
+<li class="fragment"><strong>Suitability:</strong> KMO .60 or above, Bartlett’s <em>p</em> below .05</li>
+<li class="fragment"><strong>Number of factors:</strong> parallel analysis, checked against the scree plot</li>
+<li class="fragment"><strong>Extract and rotate:</strong> minimum residual, promax</li>
+<li class="fragment"><strong>Loadings:</strong> .50 or more on one factor, below .30 elsewhere, communality .40 or more. Delete one item at a time, only when the number of factors is right and the meaning fails too, then run again</li>
+<li class="fragment"><strong>Name and report</strong>, then test the structure with <strong>CFA</strong>, chapter 14</li>
+</ol>
+</div>
+</div>
+</div>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="chapter13-efa_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="chapter13-efa_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="chapter13-efa_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="chapter13-efa_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="chapter13-efa_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="chapter13-efa_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="chapter13-efa_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="chapter13-efa_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="chapter13-efa_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="chapter13-efa_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="chapter13-efa_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'scrollSnap': "proximity",
+'scrollLayout': "compact",
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true,"theme":"whiteboard","boardmarkerWidth":4,"chalkWidth":5},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: true,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 6.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
