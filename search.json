@@ -3001,6 +3001,66 @@
     ]
   },
   {
+    "objectID": "lecture-slides.html",
+    "href": "lecture-slides.html",
+    "title": "Lecture slides",
+    "section": "",
+    "text": "Lecture slides\nEach chapter has a lecture deck and a tutorial deck. Two further decks, for sessions 1 and 2, cover the coursework report.",
+    "crumbs": [
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
+    ]
+  },
+  {
+    "objectID": "lecture-slides.html#chapter-1-data-measurement-scales-and-descriptive-statistics",
+    "href": "lecture-slides.html#chapter-1-data-measurement-scales-and-descriptive-statistics",
+    "title": "Lecture slides",
+    "section": "Chapter 1: Data, measurement scales and descriptive statistics",
+    "text": "Chapter 1: Data, measurement scales and descriptive statistics\n\n\n\nDeck\nCovers\n\n\n\n\nChapter 1 lecture\nCases and variables, population and sample, measurement scales, frequency tables, centre and spread, and a staffing decision\n\n\nChapter 1 tutorial\nThe variable audit, four outputs in JASP or PocketStat, three questions from your own output, and the manager summary\n\n\n\nChapter: 1.",
+    "crumbs": [
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
+    ]
+  },
+  {
+    "objectID": "lecture-slides.html#chapters-9-and-10-spearmans-rho-and-chi-squared-tests",
+    "href": "lecture-slides.html#chapters-9-and-10-spearmans-rho-and-chi-squared-tests",
+    "title": "Lecture slides",
+    "section": "Chapters 9 and 10: Spearman’s rho and chi-squared tests",
+    "text": "Chapters 9 and 10: Spearman’s rho and chi-squared tests\n\n\n\nDeck\nCovers\n\n\n\n\nChapters 9 and 10 slides\nSpearman’s rho for ranked data, the chi-squared goodness-of-fit test, the chi-squared test of association with Cramér’s V, and a self-checking practice table\n\n\n\nChapters: 9 and 10.",
+    "crumbs": [
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
+    ]
+  },
+  {
+    "objectID": "lecture-slides.html#chapters-11-and-12-simple-linear-regression-and-data-preparation",
+    "href": "lecture-slides.html#chapters-11-and-12-simple-linear-regression-and-data-preparation",
+    "title": "Lecture slides",
+    "section": "Chapters 11 and 12: Simple linear regression and data preparation",
+    "text": "Chapters 11 and 12: Simple linear regression and data preparation\n\n\n\nDeck\nCovers\n\n\n\n\nChapters 11 and 12 slides\nPredictor and outcome, screening a file in Google Sheets, the fitted line, R², F and the slope’s t-test in JASP, predictions and the residual plot\n\n\n\nChapters: 11 and 12.",
+    "crumbs": [
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
+    ]
+  },
+  {
+    "objectID": "lecture-slides.html#chapter-13-exploratory-factor-analysis",
+    "href": "lecture-slides.html#chapter-13-exploratory-factor-analysis",
+    "title": "Lecture slides",
+    "section": "Chapter 13: Exploratory factor analysis",
+    "text": "Chapter 13: Exploratory factor analysis\n\n\n\nDeck\nCovers\n\n\n\n\nChapter 13 slides\nFactors and loadings, communality, eigenvalues and parallel analysis, KMO and Bartlett’s test, EFA or PCA, an exploratory factor analysis of 12 event survey items in JASP, and the report sentence",
+    "crumbs": [
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
+    ]
+  },
+  {
+    "objectID": "lecture-slides.html#coursework-sessions",
+    "href": "lecture-slides.html#coursework-sessions",
+    "title": "Lecture slides",
+    "section": "Coursework sessions",
+    "text": "Coursework sessions\nEach coursework session has one slide deck. A deck opens with the session’s activities and ends with a recap. It is a summary of the chapters it draws on, so read the chapter for the full explanation, the worked examples and the Try It exercises.\nThe decks open in the browser. Press F for full screen and Esc for an overview of every slide. The live tools in some decks need an internet connection.\n\nSession 1: Methods for the coursework report\n\n\n\nDeck\nCovers\n\n\n\n\nSession 1 slides\nDescribing a sample, the independent samples t-test with Levene’s test and Cohen’s d, Pearson correlation with R² and the scatterplot, Porter’s Five Forces, and how to put a report together\n\n\n\nChapters: 2, 5, 6 and 9.\n\n\nSession 2: Tests for one and two groups\n\n\n\nDeck\nCovers\n\n\n\n\nSession 2 slides\nHow a report is marked, RBV and VRIO, the one-sample t-test, the Wilcoxon signed-rank test, the Mann-Whitney U test and the paired samples t-test\n\n\n\nChapters: 4 and 5.\nFurther decks are added as each session is taught.",
+    "crumbs": [
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
+    ]
+  },
+  {
     "objectID": "weeks/week12.html",
     "href": "weeks/week12.html",
     "title": "Data preparation for factor modelling",
@@ -3144,13 +3204,178 @@
     ]
   },
   {
+    "objectID": "weeks/week13.html",
+    "href": "weeks/week13.html",
+    "title": "Exploratory factor analysis",
+    "section": "",
+    "text": "Chapter 13: Exploratory Factor Analysis",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#this-chapters-lecture",
+    "href": "weeks/week13.html#this-chapters-lecture",
+    "title": "Exploratory factor analysis",
+    "section": "This chapter’s lecture",
+    "text": "This chapter’s lecture\n\nClass Exploratory factor analysis 1 hour 5 minutes · 2 activities\n\n\n\nAcquisition\n1 Understanding EFA\n⏱ 30 min\nFactors, loadings and communality, and the checks before an EFA.\n\n\nInvestigation\n2 Run the EFA\n⏱ 35 min\nThe 12 event items in JASP: KMO, parallel analysis and the loadings.",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#learning-objectives",
+    "href": "weeks/week13.html#learning-objectives",
+    "title": "Exploratory factor analysis",
+    "section": "Learning objectives",
+    "text": "Learning objectives\nAfter studying this chapter you should be able to:\n\nExplain what a factor loading says about a survey item. CLO 5\nInterpret the KMO measure of sampling adequacy before an EFA. CLO 5\nRun an exploratory factor analysis on the twelve event items in JASP. CLO 5\nCalculate an item’s communality from its loadings by hand. CLO 5\nSelect the number of factors to keep using parallel analysis. CLO 5\nAssess whether an item belongs to its factor from its loadings and cross-loadings. CLO 5\n\nThe tag after each objective names the course learning outcome it serves.\n\n\n\n\n\n\nNoteHow to use this chapter\n\n\n\nThis chapter is taught in one 3-hour class, with two 10-minute breaks. Put your self-study time into the worked examples and the Try It exercises first, with the dataset open in JASP.\nThis chapter uses Pearson’s r from chapter 9, the chi-squared statistic from chapter 10, and the idea of a score built from a group of survey items from chapter 12. Chapter 14 tests the structure we find here with a confirmatory factor analysis.\nYou are permitted to use Google NotebookLM to brainstorm the concepts. Complete the worked examples and the Try It exercises yourself, with no AI assistance. The full policy is on the Using AI on This Module page.\n\n\nIn chapter 11 we predicted intention to return from one satisfaction score. That score was an average of survey items. In this chapter we test whether a set of items belongs together in one score at all.",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#sec-twelve-answers",
+    "href": "weeks/week13.html#sec-twelve-answers",
+    "title": "Exploratory factor analysis",
+    "section": "Twelve answers, three scores",
+    "text": "Twelve answers, three scores\nThe event survey asks each customer 12 questions, each answered on a 1 to 5 scale. The question names suggest three groups of four:\n\nContent_Q1 to Content_Q4 ask about the quality of the talks and sessions\nValue_Q1 to Value_Q4 ask about value for money\nNetwork_Q1 to Network_Q4 ask about the chance to meet other people.\n\n\n\n\n\n\n\nFigure 28.1: The 12 survey items in the JASP data view, first ten customers\n\n\n\nA questionnaire designer can give a question any name. The name tells us what the designer intended, and the customers’ answers tell us what the question measures. If the four content questions measure one quality, a customer who enjoyed the content should rate all four of them high, and a customer who found it dull should rate all four low. The four answers then move together, and we can add them into one content score.\nLet’s say a manager adds the four value questions into a value score, and one of them, through its wording, partly measures content. A price decision judged on that score would rest partly on the content of the talks. So before we build a score, we check that its items measure one thing.",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#sec-what-efa",
+    "href": "weeks/week13.html#sec-what-efa",
+    "title": "Exploratory factor analysis",
+    "section": "What exploratory factor analysis does",
+    "text": "What exploratory factor analysis does\nExploratory factor analysis (EFA) is a statistical method that finds a small number of unobserved factors that explain the correlations among a larger set of measured items. It is exploratory because we fix no groups in advance: the data shows how the items group. In chapter 14 we meet confirmatory factor analysis, where we name the groups first and then test them.\nA factor is an unobserved, underlying variable, a latent construct, that explains why a group of measured items correlate with each other. Content quality is a latent construct: we can ask about it in four questions, and no single question captures it fully. The factor carries what the four answers share. Each item also carries a unique part, made of its own wording and of random noise.\nJASP draws this idea as a path diagram. Each item we ask sits in a box, each factor we infer sits in a circle, and the arrows run from the factor to the item, since the quality drives the answer.\n\n\n\n\n\n\nFigure 28.2: The path diagram for a three-factor EFA of the 12 items\n\n\n\nEFA serves two purposes for a manager:\n\nDeveloping and testing a questionnaire. It shows whether each item measures the quality it was written to measure, and it finds items that measure two qualities or none, so they can be reworded or removed.\nMaking decisions. The manager reports one score per quality in place of 12 answers, and a score built from tested items is defensible to a board or an auditor.\n\nWe run an EFA in six steps, and the rest of this chapter follows them in order:\n\nCorrelations: do the items correlate in groups?\nSuitability: KMO and Bartlett’s test. Do the items share enough to factor?\nNumber of factors: eigenvalues, the scree plot and parallel analysis.\nExtract and rotate: JASP’s defaults, minimum residual and promax.\nRead the loadings: keep, reword or delete each item, then run again.\nName and report: a name for each factor, and the report sentence.",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#sec-correlation-matrix",
+    "href": "weeks/week13.html#sec-correlation-matrix",
+    "title": "Exploratory factor analysis",
+    "section": "Step 1: the correlation matrix",
+    "text": "Step 1: the correlation matrix\nEFA starts from the correlations between items. Pearson’s r, from chapter 9, runs from −1 to 1. A correlation matrix shows r for every pair of items in one table. To read one cell, go along the row of one item and down the column of the other. The dash on the diagonal is an item with itself. JASP fills only the lower half, since the upper half repeats it: Content_Q1 with Content_Q2 is the same pair as Content_Q2 with Content_Q1.\nWith 12 items there are \\(12 \\times 11 \\div 2 = 66\\) pairs. In general a set of \\(p\\) items gives \\(p(p-1)/2\\) pairs, where \\(p\\) is the number of items.\nIn JASP, choose Regression → Correlation, move the 12 items into Variables, and untick Report significance. Under Plots, tick Heatmap to see the same matrix in colour.\n\n\n\n\n\n\nFigure 28.3: The correlation table for the 12 items\n\n\n\nWe judge each correlation against a rule of thumb used before any factor analysis (Tabachnick & Fidell, 2019):\n\n\n\nTable 28.1: Decision rule for a correlation matrix before an EFA\n\n\n\n\n\n\n\n\n\n\nIf\nReading\nDecision\n\n\n\n\nr of .30 or more between two items\nThey share something\nThey may belong to the same factor\n\n\nr below .30\nLittle in common\nProbably different factors\n\n\nAn item below .30 with every other item\nIt shares little with any item\nExpect a weak item, and check it in step 5\n\n\nBlocks of items at .30 or more\nGroups exist\nGo ahead to step 2\n\n\n\n\n\n\n\nWorked example 13.1\n\nReading the correlation matrix\n\nUse Figure 28.3 and the heatmap in Figure 28.4.\nRead the correlation of Content_Q2 with Content_Q1 and of Value_Q1 with Content_Q1. Decide for each pair whether the two items may belong to the same factor, then decide whether the 12 items are worth taking to step 2.\n\n\nStep 1, the first pair: the Content_Q2 row meets the Content_Q1 column at r = .646. This is above .30, so the two items share something and may belong to the same factor. A customer who rates one content question high usually rates the other high.\nStep 2, the second pair: the Value_Q1 row meets the Content_Q1 column at r = −.083. This is close to zero and below .30, so the two items probably belong to different factors. A customer’s content rating tells us almost nothing about their value rating.\nStep 3, the blocks: the heatmap shows three dark blocks along the diagonal. Inside each block, r runs from .52 to .69, and every pair of items from different blocks runs from −.12 to .11. The items form three groups, so we go ahead to step 2.\n\n\n\n\n\n\n\n\n\nFigure 28.4: The Pearson’s r heatmap for the 12 items, with the three blocks marked\n\n\n\nThe event survey is unusually clean. In most real surveys the blocks are fainter and some items correlate with two blocks, so steps 2 to 5 do the deciding.\n\n\n\n\n\n\nTipTry It 13.1: Read four correlations\n\n\n\nUse Figure 28.4. For each pair, read r, say whether it is .30 or more, and judge whether the two items are likely to belong to the same factor.\n\nContent_Q3 with Content_Q2\nValue_Q4 with Value_Q1\nNetwork_Q1 with Content_Q4\nValue_Q4 with Content_Q2\n\n\n\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\n\nr = .689, which is .30 or more, so the two items are likely to share a factor.\nr = .627, which is .30 or more, so likely to share a factor.\nr = −.117, below .30, so unlikely to share a factor.\nr = .106, below .30, so unlikely to share a factor. This is the largest correlation between two items from different groups, still well below .30.",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#sec-suitability",
+    "href": "weeks/week13.html#sec-suitability",
+    "title": "Exploratory factor analysis",
+    "section": "Step 2: KMO and Bartlett’s test",
+    "text": "Step 2: KMO and Bartlett’s test\nTwo checks tell us whether the items share enough to factor. Both appear in JASP’s Exploratory Factor Analysis under Output Options → Assumption checks.\nThe Kaiser-Meyer-Olkin measure (KMO), also called the measure of sampling adequacy, runs from 0 to 1 and says how much of the correlation between items is shared across the whole set. It compares each correlation with the partial correlation, the correlation that remains once every other item is held constant. When items share a factor, their correlations are large and their partial correlations small, and KMO comes out near 1 (Kaiser, 1974). We read KMO at two levels:\n\noverall: .60 or above means the items suit a factor analysis\nfor each item: an item’s own KMO below .50 means that item shares too little with the rest.\n\nBartlett’s test of sphericity tests the hypothesis that every correlation between the items is zero (Bartlett, 1950):\n\n\\(H_0\\): every population correlation between the items is zero, so there is nothing to factor\n\\(H_1\\): at least one population correlation differs from zero.\n\nThe test statistic is a chi-squared, as in chapter 10, with \\(p(p-1)/2\\) degrees of freedom, one for each pair of items. When \\(p\\) is below .05 we reject \\(H_0\\) and go ahead.\nA pass on Bartlett’s test means one thing only: the correlations are bigger than zero. With 200 customers, items that all correlate at a weak .15 still pass, at \\(p &lt; .001\\), so the strength of the correlations comes from step 1, and the .30 rule still applies. Both checks must pass:\n\n\n\nTable 28.2: Decision rule for KMO and Bartlett’s test\n\n\n\n\n\n\n\n\n\n\nIf\nDecision\nWrite\n\n\n\n\nKMO .60 or above and Bartlett \\(p\\) below .05\nGo ahead\nThe items suit a factor analysis\n\n\nKMO below .60\nStop\nThe items share too little to factor\n\n\nBartlett \\(p\\) of .05 or above\nStop\nThere is no evidence the items correlate\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 28.5: The KMO and Bartlett’s test tables for the 12 items\n\n\n\n\nWorked example 13.2\n\nCan the 12 event items be factored?\n\nUse Figure 28.5.\nRead the overall KMO, the lowest item KMO and Bartlett’s test. Decide whether the 12 items suit a factor analysis, and write up the checks for the manager.\n\n\nStep 1, KMO: the overall MSA is 0.817, above .60. The lowest item, Value_Q4, has a KMO of 0.755, above .50, so every item shares enough with the rest.\nStep 2, Bartlett’s test: \\(\\chi^2(66) = 1438.32\\), \\(p &lt; .001\\). The degrees of freedom are \\(12 \\times 11 \\div 2 = 66\\). With \\(p\\) below .05 we reject \\(H_0\\).\nStep 3, the decision: both checks pass, so we go ahead.\nStep 4, the write-up: KMO = .82, above .60, and Bartlett’s test \\(\\chi^2(66) = 1438.32\\), \\(p &lt; .001\\). The items suit a factor analysis. For the manager, the 12 answers share enough to look for underlying qualities, and no item is dropped at this step.\n\n\n\n\n\n\n\n\n\nTipTry It 13.2: A hotel’s seven questions\n\n\n\nA hotel ran the checks on 7 guest survey items. The figures are illustrative.\n\nKMO = .55\nBartlett’s test \\(\\chi^2(21) = 96.40\\), \\(p &lt; .001\\)\nThe lowest item, Wifi_Q1, has a KMO of .41.\n\n\nShow where the 21 degrees of freedom come from.\nWrite up the checks and decide whether the items suit a factor analysis.\nName the first thing the hotel should do.\n\n\n\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\n\n\\(7 \\times 6 \\div 2 = 21\\) pairs of items.\nKMO = .55, below .60, so the items do not suit a factor analysis. Bartlett’s test passes, but a pass only shows that the correlations are above zero, and both checks must pass.\nDrop Wifi_Q1, since its KMO of .41 is below .50, then run the checks again on the 6 remaining items. Every item’s KMO changes once one item leaves. For the next survey, reword the wifi question.",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#sec-number-of-factors",
+    "href": "weeks/week13.html#sec-number-of-factors",
+    "title": "Exploratory factor analysis",
+    "section": "Step 3: how many factors",
+    "text": "Step 3: how many factors\nBefore JASP can estimate the factors, we tell it how many to look for. Three tools help: the eigenvalues, the scree plot and parallel analysis. In JASP 0.99 all three come from Factor → Number of Factors/Components.\n\nEigenvalues\nCustomers differ in their answers to each question. JASP standardises each item, so each item brings 1 unit of variation, and the 12 items bring 12 units in all. An eigenvalue is the number of those units that one factor explains. Dividing by the number of items gives the factor’s share of the variation:\n\\[\\text{share of variation} = \\frac{\\text{eigenvalue}}{p}\\]\nwhere \\(p\\) is the number of items.\nFor the event survey the first eigenvalue is 3.320. Factor 1 explains \\(3.320 \\div 12 = 0.277\\), or 27.7%, of the variation in the 12 answers, as much as 3.3 questions on their own. The fourth eigenvalue is 0.445, so factor 4 explains \\(0.445 \\div 12 = 0.037\\), or 3.7%, less than a single question does. Eigenvalues rank the factors from largest to smallest. They leave open where to stop.\nAn older rule keeps every factor with an eigenvalue above 1, known as Kaiser’s rule. It tends to keep too many factors, so we use parallel analysis.\n\n\nThe scree plot\nA scree plot draws the eigenvalues in order, largest first. Scree is the loose rubble at the foot of a cliff, and the name describes the plot: a few large factors form the cliff, and the small ones lie flat after it. The point where the line drops and then flattens is the elbow. We keep the factors before the elbow.\n\n\n\n\n\n\nFigure 28.6: The scree plot for the 12 items, real data against simulated data\n\n\n\nIn Figure 28.6 the circles, our data, sit near 3 for the first three factors and drop to about 0.45 at factor 4. The elbow comes after factor 3. A clear elbow means each factor has strong items. Messy data gives a gentle slope, and two analysts can place the elbow differently, so the scree plot is a judgement that we confirm with parallel analysis.\n\n\nParallel analysis\nRandom answers still correlate a little by chance, so even random data has eigenvalues above zero. Parallel analysis tests each real eigenvalue against what chance alone gives (Horn, 1965). JASP builds random data sets of the same size, 200 customers and 12 items, with no factors in them, and computes their eigenvalues. JASP 0.99 reports the 95th percentile of 20 simulated data sets. We keep a factor while its real eigenvalue beats the simulated one, and stop at the first factor that loses.\nIn JASP, choose Factor → Number of Factors/Components, move the 12 items into Variables, and tick Set seed, leaving it at 1, so every run gives the same simulated values. JASP switches the correlation matrix to polychoric once the 1 to 5 items are in, since a single 1 to 5 item is ordinal. Leave the other options at their defaults.\n\n\n\n\n\n\nFigure 28.7: The Number of Factors/Components panel with the 12 items, Set seed and the polychoric correlation matrix\n\n\n\n\n\n\n\n\n\nFigure 28.8: The Parallel Analysis table for the 12 items\n\n\n\nFor the manager, a factor that beats chance is a real pattern in how customers answer, and a factor that loses describes chance, so a score built on it would report noise. When the eigenvalue rule, the scree plot and parallel analysis disagree, parallel analysis decides.\n\nWorked example 13.3\n\nHow many factors for the 12 items?\n\nUse Figure 28.8.\nCompare each real eigenvalue with its simulated one, select the number of factors, and calculate the share of variation the kept factors explain.\n\n\nStep 1, the comparison:\n\n\n\nTable 28.3: Real against simulated eigenvalues for the 12 items\n\n\n\n\n\nFactor\nReal eigenvalue\nSimulated, 95th percentile\nKeep?\n\n\n\n\n1\n3.320\n1.537\nYes\n\n\n2\n3.038\n1.383\nYes\n\n\n3\n2.806\n1.269\nYes\n\n\n4\n0.445\n1.176\nNo, stop\n\n\n\n\n\n\nStep 2, the decision: keep 3 factors, since factor 4 has a real eigenvalue of 0.445 against 1.176. JASP marks the three kept factors with an asterisk, and the scree plot’s elbow agrees.\nStep 3, the share explained: \\(3.320 + 3.038 + 2.806 = 9.164\\), and \\(9.164 \\div 12 = 0.764\\), so the first three factors explain 76.4% of the variation. Factor 4 would add 3.7%.\nStep 4, the reading: the data supports the three qualities the questionnaire was written to measure, so the manager plans three scores.",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#sec-run-efa",
+    "href": "weeks/week13.html#sec-run-efa",
+    "title": "Exploratory factor analysis",
+    "section": "Steps 4 and 5: running the EFA and reading the loadings",
+    "text": "Steps 4 and 5: running the EFA and reading the loadings\nWith the number of factors chosen, we run the EFA itself. Step 4, extract and rotate, uses JASP’s defaults. Extraction estimates the factors from the correlations, and JASP uses minimum residual. Rotation turns the factors so that each item loads strongly on as few factors as possible, which makes them easier to name. JASP’s default, promax, is an oblique rotation: it lets the factors correlate with each other.\nIn JASP:\n\nChoose Factor → Exploratory Factor Analysis and move the 12 items into Variables.\nType 3 in Number of factors, the number parallel analysis kept.\nUnder Analysis Options, leave Oblique, promax and the polychoric correlation matrix, both defaults.\nUnder Output Options, tick Factor correlations, KMO test and Bartlett’s test.\n\n\n\n\n\n\n\nFigure 28.9: The Exploratory Factor Analysis panel: items, number of factors, rotation and correlation matrix\n\n\n\n\n\n\n\n\n\nFigure 28.10: The Output Options for the EFA, with factor correlations, KMO and Bartlett’s test ticked\n\n\n\n\nFactor loadings\nA factor loading is the strength of the link between an item and a factor, on a scale from −1 to 1. With factors that barely correlate, we read a loading like a correlation between the item and the factor. In the path diagram a thicker arrow shows a larger loading. A negative loading means the item runs the other way, usually a reverse-worded question, which needs recoding before the score is built. None of the 12 event items is reverse-worded.\nJASP hides any loading below .40, so a blank cell is a loading below .40. To see every loading, drag Display loadings above to 0 under Output Options.\n\n\n\n\n\n\nFigure 28.11: The factor loadings for the 12 items and three factors\n\n\n\nWe judge each loading against two cut-offs:\n\n.50 or more: the item measures that factor well\nbelow .30: the item has little to do with that factor.\n\nFor the manager, a high loading means the question measures the quality, so it counts in that score. A low loading means the question measures something else. For the analyst, the loadings name the factors: the four content items load high on factor 1, so we call factor 1 content. JASP numbers the factors by size, so in Figure 28.11 factor 1 is content, factor 2 network and factor 3 value, an order that differs from the question names.\n\n\nCommunality and uniqueness\nThe communality of an item is the share of its variation that the factors explain together. When the factors barely correlate, the communality is close to the sum of the item’s squared loadings:\n\\[h^2_i \\approx \\lambda_{i1}^2 + \\lambda_{i2}^2 + \\dots + \\lambda_{ik}^2\\]\nwhere \\(h^2_i\\) is the communality of item \\(i\\), \\(\\lambda_{ij}\\) is the loading of item \\(i\\) on factor \\(j\\), and \\(k\\) is the number of factors. The uniqueness is the rest, the share left to the item’s own wording and to noise:\n\\[u^2_i = 1 - h^2_i\\]\nwhere \\(u^2_i\\) is the uniqueness of item \\(i\\). JASP prints the uniqueness in the last column of the loadings table, so we find the communality as 1 minus that figure.\nAn item with a communality below .40 is a weak item: the factors explain under 40% of it (Costello & Osborne, 2005). The same warning reads as a uniqueness above .60. For the manager, a high communality means the answer reflects mostly the quality itself. A communality below .40 means most of the answer comes from wording and noise, so the question needs rewording.\n\nWorked example 13.4\n\nContent_Q2: loading, communality and uniqueness\n\nIn Figure 28.11, Content_Q2 loads .895 on factor 1, with blank cells on factors 2 and 3, and JASP prints its uniqueness as 0.200.\nAssess whether Content_Q2 belongs to factor 1. Calculate its communality from the loading, check it against the uniqueness, and interpret both for the manager.\n\n\nStep 1, the loading: .895 is above .50, and the blank cells mean its loadings on factors 2 and 3 are below .40. With Display loadings above at 0 they read 0.034 and 0.074, both below .30. Content_Q2 is a strong measure of factor 1, content.\nStep 2, the communality from the loading: \\(0.895 \\times 0.895 = 0.801\\).\nStep 3, the check: \\(1 - 0.200 = 0.800\\), which agrees to within 0.001. The small gap comes from the hidden loadings and the small correlations between the factors. All three loadings squared add to \\(0.801 + 0.034^2 + 0.074^2 = 0.807\\).\nStep 4, the reading: the content factor explains about 80% of the variation in Content_Q2, well above .40, and the other 20% is the question’s own wording and noise. The manager keeps Content_Q2 in the content score.\n\n\n\n\n\n\n\n\n\nTipTry It 13.3: Communality for three more items\n\n\n\nThe loadings and uniquenesses come from the same JASP output.\n\n\n\nTable 28.4: Loadings and uniqueness for three items\n\n\n\n\n\nItem\nLoading on its factor\nUniqueness\n\n\n\n\nNetwork_Q1\n0.808\n0.343\n\n\nValue_Q4\n0.872\n0.233\n\n\nValue_Q1\n0.774\n0.394\n\n\n\n\n\n\nFor each item, calculate the communality two ways, as the loading squared and as 1 minus the uniqueness. Then name the question you would reword first, and give the reason.\n\n\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\n\n\n\nTable 28.5: Communality two ways\n\n\n\n\n\nItem\nLoading × loading\n1 − uniqueness\n\n\n\n\nNetwork_Q1\n\\(0.808 \\times 0.808 = 0.653\\)\n\\(1 - 0.343 = 0.657\\)\n\n\nValue_Q4\n\\(0.872 \\times 0.872 = 0.760\\)\n\\(1 - 0.233 = 0.767\\)\n\n\nValue_Q1\n\\(0.774 \\times 0.774 = 0.599\\)\n\\(1 - 0.394 = 0.606\\)\n\n\n\n\n\n\nThe two columns agree to within 0.01. Every item is above .40, so all three belong. Reword Value_Q1 first: it has the lowest communality, 0.606, so 39% of its variation lies outside the value factor.\n\n\n\n\n\nVariance explained and factor correlations\nJASP’s Factor Characteristics table gives, for each factor after rotation, the sum of squared loadings: the squared loadings down that factor’s column, added. Dividing by the number of items gives the factor’s share of the variation, as for an eigenvalue. These figures are slightly smaller than the eigenvalues of step 3, since the EFA sets aside each item’s uniqueness.\n\n\n\n\n\n\nFigure 28.12: The Factor Characteristics table for the three-factor EFA\n\n\n\nThe Factor Correlations table shows how far the factors move together. Promax lets them correlate, and in this survey they barely do: the largest is −0.068, between factors 1 and 2. For the manager, a good content score says nothing about value or networking. In many real surveys the factors correlate at .3 to .6, since a customer who likes the content tends to rate the value higher too.\n\n\n\n\n\n\nFigure 28.13: The Factor Correlations table for the three factors\n\n\n\n\nWorked example 13.5\n\nHow much does the content factor explain?\n\nUse Figure 28.12.\nCalculate the share of variation explained by factor 1 from its sum of squared loadings, read the cumulative share for the three factors, and interpret both for the manager.\n\n\nStep 1, factor 1: \\(2.950 \\div 12 = 0.246\\), so the content factor explains 24.6% of the variation in the 12 answers, about a quarter.\nStep 2, all three: JASP’s cumulative proportion for factor 3 is 0.686, so the three factors together explain 68.6% of the variation. The other 31.4% is the items’ uniqueness.\nStep 3, the reading: three scores carry about two thirds of the information in 12 answers. The manager reports three scores, each the average of its four items.\n\n\n\n\n\n\n\n\n\nTipTry It 13.4: Variance explained by factors 2 and 3\n\n\n\nUse Figure 28.12. Factor 2, network, has a sum of squared loadings of 2.672, and factor 3, value, has 2.608.\n\nCalculate each factor’s share of the variation.\nAdd the shares of all three factors and check the total against JASP’s cumulative 0.686.\n\n\n\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\n\nFactor 2: \\(2.672 \\div 12 = 0.223\\), about 22%. Factor 3: \\(2.608 \\div 12 = 0.217\\), about 22%.\n\\(0.246 + 0.223 + 0.217 = 0.686\\), which matches JASP. Each quality accounts for a little over a fifth of the variation, so each score carries real weight in the report.",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#sec-item-decisions",
+    "href": "weeks/week13.html#sec-item-decisions",
+    "title": "Exploratory factor analysis",
+    "section": "Belongs, cross-loads or weak",
+    "text": "Belongs, cross-loads or weak\nThe 12 event items are a clean case: every item loads .77 or above on one factor, and the largest hidden loading is 0.083. Real surveys rarely look like this. Each item falls into one of three groups:\n\n\n\nTable 28.6: Decision rule for each item\n\n\n\n\n\n\n\n\n\n\nIf\nThe item\nDecision\n\n\n\n\n.50 or more on one factor, below .30 on the others\nBelongs\nKeep\n\n\n.30 or more on a second factor too\nCross-loads\nCandidate to delete\n\n\nNo loading reaches .50\nWeak\nCandidate to delete\n\n\nCommunality below .40\nWeak\nCandidate to delete\n\n\n\n\n\n\nA cross-loading item loads on two factors, so the manager cannot say which quality it reports. A weak item adds noise. Either one blurs the score the manager will act on. The table says “candidate” on purpose, since a failed figure starts a check. Two real examples from the same file show why.\n\nA cross-loading caused by too many factors\nIf we ask JASP for 4 factors on the 12 items, one more than parallel analysis kept, JASP builds a fourth factor from whatever is left over.\n\n\n\n\n\n\nFigure 28.14: The loadings with four factors forced on the 12 items\n\n\n\nContent_Q1 now loads .821 on content and .424 on factor 4, so by the table it cross-loads. Factor 4 has only this one loading above .40, and a factor needs at least 3 items. The cause lies in step 3: we asked for too many factors. Back at 3 factors the cross-loading disappears and Content_Q1 belongs. So we check the number of factors before we blame an item.\n\n\nA weak item that measures something else\nThe file also holds Return_Intention, each customer’s stated intention to return, on a 1 to 5 scale. If we add it to the EFA as a 13th item, with 3 factors and Display loadings above set to 0.2, it loads .499 on content and .237 on value, with a uniqueness of 0.674.\n\n\n\n\n\n\nFigure 28.15: The loadings with Return_Intention added as a 13th item",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#sec-deleting",
+    "href": "weeks/week13.html#sec-deleting",
+    "title": "Exploratory factor analysis",
+    "section": "Deleting an item: why, when and how",
+    "text": "Deleting an item: why, when and how\nEvery deleted question is information the survey paid for, so deletion is a last resort. We delete an item only when three checks all fail, in this order:\n\nNumber of factors. The run uses the number parallel analysis chose. Content_Q1 cross-loaded only when we forced 4 factors, so we keep it.\nFigures. The item cross-loads, has no loading of .50 or more, or has a communality below .40.\nMeaning. The wording shows that the question measures something other than its factor.\n\nAn item whose figures fail while its meaning fits stays in, and we report it and reword it for the next survey. A set of items is never deleted only to raise a fit figure.\nWhen the three checks fail, we delete in five steps:\n\nOne item at a time, the worst first: the largest cross-loading or the lowest communality.\nRun the EFA again, with KMO, parallel analysis and the loadings, since every figure can change once one item leaves. An item that cross-loaded may belong once the worst item has gone.\nRepeat until every item belongs.\nKeep at least 3 items per factor. If a deletion would leave 2, keep the item and flag it.\nRecord each deleted item, the figure that failed and the reason, for the report.\n\nIn JASP, double-click an item in Variables to send it back to the list, and the output updates.\n\nWorked example 13.6\n\nShould Return_Intention stay in the measure?\n\nUse Figure 28.15: Return_Intention loads .499 on content and .237 on value, with a uniqueness of 0.674, in a 3-factor EFA of 13 items.\nApply the three deletion checks in order, decide whether to delete the item, and write up the decision.\n\n\nStep 1, number of factors: the run uses 3 factors, the number parallel analysis kept, so the number of factors is right.\nStep 2, figures: the communality is \\(1 - 0.674 = 0.326\\), about .33, below .40, and the highest loading, .499, falls just short of .50. The item is weak on both rules.\nStep 3, meaning: the other 12 questions ask how good the content, value and networking were. Return_Intention asks what the customer will do next, an outcome of those qualities. All three checks fail, so we delete it.\nStep 4, the write-up: Return_Intention was removed because its communality was .33, below .40, and it asks about an outcome of the event’s qualities. The EFA was run again on the 12 remaining items, and all 12 loaded .77 or more on one of 3 factors.\nStep 5, the reading: the manager reports three quality scores, and analyses intention to return as their outcome, in a regression like the one in chapter 11.\n\n\n\n\n\n\n\n\n\nTipTry It 13.5: A hotel’s guest survey\n\n\n\nA hotel ran an EFA on 5 guest survey items with 2 factors. The figures are illustrative.\n\n\n\nTable 28.7: A hotel’s loadings, illustrative figures\n\n\n\n\n\nItem\nFactor 1: service\nFactor 2: value\n\n\n\n\nStaff_Q1\n.78\n.05\n\n\nStaff_Q2\n.81\n.02\n\n\nStaff_Q3\n.52\n.47\n\n\nPrice_Q1\n.03\n.74\n\n\nPrice_Q2\n.08\n.32\n\n\n\n\n\n\n\nAssess each item: belongs, cross-loads or weak.\nCalculate the communality of Price_Q2 from its two loadings.\nDecide what the hotel should do with the two problem items.\n\n\n\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\n\nStaff_Q1, Staff_Q2 and Price_Q1 belong: each loads .50 or more on one factor and below .30 on the other. Staff_Q3 cross-loads, at .52 and .47. Price_Q2 is weak: its highest loading is .32.\n\\(0.32^2 + 0.08^2 = 0.1024 + 0.0064 = 0.109\\), about .11, far below .40.\nDelete neither item. Deleting Staff_Q3 would leave service with 2 items, and deleting Price_Q2 would leave value with 1, both below the minimum of 3. Report both items as flagged, and for the next survey reword Staff_Q3 and Price_Q2 and add questions so that each factor has at least 3 strong items.",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#sec-reporting",
+    "href": "weeks/week13.html#sec-reporting",
+    "title": "Exploratory factor analysis",
+    "section": "Step 6: naming and reporting",
+    "text": "Step 6: naming and reporting\nWe name each factor from the items that load on it: content, network and value. The report of an EFA gives:\n\nthe items, the extraction method and the rotation, then KMO and Bartlett’s \\(\\chi^2(df)\\), \\(p\\)\nthe number of factors and how it was chosen, the variance explained and the loadings\nevery removed item, the figure that failed and the reason, or the sentence “No item was removed”.\n\nAPA style drops the zero before the decimal point for KMO and loadings, since neither can exceed 1.\n\n\n\n\n\n\nNoteReport sentence for the 12 event items\n\n\n\nAn exploratory factor analysis of the 12 items (minimum residual, promax rotation) gave KMO = .82, and Bartlett’s test was significant, \\(\\chi^2(66) = 1438.32\\), \\(p &lt; .001\\). Parallel analysis retained three factors, content, network and value, which explained 69% of the variance. Every item loaded .77 or above on its own factor, with no other loading above .10. No item was removed.\n\n\n\n\n\n\n\n\nTipTry It 13.6: Content and value only\n\n\n\nA second event uses a shorter survey with only the content and value questions. In JASP, remove the four Network items from Variables in both analyses, run Number of Factors/Components with Set seed at 1, then run the EFA with the number of factors it suggests.\n\nRead KMO and Bartlett’s test, and decide whether the eight items can be factored.\nSelect the number of factors from the parallel analysis.\nAssess whether Value_Q4 belongs to its factor.\n\n\n\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\n\nKMO = .825 and Bartlett’s test \\(\\chi^2(28) = 983.98\\), \\(p &lt; .001\\). KMO is above .60 and \\(p\\) is below .05, so go ahead. The degrees of freedom are \\(8 \\times 7 \\div 2 = 28\\).\nThe real eigenvalues are 3.210, 2.934 and 0.444, against simulated values of 1.395, 1.245 and 1.138. Keep 2 factors, since factor 3 has a real eigenvalue of 0.444 against 1.138. The shorter survey measures two qualities, content and value.\nValue_Q4 loads .873 on factor 2 and below .40 on factor 1, so it belongs. Its uniqueness is 0.234, so its communality is \\(1 - 0.234 = 0.766\\). Dropping the network items left every loading within 0.01 of the 12-item run.\n\n\n\n\n\n\n\n\n\n\nTipTry It 13.7: Force two factors on all twelve\n\n\n\nA manager who wants only two scores asks JASP for two factors. Put the four Network items back and type 2 in the EFA’s Number of factors.\n\nDescribe the loadings and the uniqueness of the four Value items.\nDecide how many factors the manager should keep, and whether any item should be deleted.\n\n\n\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\n\nThe four Value items load below .40 on both factors, so their cells are blank, and their uniqueness runs from 0.969 to 0.980. The two factors explain only 2% to 3% of each value item, so the value items belong to neither factor.\nKeep 3 factors, as parallel analysis said. Forcing two scores throws the value quality away. Here the fix lies in the number of factors, and no item is deleted.",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#sec-efa-next",
+    "href": "weeks/week13.html#sec-efa-next",
+    "title": "Exploratory factor analysis",
+    "section": "EFA and the next chapter",
+    "text": "EFA and the next chapter\nEFA finds a structure from the data. For a new or adapted questionnaire, EFA comes first. For an established, published scale, or once an EFA has suggested a structure, we fix the groups in advance and test how well they fit with a confirmatory factor analysis, the subject of chapter 14. JASP’s Factor menu also lists Principal Component Analysis. It squeezes items into summary scores and keeps each item’s unique part, while EFA keeps only what the items share, so EFA’s factors stand for qualities. This module uses EFA.",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#section-summary",
+    "href": "weeks/week13.html#section-summary",
+    "title": "Exploratory factor analysis",
+    "section": "Section summary",
+    "text": "Section summary\nExploratory factor analysis finds a small number of unobserved factors that explain the correlations among a larger set of survey items. We run it in six steps. Step 1 looks for blocks of items that correlate at .30 or more, and the 12 event items form three clear blocks. Step 2 checks suitability: KMO = .82, above .60, and Bartlett’s test, \\(\\chi^2(66) = 1438.32\\), \\(p &lt; .001\\), shows the correlations are above zero. Step 3 chooses the number of factors with parallel analysis, which keeps a factor while its real eigenvalue beats chance, and three factors pass. Step 4 runs the EFA with minimum residual and promax. Step 5 reads the loadings: an item belongs with .50 or more on one factor and below .30 elsewhere, and a communality of .40 or more. Every event item loads .77 or above on its own factor, and the three factors explain 68.6% of the variation. We delete an item only when the number of factors is right and both its figures and its meaning fail, one item at a time, keeping at least 3 per factor. Step 6 names the factors, content, network and value, and reports them, so the manager can report three scores in place of 12 answers.",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
+    "objectID": "weeks/week13.html#references-and-further-reading",
+    "href": "weeks/week13.html#references-and-further-reading",
+    "title": "Exploratory factor analysis",
+    "section": "References and further reading",
+    "text": "References and further reading\nBartlett, M. S. (1950). Tests of significance in factor analysis. British Journal of Statistical Psychology, 3(2), 77-85. https://doi.org/10.1111/j.2044-8317.1950.tb00285.x\nCostello, A. B., & Osborne, J. W. (2005). Best practices in exploratory factor analysis: Four recommendations for getting the most from your analysis. Practical Assessment, Research, and Evaluation, 10, Article 7. https://doi.org/10.7275/jyj1-4868\nHorn, J. L. (1965). A rationale and test for the number of factors in factor analysis. Psychometrika, 30(2), 179-185. https://doi.org/10.1007/BF02289447\nKaiser, H. F. (1974). An index of factorial simplicity. Psychometrika, 39(1), 31-36. https://doi.org/10.1007/BF02291575\nTabachnick, B. G., & Fidell, L. S. (2019). Using multivariate statistics (7th ed.). Pearson.",
+    "crumbs": [
+      "Chapter 13: Exploratory Factor Analysis",
+      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Exploratory factor analysis<\/span>"
+    ]
+  },
+  {
     "objectID": "revision-question-bank.html",
     "href": "revision-question-bank.html",
     "title": "Revision Question Bank",
     "section": "",
     "text": "Revision Question Bank\nReleased so far: 6 of 10 practice notes and 0 of 6 decision questions. More practice notes and the Section B decision questions are added on 16 December and 23 December.",
     "crumbs": [
-      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
     ]
   },
   {
@@ -3160,7 +3385,7 @@
     "section": "Practice note 1. Order dispatch times (descriptive statistics)",
     "text": "Practice note 1. Order dispatch times (descriptive statistics)\nAn online fashion store promises that a typical order leaves the warehouse within 24 hours. The operations manager recorded the dispatch time of 150 orders over a month and ran descriptive statistics in JASP.\nResults: n = 150, mean = 31.0 hours, median = 20.0 hours, standard deviation = 22.4 hours, skewness = 1.8, minimum = 2 hours, maximum = 140 hours.\n21 orders took more than 72 hours to leave. 17 of these 21 were placed on Friday evening or at the weekend.\nManager’s note:\n\n\nThe dispatch times are ________ skewed, so the typical time is best reported with the ________.\n\n\nJudged by the typical time, the store ________ its 24-hour promise.\n\n\nThe mean sits well above the median because ________.\n\n\nThe problem the manager should target is ________.\n\n\nOne decision for next month is ________, because ________.\n\n\n\n\n\n\n\n\nTipModel answer\n\n\n\n\n\n\n\nPositively skewed. Median (20 hours).\n\n\nMeets the promise: the typical order leaves in 20 hours.\n\n\nA small number of very slow orders (up to 140 hours) pull the mean up.\n\n\nThe slow orders placed on Friday evening and at the weekend (17 of the 21 over 72 hours).\n\n\nFor example, a weekend packing shift or a later Friday cut-off message, because most slow orders fall at the weekend.",
     "crumbs": [
-      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
     ]
   },
   {
@@ -3170,7 +3395,7 @@
     "section": "Practice note 2. Status meeting slots (the normal distribution)",
     "text": "Practice note 2. Status meeting slots (the normal distribution)\nA project office books status meetings in 60-minute slots. Meeting lengths follow a normal distribution with a mean of 50 minutes and a standard deviation of 6 minutes. JASP gives the following.\nP(meeting longer than 60 minutes) = 0.048 (z = 1.67). The Q-Q plot points lie close to the line.\nWith 65-minute slots, P(meeting longer than 65 minutes) = 0.006 (z = 2.50).\nManager’s note:\n\n\nA normal model is fair here because ________.\n\n\nIn a month with 40 meetings, the manager should expect about ________ to overrun a 60-minute slot.\n\n\nMoving to 65-minute slots would ________, at the cost of ________.\n\n\nA cheaper option than longer slots is ________.\n\n\nMy recommendation is ________, because ________.\n\n\n\n\n\n\n\n\nTipModel answer\n\n\n\n\n\n\n\nThe Q-Q plot points lie close to the line.\n\n\nAbout 2 (0.048 × 40).\n\n\nCut overruns to about 0 in 40, at the cost of fewer meetings per room and manager each day.\n\n\nKeep 60-minute slots with a fixed agenda and a time-keeper.\n\n\nAny choice backed by the overrun figures and the cost of longer slots.",
     "crumbs": [
-      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
     ]
   },
   {
@@ -3180,7 +3405,7 @@
     "section": "Practice note 3. Cabin cleanliness against the airline target (one-sample t-test)",
     "text": "Practice note 3. Cabin cleanliness against the airline target (one-sample t-test)\nAn airline sets a target of 4.5 for cabin cleanliness on a 1 to 5 scale. The quality manager surveyed 100 passengers on one route and ran a one-sample t-test against 4.5, treating the score as scale.\nResults: n = 100, mean = 4.40, standard deviation = 0.45, t(99) = −2.22, p = .029, mean difference = −0.10, 95% confidence interval of the mean [4.31, 4.49].\nManager’s note:\n\n\nThe null hypothesis states that the route’s mean cleanliness score ________ the target of 4.5.\n\n\nSince p is ________ .05, the manager should ________ the null hypothesis.\n\n\nIn plain words for the head of cabin services: ________.\n\n\nThe confidence interval matters for the decision because ________.\n\n\nBefore the next survey, the manager should ________.\n\n\n\n\n\n\n\n\nTipModel answer\n\n\n\n\n\n\n\nEquals.\n\n\nLess than. Reject.\n\n\nPassengers rate cleanliness on this route slightly below the target, so the route is missing it.\n\n\nEvery plausible value lies below 4.5 (up to 4.49), so the shortfall is real but small, and targeted fixes are enough.\n\n\nFind the cabin areas with the most complaints, for example toilets or seat pockets, fix the weakest and survey again.",
     "crumbs": [
-      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
     ]
   },
   {
@@ -3190,7 +3415,7 @@
     "section": "Practice note 4. Triage software (paired t-test)",
     "text": "Practice note 4. Triage software (paired t-test)\nA clinic introduced triage software. The manager compared each of 20 nurses’ average assessment time in the month before and the month after the change with a paired t-test.\nResults: before, mean 12.4 minutes. After, mean 11.1 minutes. Mean difference −1.3 minutes, standard deviation of the differences 2.6 minutes.\nt(19) = −2.24, p = .038, 95% confidence interval of the difference [−2.52, −0.08].\nManager’s note:\n\n\nA paired test suits this study because ________.\n\n\nSince p is ________ .05, the manager should ________ the null hypothesis of no change.\n\n\nIn business terms, the software ________.\n\n\nThe test alone cannot prove that the software caused the change, because ________.\n\n\nThe decision the manager should take is ________.\n\n\n\n\n\n\n\n\nTipModel answer\n\n\n\n\n\n\n\nThe same nurses are measured before and after.\n\n\nLess than. Reject.\n\n\nCut assessment time by about 1.3 minutes (between 0.08 and 2.52).\n\n\nThere was no comparison group, and other changes such as fewer patients or more experienced staff could explain it.\n\n\nKeep the software and roll it out to a second clinic with a comparison clinic, then compare.",
     "crumbs": [
-      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
     ]
   },
   {
@@ -3200,7 +3425,7 @@
     "section": "Practice note 5. Supplier reliability (Mann-Whitney U test)",
     "text": "Practice note 5. Supplier reliability (Mann-Whitney U test)\nA construction firm uses 2 suppliers (Supplier A and Supplier B). Project managers rate each supplier’s delivery reliability on a 1 to 7 scale. The procurement manager compared the 2 suppliers with a Mann-Whitney U test.\nResults: Supplier A, n = 24, median = 6. Supplier B, n = 26, median = 4.\nU = 160, z = −2.95, p = .003, effect size r = 0.42.\nManager’s note:\n\n\nThe Mann-Whitney U test suits these data because ________.\n\n\nWith p ________ .05, the manager concludes that ________.\n\n\nAn effect size of r = 0.42 tells the manager that the difference is ________.\n\n\nSupplier ________ should be given more orders than Supplier ________, because ________.\n\n\nOne practical step, and the measure that will show it worked next quarter, is ________.\n\n\n\n\n\n\n\n\nTipModel answer\n\n\n\n\n\n\n\nThe ratings are ordinal and the 2 suppliers are independent groups.\n\n\nBelow. Delivery reliability is rated differently for the 2 suppliers, higher for Supplier A.\n\n\nMedium, large enough to act on.\n\n\nA, B, because A has the higher median (6 against 4).\n\n\nFor example, set delivery targets in Supplier B’s contract and review them monthly. Measure: Supplier B’s median rating next quarter.",
     "crumbs": [
-      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
     ]
   },
   {
@@ -3210,67 +3435,7 @@
     "section": "Practice note 6. On-time collection by ordering method (chi-squared test)",
     "text": "Practice note 6. On-time collection by ordering method (chi-squared test)\nA pharmacy compared on-time collection of repeat prescriptions between patients who ordered in its app and patients who ordered at the counter. A chi-squared test of independence was run on 240 patients.\nApp: 90 of 120 patients collected on time (75%). Counter: 70 of 120 patients collected on time (58%).\nχ²(1, N = 240) = 7.50, p = .006, Cramér’s V = 0.18. Smallest expected count = 40.\nManager’s note:\n\n\nThe test can be relied on because ________.\n\n\nWith p ________ .05, the manager concludes that on-time collection ________ ordering method.\n\n\nA Cramér’s V of 0.18 shows that the association is ________.\n\n\nThe pharmacy’s decision is to ________.\n\n\nThis result does not show that the app causes on-time collection, because ________.\n\n\n\n\n\n\n\n\nTipModel answer\n\n\n\n\n\n\n\nEvery expected count is above 5 (smallest 40).\n\n\nBelow. Depends on (is associated with).\n\n\nSmall (small to moderate accepted).\n\n\nEncourage counter patients to use the app, for example with help at the counter.\n\n\nPatients who choose the app may be younger or more organised, which could explain both.",
     "crumbs": [
-      "<span class='chapter-number'>28<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
-    ]
-  },
-  {
-    "objectID": "lecture-slides.html",
-    "href": "lecture-slides.html",
-    "title": "Lecture slides",
-    "section": "",
-    "text": "Lecture slides\nEach chapter has a lecture deck and a tutorial deck. Two further decks, for sessions 1 and 2, cover the coursework report.",
-    "crumbs": [
-      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
-    ]
-  },
-  {
-    "objectID": "lecture-slides.html#chapter-1-data-measurement-scales-and-descriptive-statistics",
-    "href": "lecture-slides.html#chapter-1-data-measurement-scales-and-descriptive-statistics",
-    "title": "Lecture slides",
-    "section": "Chapter 1: Data, measurement scales and descriptive statistics",
-    "text": "Chapter 1: Data, measurement scales and descriptive statistics\n\n\n\nDeck\nCovers\n\n\n\n\nChapter 1 lecture\nCases and variables, population and sample, measurement scales, frequency tables, centre and spread, and a staffing decision\n\n\nChapter 1 tutorial\nThe variable audit, four outputs in JASP or PocketStat, three questions from your own output, and the manager summary\n\n\n\nChapter: 1.",
-    "crumbs": [
-      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
-    ]
-  },
-  {
-    "objectID": "lecture-slides.html#chapters-9-and-10-spearmans-rho-and-chi-squared-tests",
-    "href": "lecture-slides.html#chapters-9-and-10-spearmans-rho-and-chi-squared-tests",
-    "title": "Lecture slides",
-    "section": "Chapters 9 and 10: Spearman’s rho and chi-squared tests",
-    "text": "Chapters 9 and 10: Spearman’s rho and chi-squared tests\n\n\n\nDeck\nCovers\n\n\n\n\nChapters 9 and 10 slides\nSpearman’s rho for ranked data, the chi-squared goodness-of-fit test, the chi-squared test of association with Cramér’s V, and a self-checking practice table\n\n\n\nChapters: 9 and 10.",
-    "crumbs": [
-      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
-    ]
-  },
-  {
-    "objectID": "lecture-slides.html#chapters-11-and-12-simple-linear-regression-and-data-preparation",
-    "href": "lecture-slides.html#chapters-11-and-12-simple-linear-regression-and-data-preparation",
-    "title": "Lecture slides",
-    "section": "Chapters 11 and 12: Simple linear regression and data preparation",
-    "text": "Chapters 11 and 12: Simple linear regression and data preparation\n\n\n\nDeck\nCovers\n\n\n\n\nChapters 11 and 12 slides\nPredictor and outcome, screening a file in Google Sheets, the fitted line, R², F and the slope’s t-test in JASP, predictions and the residual plot\n\n\n\nChapters: 11 and 12.",
-    "crumbs": [
-      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
-    ]
-  },
-  {
-    "objectID": "lecture-slides.html#chapter-13-exploratory-factor-analysis",
-    "href": "lecture-slides.html#chapter-13-exploratory-factor-analysis",
-    "title": "Lecture slides",
-    "section": "Chapter 13: Exploratory factor analysis",
-    "text": "Chapter 13: Exploratory factor analysis\n\n\n\nDeck\nCovers\n\n\n\n\nChapter 13 slides\nFactors and loadings, communality, eigenvalues and parallel analysis, KMO and Bartlett’s test, EFA or PCA, an exploratory factor analysis of 12 event survey items in JASP, and the report sentence",
-    "crumbs": [
-      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
-    ]
-  },
-  {
-    "objectID": "lecture-slides.html#coursework-sessions",
-    "href": "lecture-slides.html#coursework-sessions",
-    "title": "Lecture slides",
-    "section": "Coursework sessions",
-    "text": "Coursework sessions\nEach coursework session has one slide deck. A deck opens with the session’s activities and ends with a recap. It is a summary of the chapters it draws on, so read the chapter for the full explanation, the worked examples and the Try It exercises.\nThe decks open in the browser. Press F for full screen and Esc for an overview of every slide. The live tools in some decks need an internet connection.\n\nSession 1: Methods for the coursework report\n\n\n\nDeck\nCovers\n\n\n\n\nSession 1 slides\nDescribing a sample, the independent samples t-test with Levene’s test and Cohen’s d, Pearson correlation with R² and the scatterplot, Porter’s Five Forces, and how to put a report together\n\n\n\nChapters: 2, 5, 6 and 9.\n\n\nSession 2: Tests for one and two groups\n\n\n\nDeck\nCovers\n\n\n\n\nSession 2 slides\nHow a report is marked, RBV and VRIO, the one-sample t-test, the Wilcoxon signed-rank test, the Mann-Whitney U test and the paired samples t-test\n\n\n\nChapters: 4 and 5.\nFurther decks are added as each session is taught.",
-    "crumbs": [
-      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Lecture slides<\/span>"
+      "<span class='chapter-number'>29<\/span>  <span class='chapter-title'>Revision Question Bank<\/span>"
     ]
   }
 ]

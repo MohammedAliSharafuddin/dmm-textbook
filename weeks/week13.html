@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="keywords" content="exploratory factor analysis, factor loading, communality, parallel analysis, KMO and Bartlett’s test, questionnaire design">
+<meta name="description" content="Chapter 13. Exploratory factor analysis for managers: correlations, KMO, Bartlett’s test, parallel analysis, loadings, communality and item deletion in JASP.">
+
+<title>Exploratory factor analysis – Decision Making for Management</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../revision-question-bank.html" rel="next">
+<link href="../weeks/week12.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d9ba4417da1a30e293bc69403693b164.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!-- Structured data for search and answer engines. The book is CC BY, so a
+     model that cites it can say so. DefinedTermSet mirrors the Key terms
+     section, whose entries carry the section ids these URLs point at. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Book",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book",
+      "name": "Decision Making for Management",
+      "alternateName": "A Student Textbook for Data-Informed Managerial Judgement",
+      "inLanguage": "en-GB",
+      "learningResourceType": "textbook",
+      "educationalLevel": "undergraduate",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammed Ali Sharafuddin",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Qasim Ibrahim School of Business, Villa College"
+        }
+      },
+      "educationalUse": ["instruction", "self study"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "about": [
+        "Business statistics",
+        "Descriptive statistics",
+        "Data-informed decision making"
+      ]
+    },
+    {
+      "@type": ["Chapter", "LearningResource"],
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#chapter",
+      "name": "Data, Measurement Scales, and Descriptive Statistics",
+      "position": 1,
+      "isPartOf": { "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book" },
+      "inLanguage": "en-GB",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "educationalLevel": "undergraduate",
+      "learningResourceType": "chapter",
+      "timeRequired": "PT9H",
+      "educationalUse": ["instruction", "self study"],
+      "assessmentType": ["formative exit check", "checkpoint quiz", "tutorial upload"],
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "targetName": "Descriptive statistics for management decisions"
+      },
+      "teaches": [
+        "Distinguish a sample statistic from a population parameter",
+        "Classify a variable by its measurement scale",
+        "Interpret a frequency table and its cumulative column",
+        "Select a graph that suits a variable's type",
+        "Calculate measures of centre and spread for a variable",
+        "Interpret a descriptive summary for a manager"
+      ]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#key-terms",
+      "name": "Key terms, Chapter 1",
+      "hasDefinedTerm": [
+        { "@type": "DefinedTerm", "name": "Case", "description": "The unit the data describe.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-cases" },
+        { "@type": "DefinedTerm", "name": "Variable", "description": "A characteristic measured on each case.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-cases" },
+        { "@type": "DefinedTerm", "name": "Population", "description": "Every case of interest.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Sample", "description": "The subset of the population actually measured.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Parameter", "description": "A number describing a population.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Statistic", "description": "A number describing a sample.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Nominal", "description": "Named categories with no order. You may count them, find the mode and take proportions.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Ordinal", "description": "Ordered categories where the size of the gaps between them is unknown.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Interval", "description": "Numeric with equal gaps and a zero placed by convention, so ratios have no meaning.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Ratio", "description": "Numeric with equal gaps and a true zero, so ratios are meaningful.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Mean", "description": "The sum of all values divided by how many there are.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-centre" },
+        { "@type": "DefinedTerm", "name": "Median", "description": "The middle value once the data are in order.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-centre" },
+        { "@type": "DefinedTerm", "name": "Mode", "description": "The value that occurs most often, read off a frequency table.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-centre" },
+        { "@type": "DefinedTerm", "name": "Standard deviation", "description": "The square root of the variance, in the original units of the data.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-spread" },
+        { "@type": "DefinedTerm", "name": "Interquartile range", "description": "The third quartile minus the first, the spread of the middle half.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-quartiles" },
+        { "@type": "DefinedTerm", "name": "Outlier", "description": "A value beyond 1.5 times the interquartile range from the nearer quartile.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-shape" }
+      ]
+    },
+    {
+      "@type": ["Chapter", "LearningResource"],
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#chapter",
+      "name": "Introduction to JASP and the Normal Distribution",
+      "position": 2,
+      "isPartOf": { "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book" },
+      "inLanguage": "en-GB",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "educationalLevel": "undergraduate",
+      "learningResourceType": "chapter",
+      "timeRequired": "PT9H",
+      "educationalUse": ["instruction", "self study"],
+      "assessmentType": ["formative exit check", "checkpoint quiz", "tutorial upload"],
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "targetName": "The normal distribution and z-scores for management decisions"
+      },
+      "teaches": [
+        "Describe the shape of a distribution from a histogram and a boxplot",
+        "Interpret skewness and kurtosis against their standard errors",
+        "Apply the empirical rule to estimate the share of cases near the mean",
+        "Calculate a z-score to compare values measured in different units",
+        "Calculate shares and percentiles from the standard normal table",
+        "Assess whether a variable is close enough to normal in JASP or PocketStat"
+      ]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#key-terms",
+      "name": "Key terms, Chapter 2",
+      "hasDefinedTerm": [
+        { "@type": "DefinedTerm", "name": "Distribution", "description": "The values a variable takes, and how often each occurs.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-position" },
+        { "@type": "DefinedTerm", "name": "Ceiling effect", "description": "Cases piled up at the highest value a scale allows, which cuts off the right tail.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-shape-reading" },
+        { "@type": "DefinedTerm", "name": "Skewness", "description": "How far a distribution leans to one side. Positive for a longer right tail, negative for a longer left tail.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-skewness" },
+        { "@type": "DefinedTerm", "name": "Standard error", "description": "How much a statistic would typically vary from one sample to the next.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-skewness" },
+        { "@type": "DefinedTerm", "name": "Kurtosis", "description": "How heavy the tails of a distribution are compared with a normal distribution, reported as excess kurtosis with 0 for normal.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-kurtosis" },
+        { "@type": "DefinedTerm", "name": "Normal distribution", "description": "A symmetric bell-shaped model fixed by its mean and standard deviation, whose areas are shares of cases.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-normal" },
+        { "@type": "DefinedTerm", "name": "Empirical rule", "description": "In a normal distribution about 68, 95 and 99.7 per cent of cases lie within one, two and three standard deviations of the mean.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-empirical" },
+        { "@type": "DefinedTerm", "name": "Chebyshev's rule", "description": "For any distribution, at least 1 minus 1 over k squared of the cases lie within k standard deviations of the mean.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-chebyshev" },
+        { "@type": "DefinedTerm", "name": "z-score", "description": "How many standard deviations a value lies above or below the mean.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-zscores" },
+        { "@type": "DefinedTerm", "name": "Standard normal distribution", "description": "The normal distribution with a mean of 0 and a standard deviation of 1.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part3.html#sec-standard-normal" },
+        { "@type": "DefinedTerm", "name": "Q-Q plot", "description": "A plot of sorted data against the values a normal distribution predicts for each position. Normal data lie on a straight line.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part3.html#sec-normality" },
+        { "@type": "DefinedTerm", "name": "Shapiro-Wilk test", "description": "A test of how closely data follow the pattern a normal distribution would produce. Its verdict depends heavily on sample size.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part3.html#sec-normality" }
+      ]
+    },
+    {
+      "@type": ["Chapter", "LearningResource"],
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#chapter",
+      "name": "Decision Processes, Decision Trees, CPA/CPM, Gantt Charts, and Basics of Probability",
+      "position": 3,
+      "isPartOf": {
+        "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book"
+      },
+      "inLanguage": "en-GB",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "educationalLevel": "undergraduate",
+      "learningResourceType": "chapter",
+      "timeRequired": "PT9H",
+      "educationalUse": ["instruction", "self study"],
+      "assessmentType": ["formative exit check", "checkpoint quiz", "tutorial upload"],
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "targetName": "Probability, expected value and project scheduling for management decisions"
+      },
+      "teaches": ["Calculate joint, marginal and conditional probabilities from a contingency table", "Apply the addition and multiplication rules to combined events", "Evaluate options by rolling back a decision tree", "Determine the critical path of a project network", "Estimate the probability of completing a project by a deadline", "Construct a Gantt chart from a project schedule"]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#key-terms",
+      "name": "Key terms, Chapter 3",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "Probability",
+          "description": "A number from 0 to 1 stating how likely an event is. From records, the count of cases in the event divided by the number of cases the question is about.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-probability"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Contingency table",
+          "description": "A table counting the cases in each combination of two categorical variables.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-contingency"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Joint probability",
+          "description": "The probability that two events happen together.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-contingency"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Conditional probability",
+          "description": "The probability of one event among the cases where a second event has happened.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-conditional"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Addition rule",
+          "description": "P(A or B) equals P(A) plus P(B) minus P(A and B).",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-addition"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Independent events",
+          "description": "Events where knowing that one happened leaves the probability of the other unchanged.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-independence"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Probability tree",
+          "description": "A diagram of uncertain events in the order they happen, with a probability on each branch.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-probability-tree"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Expected value",
+          "description": "The average of a random variable's possible values, each weighted by its probability.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part2.html#sec-expected-value"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Decision tree",
+          "description": "A diagram of options, chance events and payoffs, rolled back from right to left to choose an option.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part2.html#sec-decision-trees"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Binomial model",
+          "description": "The probability distribution of the number of successes in a fixed number of independent trials with the same probability of success.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part2.html#sec-binomial"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "PERT",
+          "description": "An expected task duration, (O + 4M + P) / 6, and a variance from optimistic, most likely and pessimistic estimates.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-pert"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Slack",
+          "description": "The number of days a task can slip without moving the project's finishing date. Also called float.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-backward-pass"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Critical path",
+          "description": "The chain of zero-slack tasks that sets a project's finishing date.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-backward-pass"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Gantt chart",
+          "description": "A project schedule drawn as horizontal bars against a calendar.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-gantt"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/typography.css">
+<link rel="stylesheet" href="../assets/css/student-book.css">
+<meta property="og:title" content="Exploratory factor analysis – Decision Making for Management">
+<meta property="og:description" content="A CC BY undergraduate textbook that teaches descriptive and inferential statistics through management decisions, using JASP and PocketStat.">
+<meta property="og:image" content="https://mohammedalisharafuddin.github.io/dmm-textbook/assets/images/slides/chapter13/data-items.png">
+<meta property="og:site_name" content="Decision Making for Management">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:alt" content="The JASP data view scrolled to the 12 survey items, first ten customers. Box 1, gold, marks Content_Q1 to Content_Q4. Box 2, teal, marks Value_Q1 to Value_Q4. Box 3, gold, marks Network_Q1 to Network_Q4. Every cell holds a rating from 1 to 5.">
+<meta property="og:image:height" content="690">
+<meta property="og:image:width" content="2236">
+<meta name="twitter:title" content="Exploratory factor analysis – Decision Making for Management">
+<meta name="twitter:description" content="A CC BY undergraduate textbook that teaches descriptive and inferential statistics through management decisions, using JASP and PocketStat.">
+<meta name="twitter:image" content="https://mohammedalisharafuddin.github.io/dmm-textbook/assets/images/slides/chapter13/data-items.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="The JASP data view scrolled to the 12 survey items, first ten customers. Box 1, gold, marks Content_Q1 to Content_Q4. Box 2, teal, marks Value_Q1 to Value_Q4. Box 3, gold, marks Network_Q1 to Network_Q4. Every cell holds a rating from 1 to 5.">
+<meta name="twitter:image-height" content="690">
+<meta name="twitter:image-width" content="2236">
+<meta name="dmm-crossref-renumbered" content="1"></head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../weeks/week13.html">Chapter 13: Exploratory Factor Analysis</a></li><li class="breadcrumb-item"><a href="../weeks/week13.html"><span class="chapter-title">Exploratory factor analysis</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Decision Making for Management</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Decision Making for Management</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/copyright.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Copyright and Attribution</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/ai-use.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Using AI on This Module</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/how-to-use-this-book.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Use This Book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/software-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Software Guide</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/dataset-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dataset Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 1: Data, Measurement Scales, and Descriptive Statistics</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 1: Foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-part2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 2: Variables and displays</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-part3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 3: Centre and spread</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-reference.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running the analysis, and chapter reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-tutorial.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorial: First descriptive statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-independent-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Independent study</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 2: Introduction to JASP and the Normal Distribution</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 1: The shape of a distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-part2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 2: The normal curve and z-scores</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-part3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 3: Areas, percentiles and checking normality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-reference.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running the analysis, and chapter reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-tutorial.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorial: JASP setup, normality, and z-scores</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-independent-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Independent study</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 3: Decision Processes, Decision Trees, CPA/CPM, Gantt Charts, and Basics of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 1: Probability from records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-part2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 2: Expected value and decision trees</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-part3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 3: Project time, the critical path and Gantt charts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-reference.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running the analysis, and chapter reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-tutorial.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorial: Decision trees, CPA/CPM, and Gantt practice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-independent-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Independent study</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 4: Single-sample Tests</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">One mean against a benchmark</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 5: Comparing Groups</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparing two groups and paired data</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 6: External Factors for Decision Making</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porter’s Five Forces and the Strategic Options Matrix</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 7: Internal Factors for Decision Making</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">RBV, VRIO and dynamic capabilities</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 8: Ethical Decision Making</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ethical decision making</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 9: Correlation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Correlation: Pearson and Spearman</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 10: Chi-squared Tests</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chi-squared: goodness of fit and association</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 11: Simple Linear Regression</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Simple linear regression</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 12: Data Preparation for Factor Modelling</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data preparation for factor modelling</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 13: Exploratory Factor Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week13.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Exploratory factor analysis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../revision-question-bank.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Revision Question Bank</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lecture-slides.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#chapter-13-exploratory-factor-analysis" id="toc-chapter-13-exploratory-factor-analysis" class="nav-link active" data-scroll-target="#chapter-13-exploratory-factor-analysis">Chapter 13: Exploratory Factor Analysis</a>
+  <ul class="collapse">
+  <li><a href="#this-chapters-lecture" id="toc-this-chapters-lecture" class="nav-link" data-scroll-target="#this-chapters-lecture">This chapter’s lecture</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
+  <li><a href="#sec-twelve-answers" id="toc-sec-twelve-answers" class="nav-link" data-scroll-target="#sec-twelve-answers">Twelve answers, three scores</a></li>
+  <li><a href="#sec-what-efa" id="toc-sec-what-efa" class="nav-link" data-scroll-target="#sec-what-efa">What exploratory factor analysis does</a></li>
+  <li><a href="#sec-correlation-matrix" id="toc-sec-correlation-matrix" class="nav-link" data-scroll-target="#sec-correlation-matrix">Step 1: the correlation matrix</a></li>
+  <li><a href="#sec-suitability" id="toc-sec-suitability" class="nav-link" data-scroll-target="#sec-suitability">Step 2: KMO and Bartlett’s test</a></li>
+  <li><a href="#sec-number-of-factors" id="toc-sec-number-of-factors" class="nav-link" data-scroll-target="#sec-number-of-factors">Step 3: how many factors</a>
+  <ul class="collapse">
+  <li><a href="#sec-eigenvalue" id="toc-sec-eigenvalue" class="nav-link" data-scroll-target="#sec-eigenvalue">Eigenvalues</a></li>
+  <li><a href="#sec-scree" id="toc-sec-scree" class="nav-link" data-scroll-target="#sec-scree">The scree plot</a></li>
+  <li><a href="#sec-parallel" id="toc-sec-parallel" class="nav-link" data-scroll-target="#sec-parallel">Parallel analysis</a></li>
+  </ul></li>
+  <li><a href="#sec-run-efa" id="toc-sec-run-efa" class="nav-link" data-scroll-target="#sec-run-efa">Steps 4 and 5: running the EFA and reading the loadings</a>
+  <ul class="collapse">
+  <li><a href="#sec-loading" id="toc-sec-loading" class="nav-link" data-scroll-target="#sec-loading">Factor loadings</a></li>
+  <li><a href="#sec-communality" id="toc-sec-communality" class="nav-link" data-scroll-target="#sec-communality">Communality and uniqueness</a></li>
+  <li><a href="#sec-variance-explained" id="toc-sec-variance-explained" class="nav-link" data-scroll-target="#sec-variance-explained">Variance explained and factor correlations</a></li>
+  </ul></li>
+  <li><a href="#sec-item-decisions" id="toc-sec-item-decisions" class="nav-link" data-scroll-target="#sec-item-decisions">Belongs, cross-loads or weak</a>
+  <ul class="collapse">
+  <li><a href="#sec-cross-loading" id="toc-sec-cross-loading" class="nav-link" data-scroll-target="#sec-cross-loading">A cross-loading caused by too many factors</a></li>
+  <li><a href="#sec-weak-item" id="toc-sec-weak-item" class="nav-link" data-scroll-target="#sec-weak-item">A weak item that measures something else</a></li>
+  </ul></li>
+  <li><a href="#sec-deleting" id="toc-sec-deleting" class="nav-link" data-scroll-target="#sec-deleting">Deleting an item: why, when and how</a></li>
+  <li><a href="#sec-reporting" id="toc-sec-reporting" class="nav-link" data-scroll-target="#sec-reporting">Step 6: naming and reporting</a></li>
+  <li><a href="#sec-efa-next" id="toc-sec-efa-next" class="nav-link" data-scroll-target="#sec-efa-next">EFA and the next chapter</a></li>
+  <li><a href="#section-summary" id="toc-section-summary" class="nav-link" data-scroll-target="#section-summary">Section summary</a></li>
+  <li><a href="#references-and-further-reading" id="toc-references-and-further-reading" class="nav-link" data-scroll-target="#references-and-further-reading">References and further reading</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../weeks/week13.html">Chapter 13: Exploratory Factor Analysis</a></li><li class="breadcrumb-item"><a href="../weeks/week13.html"><span class="chapter-title">Exploratory factor analysis</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Exploratory factor analysis</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>exploratory factor analysis, factor loading, communality, parallel analysis, KMO and Bartlett’s test, questionnaire design</p>
+  </div>
+</div>
+
+</header>
+
+
+<section id="chapter-13-exploratory-factor-analysis" class="level1 unnumbered">
+<h1 class="unnumbered">Chapter 13: Exploratory Factor Analysis</h1>
+<div class="callout callout-style-default callout-note callout-titled" title="The decision question for this chapter">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>The decision question for this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The events manager asks 200 customers 12 survey questions after each event, and wants to report a few scores in place of 12 separate answers. The question is: <strong>do the 12 answers group into a small number of qualities, and which questions belong to which quality?</strong> We answer with an exploratory factor analysis in JASP.</p>
+<p>This chapter uses <code>DMM_Teaching_Data_Full.csv</code>, the same 200 customer records as chapters 1 to 12. Every figure quoted from it comes from that file, run in JASP 0.99. The hotel examples use illustrative figures, and each one is marked.</p>
+</div>
+</div>
+<section id="this-chapters-lecture" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="this-chapters-lecture">This chapter’s lecture</h2>
+<div class="lp-header lecture">
+<p><span class="lp-type">Class</span> <strong>Exploratory factor analysis</strong> <span class="lp-meta">1 hour 5 minutes · 2 activities</span></p>
+</div>
+<div class="lp-grid lp-2">
+<div class="lp-card lecture">
+<p><span class="badge bg-acquisition">Acquisition</span></p>
+<p><strong><span class="act-num">1</span> Understanding EFA</strong></p>
+<p><span class="act-time">⏱ 30 min</span></p>
+<p>Factors, loadings and communality, and the checks before an EFA.</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-investigation">Investigation</span></p>
+<p><strong><span class="act-num">2</span> Run the EFA</strong></p>
+<p><span class="act-time">⏱ 35 min</span></p>
+<p>The 12 event items in JASP: KMO, parallel analysis and the loadings.</p>
+</div>
+</div>
+</section>
+<section id="learning-objectives" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you should be able to:</p>
+<ol type="1">
+<li>Explain what a factor loading says about a survey item. <span class="clo-tag">CLO 5</span></li>
+<li>Interpret the KMO measure of sampling adequacy before an EFA. <span class="clo-tag">CLO 5</span></li>
+<li>Run an exploratory factor analysis on the twelve event items in JASP. <span class="clo-tag">CLO 5</span></li>
+<li>Calculate an item’s communality from its loadings by hand. <span class="clo-tag">CLO 5</span></li>
+<li>Select the number of factors to keep using parallel analysis. <span class="clo-tag">CLO 5</span></li>
+<li>Assess whether an item belongs to its factor from its loadings and cross-loadings. <span class="clo-tag">CLO 5</span></li>
+</ol>
+<p>The tag after each objective names the <a href="../index.html#learning-outcomes">course learning outcome</a> it serves.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="How to use this chapter">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to use this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This chapter is taught in one 3-hour class, with two 10-minute breaks. Put your self-study time into the worked examples and the Try It exercises first, with the dataset open in JASP.</p>
+<p>This chapter uses Pearson’s r from <a href="week09.html">chapter 9</a>, the chi-squared statistic from <a href="week10.html">chapter 10</a>, and the idea of a score built from a group of survey items from <a href="week12.html">chapter 12</a>. Chapter 14 tests the structure we find here with a confirmatory factor analysis.</p>
+<p>You are permitted to use Google NotebookLM to brainstorm the concepts. Complete the worked examples and the Try It exercises yourself, with no AI assistance. The full policy is on the <a href="../front-matter/ai-use.html">Using AI on This Module</a> page.</p>
+</div>
+</div>
+<p>In chapter 11 we predicted intention to return from one satisfaction score. That score was an average of survey items. In this chapter we test whether a set of items belongs together in one score at all.</p>
+</section>
+<section id="sec-twelve-answers" class="level2">
+<h2 class="anchored" data-anchor-id="sec-twelve-answers">Twelve answers, three scores</h2>
+<p>The event survey asks each customer 12 questions, each answered on a 1 to 5 scale. The question names suggest three groups of four:</p>
+<ul>
+<li><code>Content_Q1</code> to <code>Content_Q4</code> ask about the quality of the talks and sessions</li>
+<li><code>Value_Q1</code> to <code>Value_Q4</code> ask about value for money</li>
+<li><code>Network_Q1</code> to <code>Network_Q4</code> ask about the chance to meet other people.</li>
+</ul>
+<div id="fig-ch13-items" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP data view scrolled to the 12 survey items, first ten customers. Box 1, gold, marks Content_Q1 to Content_Q4. Box 2, teal, marks Value_Q1 to Value_Q4. Box 3, gold, marks Network_Q1 to Network_Q4. Every cell holds a rating from 1 to 5.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-items-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/data-items.png" class="img-fluid figure-img" alt="The JASP data view scrolled to the 12 survey items, first ten customers. Box 1, gold, marks Content_Q1 to Content_Q4. Box 2, teal, marks Value_Q1 to Value_Q4. Box 3, gold, marks Network_Q1 to Network_Q4. Every cell holds a rating from 1 to 5.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-items-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.1: The 12 survey items in the JASP data view, first ten customers
+</figcaption>
+</figure>
+</div>
+<p>A questionnaire designer can give a question any name. The name tells us what the designer intended, and the customers’ answers tell us what the question measures. If the four content questions measure one quality, a customer who enjoyed the content should rate all four of them high, and a customer who found it dull should rate all four low. The four answers then move together, and we can add them into one content score.</p>
+<p>Let’s say a manager adds the four value questions into a value score, and one of them, through its wording, partly measures content. A price decision judged on that score would rest partly on the content of the talks. So before we build a score, we check that its items measure one thing.</p>
+</section>
+<section id="sec-what-efa" class="level2">
+<h2 class="anchored" data-anchor-id="sec-what-efa">What exploratory factor analysis does</h2>
+<p><strong>Exploratory factor analysis (EFA)</strong> is a statistical method that finds a small number of unobserved factors that explain the correlations among a larger set of measured items. It is <em>exploratory</em> because we fix no groups in advance: the data shows how the items group. In chapter 14 we meet <em>confirmatory</em> factor analysis, where we name the groups first and then test them.</p>
+<p>A <strong>factor</strong> is an unobserved, underlying variable, a <strong>latent construct</strong>, that explains why a group of measured items correlate with each other. Content quality is a latent construct: we can ask about it in four questions, and no single question captures it fully. The factor carries what the four answers share. Each item also carries a <strong>unique</strong> part, made of its own wording and of random noise.</p>
+<p>JASP draws this idea as a path diagram. Each item we ask sits in a box, each factor we infer sits in a circle, and the arrows run from the factor to the item, since the quality drives the answer.</p>
+<div id="fig-ch13-path" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP path diagram for a three-factor EFA of the 12 items. Three circles, RC1, RC2 and RC3, sit on the left. Thick green arrows run from RC3 to the four Value items, from RC2 to the four Network items and from RC1 to the four Content items. A gold box marks RC1 and its four arrows to Content_Q1 to Q4.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/path-diagram.png" class="img-fluid figure-img" alt="JASP path diagram for a three-factor EFA of the 12 items. Three circles, RC1, RC2 and RC3, sit on the left. Thick green arrows run from RC3 to the four Value items, from RC2 to the four Network items and from RC1 to the four Content items. A gold box marks RC1 and its four arrows to Content_Q1 to Q4.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.2: The path diagram for a three-factor EFA of the 12 items
+</figcaption>
+</figure>
+</div>
+<p>EFA serves two purposes for a manager:</p>
+<ul>
+<li><strong>Developing and testing a questionnaire.</strong> It shows whether each item measures the quality it was written to measure, and it finds items that measure two qualities or none, so they can be reworded or removed.</li>
+<li><strong>Making decisions.</strong> The manager reports one score per quality in place of 12 answers, and a score built from tested items is defensible to a board or an auditor.</li>
+</ul>
+<p>We run an EFA in six steps, and the rest of this chapter follows them in order:</p>
+<ol type="1">
+<li><strong>Correlations:</strong> do the items correlate in groups?</li>
+<li><strong>Suitability:</strong> KMO and Bartlett’s test. Do the items share enough to factor?</li>
+<li><strong>Number of factors:</strong> eigenvalues, the scree plot and parallel analysis.</li>
+<li><strong>Extract and rotate:</strong> JASP’s defaults, minimum residual and promax.</li>
+<li><strong>Read the loadings:</strong> keep, reword or delete each item, then run again.</li>
+<li><strong>Name and report:</strong> a name for each factor, and the report sentence.</li>
+</ol>
+</section>
+<section id="sec-correlation-matrix" class="level2">
+<h2 class="anchored" data-anchor-id="sec-correlation-matrix">Step 1: the correlation matrix</h2>
+<p>EFA starts from the correlations between items. Pearson’s r, from chapter 9, runs from −1 to 1. A <strong>correlation matrix</strong> shows r for every pair of items in one table. To read one cell, go along the row of one item and down the column of the other. The dash on the diagonal is an item with itself. JASP fills only the lower half, since the upper half repeats it: <code>Content_Q1</code> with <code>Content_Q2</code> is the same pair as <code>Content_Q2</code> with <code>Content_Q1</code>.</p>
+<p>With 12 items there are <span class="math inline">\(12 \times 11 \div 2 = 66\)</span> pairs. In general a set of <span class="math inline">\(p\)</span> items gives <span class="math inline">\(p(p-1)/2\)</span> pairs, where <span class="math inline">\(p\)</span> is the number of items.</p>
+<p>In JASP, choose <strong>Regression → Correlation</strong>, move the 12 items into <em>Variables</em>, and untick <em>Report significance</em>. Under <em>Plots</em>, tick <strong>Heatmap</strong> to see the same matrix in colour.</p>
+<div id="fig-ch13-correlations" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Pearson's Correlations table for the 12 items, lower half filled. A gold box marks the cell in the Content_Q2 row and Content_Q1 column, 0.646. A teal box marks the cell in the Value_Q1 row and Content_Q1 column, −0.083. Dashes run down the diagonal.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/correlation-table.png" class="img-fluid figure-img" alt="JASP Pearson's Correlations table for the 12 items, lower half filled. A gold box marks the cell in the Content_Q2 row and Content_Q1 column, 0.646. A teal box marks the cell in the Value_Q1 row and Content_Q1 column, −0.083. Dashes run down the diagonal.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.3: The correlation table for the 12 items
+</figcaption>
+</figure>
+</div>
+<p>We judge each correlation against a rule of thumb used before any factor analysis (Tabachnick &amp; Fidell, 2019):</p>
+<div id="tbl-ch13-correlation-rule" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch13-correlation-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;28.1: Decision rule for a correlation matrix before an EFA
+</figcaption>
+<div aria-describedby="tbl-ch13-correlation-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If</th>
+<th>Reading</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>r of .30 or more between two items</td>
+<td>They share something</td>
+<td>They may belong to the same factor</td>
+</tr>
+<tr class="even">
+<td>r below .30</td>
+<td>Little in common</td>
+<td>Probably different factors</td>
+</tr>
+<tr class="odd">
+<td>An item below .30 with every other item</td>
+<td>It shares little with any item</td>
+<td>Expect a weak item, and check it in step 5</td>
+</tr>
+<tr class="even">
+<td>Blocks of items at .30 or more</td>
+<td>Groups exist</td>
+<td>Go ahead to step 2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="worked-example">
+<p><span class="we-label">Worked example 13.1</span></p>
+<section id="reading-the-correlation-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="reading-the-correlation-matrix">Reading the correlation matrix</h3>
+<div class="we-problem">
+<p>Use <a href="#fig-ch13-correlations" class="quarto-xref">Figure&nbsp;<span>28.3</span></a> and the heatmap in <a href="#fig-ch13-heatmap" class="quarto-xref">Figure&nbsp;<span>28.4</span></a>.</p>
+<p>Read the correlation of <code>Content_Q2</code> with <code>Content_Q1</code> and of <code>Value_Q1</code> with <code>Content_Q1</code>. Decide for each pair whether the two items may belong to the same factor, then decide whether the 12 items are worth taking to step 2.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, the first pair:</strong> the <code>Content_Q2</code> row meets the <code>Content_Q1</code> column at r = .646. This is above .30, so the two items share something and may belong to the same factor. A customer who rates one content question high usually rates the other high.</p>
+<p><strong>Step 2, the second pair:</strong> the <code>Value_Q1</code> row meets the <code>Content_Q1</code> column at r = −.083. This is close to zero and below .30, so the two items probably belong to different factors. A customer’s content rating tells us almost nothing about their value rating.</p>
+<p><strong>Step 3, the blocks:</strong> the heatmap shows three dark blocks along the diagonal. Inside each block, r runs from .52 to .69, and every pair of items from different blocks runs from −.12 to .11. The items form three groups, so we go ahead to step 2.</p>
+</div>
+</section>
+</div>
+<div id="fig-ch13-heatmap" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Pearson's r heatmap for the 12 items. Three dashed boxes run down the diagonal: Content_Q1 to Q4 (gold), Value_Q1 to Q4 (teal) and Network_Q1 to Q4 (gold). Inside each box the cells are dark purple, with correlations from 0.519 to 0.689. Every cell outside the boxes is pale, with correlations from −0.117 to 0.106.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-heatmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/heatmap.png" class="img-fluid figure-img" alt="JASP Pearson's r heatmap for the 12 items. Three dashed boxes run down the diagonal: Content_Q1 to Q4 (gold), Value_Q1 to Q4 (teal) and Network_Q1 to Q4 (gold). Inside each box the cells are dark purple, with correlations from 0.519 to 0.689. Every cell outside the boxes is pale, with correlations from −0.117 to 0.106.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-heatmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.4: The Pearson’s r heatmap for the 12 items, with the three blocks marked
+</figcaption>
+</figure>
+</div>
+<p>The event survey is unusually clean. In most real surveys the blocks are fainter and some items correlate with two blocks, so steps 2 to 5 do the deciding.</p>
+<div id="tryit-13-1" class="callout callout-style-default callout-tip callout-titled" title="Try It 13.1: Read four correlations">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 13.1: Read four correlations
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Use <a href="#fig-ch13-heatmap" class="quarto-xref">Figure&nbsp;<span>28.4</span></a>. For each pair, read r, say whether it is .30 or more, and judge whether the two items are likely to belong to the same factor.</p>
+<ol type="1">
+<li><code>Content_Q3</code> with <code>Content_Q2</code></li>
+<li><code>Value_Q4</code> with <code>Value_Q1</code></li>
+<li><code>Network_Q1</code> with <code>Content_Q4</code></li>
+<li><code>Value_Q4</code> with <code>Content_Q2</code></li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>r = .689, which is .30 or more, so the two items are likely to share a factor.</li>
+<li>r = .627, which is .30 or more, so likely to share a factor.</li>
+<li>r = −.117, below .30, so unlikely to share a factor.</li>
+<li>r = .106, below .30, so unlikely to share a factor. This is the largest correlation between two items from different groups, still well below .30.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-suitability" class="level2">
+<h2 class="anchored" data-anchor-id="sec-suitability">Step 2: KMO and Bartlett’s test</h2>
+<p>Two checks tell us whether the items share enough to factor. Both appear in JASP’s Exploratory Factor Analysis under <em>Output Options → Assumption checks</em>.</p>
+<p>The <strong>Kaiser-Meyer-Olkin measure (KMO)</strong>, also called the measure of sampling adequacy, runs from 0 to 1 and says how much of the correlation between items is shared across the whole set. It compares each correlation with the <strong>partial correlation</strong>, the correlation that remains once every other item is held constant. When items share a factor, their correlations are large and their partial correlations small, and KMO comes out near 1 (Kaiser, 1974). We read KMO at two levels:</p>
+<ul>
+<li><strong>overall:</strong> .60 or above means the items suit a factor analysis</li>
+<li><strong>for each item:</strong> an item’s own KMO below .50 means that item shares too little with the rest.</li>
+</ul>
+<p><strong>Bartlett’s test of sphericity</strong> tests the hypothesis that every correlation between the items is zero (Bartlett, 1950):</p>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: every population correlation between the items is zero, so there is nothing to factor</li>
+<li><span class="math inline">\(H_1\)</span>: at least one population correlation differs from zero.</li>
+</ul>
+<p>The test statistic is a chi-squared, as in chapter 10, with <span class="math inline">\(p(p-1)/2\)</span> degrees of freedom, one for each pair of items. When <span class="math inline">\(p\)</span> is below .05 we reject <span class="math inline">\(H_0\)</span> and go ahead.</p>
+<p>A pass on Bartlett’s test means one thing only: the correlations are bigger than zero. With 200 customers, items that all correlate at a weak .15 still pass, at <span class="math inline">\(p &lt; .001\)</span>, so the strength of the correlations comes from step 1, and the .30 rule still applies. Both checks must pass:</p>
+<div id="tbl-ch13-suitability-rule" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch13-suitability-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;28.2: Decision rule for KMO and Bartlett’s test
+</figcaption>
+<div aria-describedby="tbl-ch13-suitability-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If</th>
+<th>Decision</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>KMO .60 or above and Bartlett <span class="math inline">\(p\)</span> below .05</td>
+<td>Go ahead</td>
+<td>The items suit a factor analysis</td>
+</tr>
+<tr class="even">
+<td>KMO below .60</td>
+<td>Stop</td>
+<td>The items share too little to factor</td>
+</tr>
+<tr class="odd">
+<td>Bartlett <span class="math inline">\(p\)</span> of .05 or above</td>
+<td>Stop</td>
+<td>There is no evidence the items correlate</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-ch13-kmo" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Kaiser-Meyer-Olkin Test trimmed to the header, the Overall MSA and the Value_Q4 row, above Bartlett's Test. A gold box marks the overall MSA, 0.817. A teal box marks Value_Q4, 0.755, the lowest item. A teal box marks chi-squared, 1438.322, and df, 66. A gold box marks p, less than .001.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-kmo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/kmo-bartlett.png" class="img-fluid figure-img" alt="JASP Kaiser-Meyer-Olkin Test trimmed to the header, the Overall MSA and the Value_Q4 row, above Bartlett's Test. A gold box marks the overall MSA, 0.817. A teal box marks Value_Q4, 0.755, the lowest item. A teal box marks chi-squared, 1438.322, and df, 66. A gold box marks p, less than .001.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-kmo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.5: The KMO and Bartlett’s test tables for the 12 items
+</figcaption>
+</figure>
+</div>
+<div class="worked-example">
+<p><span class="we-label">Worked example 13.2</span></p>
+<section id="can-the-12-event-items-be-factored" class="level3">
+<h3 class="anchored" data-anchor-id="can-the-12-event-items-be-factored">Can the 12 event items be factored?</h3>
+<div class="we-problem">
+<p>Use <a href="#fig-ch13-kmo" class="quarto-xref">Figure&nbsp;<span>28.5</span></a>.</p>
+<p>Read the overall KMO, the lowest item KMO and Bartlett’s test. Decide whether the 12 items suit a factor analysis, and write up the checks for the manager.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, KMO:</strong> the overall MSA is 0.817, above .60. The lowest item, <code>Value_Q4</code>, has a KMO of 0.755, above .50, so every item shares enough with the rest.</p>
+<p><strong>Step 2, Bartlett’s test:</strong> <span class="math inline">\(\chi^2(66) = 1438.32\)</span>, <span class="math inline">\(p &lt; .001\)</span>. The degrees of freedom are <span class="math inline">\(12 \times 11 \div 2 = 66\)</span>. With <span class="math inline">\(p\)</span> below .05 we reject <span class="math inline">\(H_0\)</span>.</p>
+<p><strong>Step 3, the decision:</strong> both checks pass, so we go ahead.</p>
+<p><strong>Step 4, the write-up:</strong> KMO = .82, above .60, and Bartlett’s test <span class="math inline">\(\chi^2(66) = 1438.32\)</span>, <span class="math inline">\(p &lt; .001\)</span>. The items suit a factor analysis. For the manager, the 12 answers share enough to look for underlying qualities, and no item is dropped at this step.</p>
+</div>
+</section>
+</div>
+<div id="tryit-13-2" class="callout callout-style-default callout-tip callout-titled" title="Try It 13.2: A hotel's seven questions">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 13.2: A hotel’s seven questions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A hotel ran the checks on 7 guest survey items. The figures are illustrative.</p>
+<ul>
+<li>KMO = .55</li>
+<li>Bartlett’s test <span class="math inline">\(\chi^2(21) = 96.40\)</span>, <span class="math inline">\(p &lt; .001\)</span></li>
+<li>The lowest item, <code>Wifi_Q1</code>, has a KMO of .41.</li>
+</ul>
+<ol type="1">
+<li>Show where the 21 degrees of freedom come from.</li>
+<li>Write up the checks and decide whether the items suit a factor analysis.</li>
+<li>Name the first thing the hotel should do.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(7 \times 6 \div 2 = 21\)</span> pairs of items.</li>
+<li>KMO = .55, below .60, so the items do not suit a factor analysis. Bartlett’s test passes, but a pass only shows that the correlations are above zero, and both checks must pass.</li>
+<li>Drop <code>Wifi_Q1</code>, since its KMO of .41 is below .50, then run the checks again on the 6 remaining items. Every item’s KMO changes once one item leaves. For the next survey, reword the wifi question.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-number-of-factors" class="level2">
+<h2 class="anchored" data-anchor-id="sec-number-of-factors">Step 3: how many factors</h2>
+<p>Before JASP can estimate the factors, we tell it how many to look for. Three tools help: the eigenvalues, the scree plot and parallel analysis. In JASP 0.99 all three come from <strong>Factor → Number of Factors/Components</strong>.</p>
+<section id="sec-eigenvalue" class="level3">
+<h3 class="anchored" data-anchor-id="sec-eigenvalue">Eigenvalues</h3>
+<p>Customers differ in their answers to each question. JASP standardises each item, so each item brings 1 unit of variation, and the 12 items bring 12 units in all. An <strong>eigenvalue</strong> is the number of those units that one factor explains. Dividing by the number of items gives the factor’s share of the variation:</p>
+<p><span class="math display">\[\text{share of variation} = \frac{\text{eigenvalue}}{p}\]</span></p>
+<p>where <span class="math inline">\(p\)</span> is the number of items.</p>
+<p>For the event survey the first eigenvalue is 3.320. Factor 1 explains <span class="math inline">\(3.320 \div 12 = 0.277\)</span>, or 27.7%, of the variation in the 12 answers, as much as 3.3 questions on their own. The fourth eigenvalue is 0.445, so factor 4 explains <span class="math inline">\(0.445 \div 12 = 0.037\)</span>, or 3.7%, less than a single question does. Eigenvalues rank the factors from largest to smallest. They leave open where to stop.</p>
+<p>An older rule keeps every factor with an eigenvalue above 1, known as Kaiser’s rule. It tends to keep too many factors, so we use parallel analysis.</p>
+</section>
+<section id="sec-scree" class="level3">
+<h3 class="anchored" data-anchor-id="sec-scree">The scree plot</h3>
+<p>A <strong>scree plot</strong> draws the eigenvalues in order, largest first. Scree is the loose rubble at the foot of a cliff, and the name describes the plot: a few large factors form the cliff, and the small ones lie flat after it. The point where the line drops and then flattens is the <strong>elbow</strong>. We keep the factors before the elbow.</p>
+<div id="fig-ch13-scree" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP scree plot for the 12 items. The solid line with circles, the real data, starts at 3.3 for component 1, stays near 3 for components 2 and 3, then drops to about 0.45 at component 4 and flattens. The dotted line with triangles, the simulated data, falls slowly from about 1.5 to 0.7. A horizontal line marks an eigenvalue of 1. The two lines cross between components 3 and 4.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-scree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/scree99.png" class="img-fluid figure-img" alt="JASP scree plot for the 12 items. The solid line with circles, the real data, starts at 3.3 for component 1, stays near 3 for components 2 and 3, then drops to about 0.45 at component 4 and flattens. The dotted line with triangles, the simulated data, falls slowly from about 1.5 to 0.7. A horizontal line marks an eigenvalue of 1. The two lines cross between components 3 and 4.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-scree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.6: The scree plot for the 12 items, real data against simulated data
+</figcaption>
+</figure>
+</div>
+<p>In <a href="#fig-ch13-scree" class="quarto-xref">Figure&nbsp;<span>28.6</span></a> the circles, our data, sit near 3 for the first three factors and drop to about 0.45 at factor 4. The elbow comes after factor 3. A clear elbow means each factor has strong items. Messy data gives a gentle slope, and two analysts can place the elbow differently, so the scree plot is a judgement that we confirm with parallel analysis.</p>
+</section>
+<section id="sec-parallel" class="level3">
+<h3 class="anchored" data-anchor-id="sec-parallel">Parallel analysis</h3>
+<p>Random answers still correlate a little by chance, so even random data has eigenvalues above zero. <strong>Parallel analysis</strong> tests each real eigenvalue against what chance alone gives (Horn, 1965). JASP builds random data sets of the same size, 200 customers and 12 items, with no factors in them, and computes their eigenvalues. JASP 0.99 reports the 95th percentile of 20 simulated data sets. We keep a factor while its real eigenvalue beats the simulated one, and stop at the first factor that loses.</p>
+<p>In JASP, choose <strong>Factor → Number of Factors/Components</strong>, move the 12 items into <em>Variables</em>, and tick <strong>Set seed</strong>, leaving it at 1, so every run gives the same simulated values. JASP switches the correlation matrix to <strong>polychoric</strong> once the 1 to 5 items are in, since a single 1 to 5 item is ordinal. Leave the other options at their defaults.</p>
+<div id="fig-ch13-nof-panel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP Number of Factors/Components panel in two annotated parts. Box 1, gold, marks the Variables list holding Content_Q1 to Q4, Value_Q1 to Q4 and Network_Q1 to Q4. Box 2, teal, marks Set seed, ticked, with seed 1. Box 3, teal, marks Polychoric/tetrachoric under Correlation Matrix, selected.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-nof-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/nof-panel099.png" class="img-fluid figure-img" alt="The JASP Number of Factors/Components panel in two annotated parts. Box 1, gold, marks the Variables list holding Content_Q1 to Q4, Value_Q1 to Q4 and Network_Q1 to Q4. Box 2, teal, marks Set seed, ticked, with seed 1. Box 3, teal, marks Polychoric/tetrachoric under Correlation Matrix, selected.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-nof-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.7: The Number of Factors/Components panel with the 12 items, Set seed and the polychoric correlation matrix
+</figcaption>
+</figure>
+</div>
+<div id="fig-ch13-parallel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Parallel Analysis table, components 1 to 4. Gold boxes mark the real data eigenvalues 3.320, 3.038, 2.806 and 0.445. Teal boxes mark the simulated 95th percentile eigenvalues 1.537, 1.383, 1.269 and 1.176. Components 1 to 3 carry an asterisk.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-parallel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/parallel99.png" class="img-fluid figure-img" alt="JASP Parallel Analysis table, components 1 to 4. Gold boxes mark the real data eigenvalues 3.320, 3.038, 2.806 and 0.445. Teal boxes mark the simulated 95th percentile eigenvalues 1.537, 1.383, 1.269 and 1.176. Components 1 to 3 carry an asterisk.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-parallel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.8: The Parallel Analysis table for the 12 items
+</figcaption>
+</figure>
+</div>
+<p>For the manager, a factor that beats chance is a real pattern in how customers answer, and a factor that loses describes chance, so a score built on it would report noise. When the eigenvalue rule, the scree plot and parallel analysis disagree, parallel analysis decides.</p>
+<div class="worked-example">
+<p><span class="we-label">Worked example 13.3</span></p>
+<section id="how-many-factors-for-the-12-items" class="level3">
+<h3 class="anchored" data-anchor-id="how-many-factors-for-the-12-items">How many factors for the 12 items?</h3>
+<div class="we-problem">
+<p>Use <a href="#fig-ch13-parallel" class="quarto-xref">Figure&nbsp;<span>28.8</span></a>.</p>
+<p>Compare each real eigenvalue with its simulated one, select the number of factors, and calculate the share of variation the kept factors explain.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, the comparison:</strong></p>
+<div id="tbl-ch13-parallel" class="tbl-calc quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch13-parallel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;28.3: Real against simulated eigenvalues for the 12 items
+</figcaption>
+<div aria-describedby="tbl-ch13-parallel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-calc caption-top table">
+<thead>
+<tr class="header">
+<th>Factor</th>
+<th>Real eigenvalue</th>
+<th>Simulated, 95th percentile</th>
+<th>Keep?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>3.320</td>
+<td>1.537</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>3.038</td>
+<td>1.383</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2.806</td>
+<td>1.269</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>0.445</td>
+<td>1.176</td>
+<td>No, stop</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Step 2, the decision:</strong> keep 3 factors, since factor 4 has a real eigenvalue of 0.445 against 1.176. JASP marks the three kept factors with an asterisk, and the scree plot’s elbow agrees.</p>
+<p><strong>Step 3, the share explained:</strong> <span class="math inline">\(3.320 + 3.038 + 2.806 = 9.164\)</span>, and <span class="math inline">\(9.164 \div 12 = 0.764\)</span>, so the first three factors explain 76.4% of the variation. Factor 4 would add 3.7%.</p>
+<p><strong>Step 4, the reading:</strong> the data supports the three qualities the questionnaire was written to measure, so the manager plans three scores.</p>
+</div>
+</section>
+</div>
+</section>
+</section>
+<section id="sec-run-efa" class="level2">
+<h2 class="anchored" data-anchor-id="sec-run-efa">Steps 4 and 5: running the EFA and reading the loadings</h2>
+<p>With the number of factors chosen, we run the EFA itself. Step 4, extract and rotate, uses JASP’s defaults. <strong>Extraction</strong> estimates the factors from the correlations, and JASP uses minimum residual. <strong>Rotation</strong> turns the factors so that each item loads strongly on as few factors as possible, which makes them easier to name. JASP’s default, <strong>promax</strong>, is an oblique rotation: it lets the factors correlate with each other.</p>
+<p>In JASP:</p>
+<ol type="1">
+<li>Choose <strong>Factor → Exploratory Factor Analysis</strong> and move the 12 items into <em>Variables</em>.</li>
+<li>Type <strong>3</strong> in <em>Number of factors</em>, the number parallel analysis kept.</li>
+<li>Under <em>Analysis Options</em>, leave <strong>Oblique, promax</strong> and the <strong>polychoric</strong> correlation matrix, both defaults.</li>
+<li>Under <em>Output Options</em>, tick <strong>Factor correlations</strong>, <strong>KMO test</strong> and <strong>Bartlett’s test</strong>.</li>
+</ol>
+<div id="fig-ch13-efa-panel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP Exploratory Factor Analysis panel in two annotated parts. Box 1, gold, marks the Variables list holding the 12 items. Box 2, gold, marks Number of factors, set to 3. Box 3, teal, marks Oblique with promax under Rotation Method. Box 4, teal, marks Polychoric/tetrachoric correlation matrix under Base Decomposition on, selected.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-efa-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/efa-panel099.png" class="img-fluid figure-img" alt="The JASP Exploratory Factor Analysis panel in two annotated parts. Box 1, gold, marks the Variables list holding the 12 items. Box 2, gold, marks Number of factors, set to 3. Box 3, teal, marks Oblique with promax under Rotation Method. Box 4, teal, marks Polychoric/tetrachoric correlation matrix under Base Decomposition on, selected.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-efa-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.9: The Exploratory Factor Analysis panel: items, number of factors, rotation and correlation matrix
+</figcaption>
+</figure>
+</div>
+<div id="fig-ch13-efa-options" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Exploratory Factor Analysis Output Options, Tables and Assumption checks. Box 5, teal, marks Factor correlations, ticked. Box 6, gold, marks KMO test, ticked. Box 7, gold, marks Bartlett's test, ticked.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-efa-options-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/efa-options099.png" class="img-fluid figure-img" alt="JASP Exploratory Factor Analysis Output Options, Tables and Assumption checks. Box 5, teal, marks Factor correlations, ticked. Box 6, gold, marks KMO test, ticked. Box 7, gold, marks Bartlett's test, ticked.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-efa-options-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.10: The Output Options for the EFA, with factor correlations, KMO and Bartlett’s test ticked
+</figcaption>
+</figure>
+</div>
+<section id="sec-loading" class="level3">
+<h3 class="anchored" data-anchor-id="sec-loading">Factor loadings</h3>
+<p>A <strong>factor loading</strong> is the strength of the link between an item and a factor, on a scale from −1 to 1. With factors that barely correlate, we read a loading like a correlation between the item and the factor. In the path diagram a thicker arrow shows a larger loading. A negative loading means the item runs the other way, usually a reverse-worded question, which needs recoding before the score is built. None of the 12 event items is reverse-worded.</p>
+<p>JASP hides any loading below .40, so a blank cell is a loading below .40. To see every loading, drag <em>Display loadings above</em> to 0 under <em>Output Options</em>.</p>
+<div id="fig-ch13-loadings" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Factor Loadings for 12 items and three factors. Gold boxes mark three blocks: Content_Q1 to Q4 load 0.817 to 0.895 on factor 1, Network_Q1 to Q4 load 0.798 to 0.837 on factor 2, and Value_Q1 to Q4 load 0.774 to 0.872 on factor 3. Every other cell is blank.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-loadings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/loadings-blocks.png" class="img-fluid figure-img" alt="JASP Factor Loadings for 12 items and three factors. Gold boxes mark three blocks: Content_Q1 to Q4 load 0.817 to 0.895 on factor 1, Network_Q1 to Q4 load 0.798 to 0.837 on factor 2, and Value_Q1 to Q4 load 0.774 to 0.872 on factor 3. Every other cell is blank.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-loadings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.11: The factor loadings for the 12 items and three factors
+</figcaption>
+</figure>
+</div>
+<p>We judge each loading against two cut-offs:</p>
+<ul>
+<li><strong>.50 or more:</strong> the item measures that factor well</li>
+<li><strong>below .30:</strong> the item has little to do with that factor.</li>
+</ul>
+<p>For the manager, a high loading means the question measures the quality, so it counts in that score. A low loading means the question measures something else. For the analyst, the loadings name the factors: the four content items load high on factor 1, so we call factor 1 content. JASP numbers the factors by size, so in <a href="#fig-ch13-loadings" class="quarto-xref">Figure&nbsp;<span>28.11</span></a> factor 1 is content, factor 2 network and factor 3 value, an order that differs from the question names.</p>
+</section>
+<section id="sec-communality" class="level3">
+<h3 class="anchored" data-anchor-id="sec-communality">Communality and uniqueness</h3>
+<p>The <strong>communality</strong> of an item is the share of its variation that the factors explain together. When the factors barely correlate, the communality is close to the sum of the item’s squared loadings:</p>
+<p><span class="math display">\[h^2_i \approx \lambda_{i1}^2 + \lambda_{i2}^2 + \dots + \lambda_{ik}^2\]</span></p>
+<p>where <span class="math inline">\(h^2_i\)</span> is the communality of item <span class="math inline">\(i\)</span>, <span class="math inline">\(\lambda_{ij}\)</span> is the loading of item <span class="math inline">\(i\)</span> on factor <span class="math inline">\(j\)</span>, and <span class="math inline">\(k\)</span> is the number of factors. The <strong>uniqueness</strong> is the rest, the share left to the item’s own wording and to noise:</p>
+<p><span class="math display">\[u^2_i = 1 - h^2_i\]</span></p>
+<p>where <span class="math inline">\(u^2_i\)</span> is the uniqueness of item <span class="math inline">\(i\)</span>. JASP prints the uniqueness in the last column of the loadings table, so we find the communality as 1 minus that figure.</p>
+<p>An item with a communality below .40 is a <strong>weak item</strong>: the factors explain under 40% of it (Costello &amp; Osborne, 2005). The same warning reads as a uniqueness above .60. For the manager, a high communality means the answer reflects mostly the quality itself. A communality below .40 means most of the answer comes from wording and noise, so the question needs rewording.</p>
+<div class="worked-example">
+<p><span class="we-label">Worked example 13.4</span></p>
+<section id="content_q2-loading-communality-and-uniqueness" class="level3">
+<h3 class="anchored" data-anchor-id="content_q2-loading-communality-and-uniqueness">Content_Q2: loading, communality and uniqueness</h3>
+<div class="we-problem">
+<p>In <a href="#fig-ch13-loadings" class="quarto-xref">Figure&nbsp;<span>28.11</span></a>, <code>Content_Q2</code> loads .895 on factor 1, with blank cells on factors 2 and 3, and JASP prints its uniqueness as 0.200.</p>
+<p>Assess whether <code>Content_Q2</code> belongs to factor 1. Calculate its communality from the loading, check it against the uniqueness, and interpret both for the manager.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, the loading:</strong> .895 is above .50, and the blank cells mean its loadings on factors 2 and 3 are below .40. With <em>Display loadings above</em> at 0 they read 0.034 and 0.074, both below .30. <code>Content_Q2</code> is a strong measure of factor 1, content.</p>
+<p><strong>Step 2, the communality from the loading:</strong> <span class="math inline">\(0.895 \times 0.895 = 0.801\)</span>.</p>
+<p><strong>Step 3, the check:</strong> <span class="math inline">\(1 - 0.200 = 0.800\)</span>, which agrees to within 0.001. The small gap comes from the hidden loadings and the small correlations between the factors. All three loadings squared add to <span class="math inline">\(0.801 + 0.034^2 + 0.074^2 = 0.807\)</span>.</p>
+<p><strong>Step 4, the reading:</strong> the content factor explains about 80% of the variation in <code>Content_Q2</code>, well above .40, and the other 20% is the question’s own wording and noise. The manager keeps <code>Content_Q2</code> in the content score.</p>
+</div>
+</section>
+</div>
+<div id="tryit-13-3" class="callout callout-style-default callout-tip callout-titled" title="Try It 13.3: Communality for three more items">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 13.3: Communality for three more items
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The loadings and uniquenesses come from the same JASP output.</p>
+<div id="tbl-ch13-try-communality" class="tbl-apa quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch13-try-communality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;28.4: Loadings and uniqueness for three items
+</figcaption>
+<div aria-describedby="tbl-ch13-try-communality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-apa caption-top table">
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Loading on its factor</th>
+<th>Uniqueness</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Network_Q1</code></td>
+<td>0.808</td>
+<td>0.343</td>
+</tr>
+<tr class="even">
+<td><code>Value_Q4</code></td>
+<td>0.872</td>
+<td>0.233</td>
+</tr>
+<tr class="odd">
+<td><code>Value_Q1</code></td>
+<td>0.774</td>
+<td>0.394</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>For each item, calculate the communality two ways, as the loading squared and as 1 minus the uniqueness. Then name the question you would reword first, and give the reason.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="tbl-ch13-try-communality-answer" class="tbl-calc quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch13-try-communality-answer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;28.5: Communality two ways
+</figcaption>
+<div aria-describedby="tbl-ch13-try-communality-answer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-calc caption-top table">
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Loading × loading</th>
+<th>1 − uniqueness</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Network_Q1</code></td>
+<td><span class="math inline">\(0.808 \times 0.808 = 0.653\)</span></td>
+<td><span class="math inline">\(1 - 0.343 = 0.657\)</span></td>
+</tr>
+<tr class="even">
+<td><code>Value_Q4</code></td>
+<td><span class="math inline">\(0.872 \times 0.872 = 0.760\)</span></td>
+<td><span class="math inline">\(1 - 0.233 = 0.767\)</span></td>
+</tr>
+<tr class="odd">
+<td><code>Value_Q1</code></td>
+<td><span class="math inline">\(0.774 \times 0.774 = 0.599\)</span></td>
+<td><span class="math inline">\(1 - 0.394 = 0.606\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The two columns agree to within 0.01. Every item is above .40, so all three belong. Reword <code>Value_Q1</code> first: it has the lowest communality, 0.606, so 39% of its variation lies outside the value factor.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-variance-explained" class="level3">
+<h3 class="anchored" data-anchor-id="sec-variance-explained">Variance explained and factor correlations</h3>
+<p>JASP’s <em>Factor Characteristics</em> table gives, for each factor after rotation, the <strong>sum of squared loadings</strong>: the squared loadings down that factor’s column, added. Dividing by the number of items gives the factor’s share of the variation, as for an eigenvalue. These figures are slightly smaller than the eigenvalues of step 3, since the EFA sets aside each item’s uniqueness.</p>
+<div id="fig-ch13-characteristics" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Factor Characteristics. Under Rotated solution, teal boxes mark SumSq. Loadings, 2.950, 2.672 and 2.608. Gold boxes mark Proportion var., 0.246, 0.223 and 0.217, and the cumulative 0.686 for factor 3.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/characteristics.png" class="img-fluid figure-img" alt="JASP Factor Characteristics. Under Rotated solution, teal boxes mark SumSq. Loadings, 2.950, 2.672 and 2.608. Gold boxes mark Proportion var., 0.246, 0.223 and 0.217, and the cumulative 0.686 for factor 3.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.12: The Factor Characteristics table for the three-factor EFA
+</figcaption>
+</figure>
+</div>
+<p>The <em>Factor Correlations</em> table shows how far the factors move together. Promax lets them correlate, and in this survey they barely do: the largest is −0.068, between factors 1 and 2. For the manager, a good content score says nothing about value or networking. In many real surveys the factors correlate at .3 to .6, since a customer who likes the content tends to rate the value higher too.</p>
+<div id="fig-ch13-factor-correlations" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Factor Correlations for three factors. Gold boxes mark the correlations between factors: −0.068 for factors 1 and 2, −0.018 for factors 1 and 3, and −0.040 for factors 2 and 3.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-factor-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/factor-correlations.png" class="img-fluid figure-img" alt="JASP Factor Correlations for three factors. Gold boxes mark the correlations between factors: −0.068 for factors 1 and 2, −0.018 for factors 1 and 3, and −0.040 for factors 2 and 3.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-factor-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.13: The Factor Correlations table for the three factors
+</figcaption>
+</figure>
+</div>
+<div class="worked-example">
+<p><span class="we-label">Worked example 13.5</span></p>
+<section id="how-much-does-the-content-factor-explain" class="level3">
+<h3 class="anchored" data-anchor-id="how-much-does-the-content-factor-explain">How much does the content factor explain?</h3>
+<div class="we-problem">
+<p>Use <a href="#fig-ch13-characteristics" class="quarto-xref">Figure&nbsp;<span>28.12</span></a>.</p>
+<p>Calculate the share of variation explained by factor 1 from its sum of squared loadings, read the cumulative share for the three factors, and interpret both for the manager.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, factor 1:</strong> <span class="math inline">\(2.950 \div 12 = 0.246\)</span>, so the content factor explains 24.6% of the variation in the 12 answers, about a quarter.</p>
+<p><strong>Step 2, all three:</strong> JASP’s cumulative proportion for factor 3 is 0.686, so the three factors together explain 68.6% of the variation. The other 31.4% is the items’ uniqueness.</p>
+<p><strong>Step 3, the reading:</strong> three scores carry about two thirds of the information in 12 answers. The manager reports three scores, each the average of its four items.</p>
+</div>
+</section>
+</div>
+<div id="tryit-13-4" class="callout callout-style-default callout-tip callout-titled" title="Try It 13.4: Variance explained by factors 2 and 3">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 13.4: Variance explained by factors 2 and 3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Use <a href="#fig-ch13-characteristics" class="quarto-xref">Figure&nbsp;<span>28.12</span></a>. Factor 2, network, has a sum of squared loadings of 2.672, and factor 3, value, has 2.608.</p>
+<ol type="1">
+<li>Calculate each factor’s share of the variation.</li>
+<li>Add the shares of all three factors and check the total against JASP’s cumulative 0.686.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Factor 2: <span class="math inline">\(2.672 \div 12 = 0.223\)</span>, about 22%. Factor 3: <span class="math inline">\(2.608 \div 12 = 0.217\)</span>, about 22%.</li>
+<li><span class="math inline">\(0.246 + 0.223 + 0.217 = 0.686\)</span>, which matches JASP. Each quality accounts for a little over a fifth of the variation, so each score carries real weight in the report.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-item-decisions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-item-decisions">Belongs, cross-loads or weak</h2>
+<p>The 12 event items are a clean case: every item loads .77 or above on one factor, and the largest hidden loading is 0.083. Real surveys rarely look like this. Each item falls into one of three groups:</p>
+<div id="tbl-ch13-item-rule" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch13-item-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;28.6: Decision rule for each item
+</figcaption>
+<div aria-describedby="tbl-ch13-item-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If</th>
+<th>The item</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>.50 or more on one factor, below .30 on the others</td>
+<td><strong>Belongs</strong></td>
+<td>Keep</td>
+</tr>
+<tr class="even">
+<td>.30 or more on a second factor too</td>
+<td><strong>Cross-loads</strong></td>
+<td>Candidate to delete</td>
+</tr>
+<tr class="odd">
+<td>No loading reaches .50</td>
+<td><strong>Weak</strong></td>
+<td>Candidate to delete</td>
+</tr>
+<tr class="even">
+<td>Communality below .40</td>
+<td><strong>Weak</strong></td>
+<td>Candidate to delete</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A <strong>cross-loading</strong> item loads on two factors, so the manager cannot say which quality it reports. A weak item adds noise. Either one blurs the score the manager will act on. The table says “candidate” on purpose, since a failed figure starts a check. Two real examples from the same file show why.</p>
+<section id="sec-cross-loading" class="level3">
+<h3 class="anchored" data-anchor-id="sec-cross-loading">A cross-loading caused by too many factors</h3>
+<p>If we ask JASP for 4 factors on the 12 items, one more than parallel analysis kept, JASP builds a fourth factor from whatever is left over.</p>
+<div id="fig-ch13-cross4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Factor Loadings for the 12 items with Number of factors set to 4. Content, network and value items load on factors 1 to 3. Gold boxes mark Content_Q1: 0.821 on factor 1 and 0.424 on factor 4. Factor 4 has no other loading shown.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-cross4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/cross4.png" class="img-fluid figure-img" alt="JASP Factor Loadings for the 12 items with Number of factors set to 4. Content, network and value items load on factors 1 to 3. Gold boxes mark Content_Q1: 0.821 on factor 1 and 0.424 on factor 4. Factor 4 has no other loading shown.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-cross4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.14: The loadings with four factors forced on the 12 items
+</figcaption>
+</figure>
+</div>
+<p><code>Content_Q1</code> now loads .821 on content and .424 on factor 4, so by the table it cross-loads. Factor 4 has only this one loading above .40, and a factor needs at least 3 items. The cause lies in step 3: we asked for too many factors. Back at 3 factors the cross-loading disappears and <code>Content_Q1</code> belongs. So we check the number of factors before we blame an item.</p>
+</section>
+<section id="sec-weak-item" class="level3">
+<h3 class="anchored" data-anchor-id="sec-weak-item">A weak item that measures something else</h3>
+<p>The file also holds <code>Return_Intention</code>, each customer’s stated intention to return, on a 1 to 5 scale. If we add it to the EFA as a 13th item, with 3 factors and <em>Display loadings above</em> set to 0.2, it loads .499 on content and .237 on value, with a uniqueness of 0.674.</p>
+<div id="fig-ch13-ri13" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Factor Loadings for 13 items, the 12 event items and Return_Intention, three factors, loadings shown above 0.2. Gold boxes mark Return_Intention: 0.499 on factor 1, content, and uniqueness 0.674. A teal box marks 0.237 on factor 3, value.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch13-ri13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter13/ri13.png" class="img-fluid figure-img" alt="JASP Factor Loadings for 13 items, the 12 event items and Return_Intention, three factors, loadings shown above 0.2. Gold boxes mark Return_Intention: 0.499 on factor 1, content, and uniqueness 0.674. A teal box marks 0.237 on factor 3, value.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch13-ri13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;28.15: The loadings with Return_Intention added as a 13th item
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-deleting" class="level2">
+<h2 class="anchored" data-anchor-id="sec-deleting">Deleting an item: why, when and how</h2>
+<p>Every deleted question is information the survey paid for, so deletion is a last resort. We delete an item only when three checks all fail, in this order:</p>
+<ol type="1">
+<li><strong>Number of factors.</strong> The run uses the number parallel analysis chose. <code>Content_Q1</code> cross-loaded only when we forced 4 factors, so we keep it.</li>
+<li><strong>Figures.</strong> The item cross-loads, has no loading of .50 or more, or has a communality below .40.</li>
+<li><strong>Meaning.</strong> The wording shows that the question measures something other than its factor.</li>
+</ol>
+<p>An item whose figures fail while its meaning fits stays in, and we report it and reword it for the next survey. A set of items is never deleted only to raise a fit figure.</p>
+<p>When the three checks fail, we delete in five steps:</p>
+<ol type="1">
+<li><strong>One item at a time, the worst first:</strong> the largest cross-loading or the lowest communality.</li>
+<li><strong>Run the EFA again,</strong> with KMO, parallel analysis and the loadings, since every figure can change once one item leaves. An item that cross-loaded may belong once the worst item has gone.</li>
+<li><strong>Repeat</strong> until every item belongs.</li>
+<li><strong>Keep at least 3 items per factor.</strong> If a deletion would leave 2, keep the item and flag it.</li>
+<li><strong>Record</strong> each deleted item, the figure that failed and the reason, for the report.</li>
+</ol>
+<p>In JASP, double-click an item in <em>Variables</em> to send it back to the list, and the output updates.</p>
+<div class="worked-example">
+<p><span class="we-label">Worked example 13.6</span></p>
+<section id="should-return_intention-stay-in-the-measure" class="level3">
+<h3 class="anchored" data-anchor-id="should-return_intention-stay-in-the-measure">Should Return_Intention stay in the measure?</h3>
+<div class="we-problem">
+<p>Use <a href="#fig-ch13-ri13" class="quarto-xref">Figure&nbsp;<span>28.15</span></a>: <code>Return_Intention</code> loads .499 on content and .237 on value, with a uniqueness of 0.674, in a 3-factor EFA of 13 items.</p>
+<p>Apply the three deletion checks in order, decide whether to delete the item, and write up the decision.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, number of factors:</strong> the run uses 3 factors, the number parallel analysis kept, so the number of factors is right.</p>
+<p><strong>Step 2, figures:</strong> the communality is <span class="math inline">\(1 - 0.674 = 0.326\)</span>, about .33, below .40, and the highest loading, .499, falls just short of .50. The item is weak on both rules.</p>
+<p><strong>Step 3, meaning:</strong> the other 12 questions ask how good the content, value and networking were. <code>Return_Intention</code> asks what the customer will do next, an outcome of those qualities. All three checks fail, so we delete it.</p>
+<p><strong>Step 4, the write-up:</strong> <code>Return_Intention</code> was removed because its communality was .33, below .40, and it asks about an outcome of the event’s qualities. The EFA was run again on the 12 remaining items, and all 12 loaded .77 or more on one of 3 factors.</p>
+<p><strong>Step 5, the reading:</strong> the manager reports three quality scores, and analyses intention to return as their outcome, in a regression like the one in chapter 11.</p>
+</div>
+</section>
+</div>
+<div id="tryit-13-5" class="callout callout-style-default callout-tip callout-titled" title="Try It 13.5: A hotel's guest survey">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 13.5: A hotel’s guest survey
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A hotel ran an EFA on 5 guest survey items with 2 factors. The figures are illustrative.</p>
+<div id="tbl-ch13-try-hotel" class="tbl-apa quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch13-try-hotel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;28.7: A hotel’s loadings, illustrative figures
+</figcaption>
+<div aria-describedby="tbl-ch13-try-hotel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-apa caption-top table">
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Factor 1: service</th>
+<th>Factor 2: value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Staff_Q1</code></td>
+<td>.78</td>
+<td>.05</td>
+</tr>
+<tr class="even">
+<td><code>Staff_Q2</code></td>
+<td>.81</td>
+<td>.02</td>
+</tr>
+<tr class="odd">
+<td><code>Staff_Q3</code></td>
+<td>.52</td>
+<td>.47</td>
+</tr>
+<tr class="even">
+<td><code>Price_Q1</code></td>
+<td>.03</td>
+<td>.74</td>
+</tr>
+<tr class="odd">
+<td><code>Price_Q2</code></td>
+<td>.08</td>
+<td>.32</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<ol type="1">
+<li>Assess each item: belongs, cross-loads or weak.</li>
+<li>Calculate the communality of <code>Price_Q2</code> from its two loadings.</li>
+<li>Decide what the hotel should do with the two problem items.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><code>Staff_Q1</code>, <code>Staff_Q2</code> and <code>Price_Q1</code> belong: each loads .50 or more on one factor and below .30 on the other. <code>Staff_Q3</code> cross-loads, at .52 and .47. <code>Price_Q2</code> is weak: its highest loading is .32.</li>
+<li><span class="math inline">\(0.32^2 + 0.08^2 = 0.1024 + 0.0064 = 0.109\)</span>, about .11, far below .40.</li>
+<li>Delete neither item. Deleting <code>Staff_Q3</code> would leave service with 2 items, and deleting <code>Price_Q2</code> would leave value with 1, both below the minimum of 3. Report both items as flagged, and for the next survey reword <code>Staff_Q3</code> and <code>Price_Q2</code> and add questions so that each factor has at least 3 strong items.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-reporting" class="level2">
+<h2 class="anchored" data-anchor-id="sec-reporting">Step 6: naming and reporting</h2>
+<p>We name each factor from the items that load on it: content, network and value. The report of an EFA gives:</p>
+<ul>
+<li>the items, the extraction method and the rotation, then KMO and Bartlett’s <span class="math inline">\(\chi^2(df)\)</span>, <span class="math inline">\(p\)</span></li>
+<li>the number of factors and how it was chosen, the variance explained and the loadings</li>
+<li>every removed item, the figure that failed and the reason, or the sentence “No item was removed”.</li>
+</ul>
+<p>APA style drops the zero before the decimal point for KMO and loadings, since neither can exceed 1.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Report sentence for the 12 event items">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Report sentence for the 12 event items
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>An exploratory factor analysis of the 12 items (minimum residual, promax rotation) gave KMO = .82, and Bartlett’s test was significant, <span class="math inline">\(\chi^2(66) = 1438.32\)</span>, <span class="math inline">\(p &lt; .001\)</span>. Parallel analysis retained three factors, content, network and value, which explained 69% of the variance. Every item loaded .77 or above on its own factor, with no other loading above .10. No item was removed.</p>
+</div>
+</div>
+<div id="tryit-13-6" class="callout callout-style-default callout-tip callout-titled" title="Try It 13.6: Content and value only">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 13.6: Content and value only
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A second event uses a shorter survey with only the content and value questions. In JASP, remove the four <code>Network</code> items from <em>Variables</em> in both analyses, run <strong>Number of Factors/Components</strong> with Set seed at 1, then run the EFA with the number of factors it suggests.</p>
+<ol type="1">
+<li>Read KMO and Bartlett’s test, and decide whether the eight items can be factored.</li>
+<li>Select the number of factors from the parallel analysis.</li>
+<li>Assess whether <code>Value_Q4</code> belongs to its factor.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>KMO = .825 and Bartlett’s test <span class="math inline">\(\chi^2(28) = 983.98\)</span>, <span class="math inline">\(p &lt; .001\)</span>. KMO is above .60 and <span class="math inline">\(p\)</span> is below .05, so go ahead. The degrees of freedom are <span class="math inline">\(8 \times 7 \div 2 = 28\)</span>.</li>
+<li>The real eigenvalues are 3.210, 2.934 and 0.444, against simulated values of 1.395, 1.245 and 1.138. Keep 2 factors, since factor 3 has a real eigenvalue of 0.444 against 1.138. The shorter survey measures two qualities, content and value.</li>
+<li><code>Value_Q4</code> loads .873 on factor 2 and below .40 on factor 1, so it belongs. Its uniqueness is 0.234, so its communality is <span class="math inline">\(1 - 0.234 = 0.766\)</span>. Dropping the network items left every loading within 0.01 of the 12-item run.</li>
+</ol>
+</div>
+</div>
+</div>
+<div id="tryit-13-7" class="callout callout-style-default callout-tip callout-titled" title="Try It 13.7: Force two factors on all twelve">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 13.7: Force two factors on all twelve
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A manager who wants only two scores asks JASP for two factors. Put the four <code>Network</code> items back and type <strong>2</strong> in the EFA’s <em>Number of factors</em>.</p>
+<ol type="1">
+<li>Describe the loadings and the uniqueness of the four <code>Value</code> items.</li>
+<li>Decide how many factors the manager should keep, and whether any item should be deleted.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The four <code>Value</code> items load below .40 on both factors, so their cells are blank, and their uniqueness runs from 0.969 to 0.980. The two factors explain only 2% to 3% of each value item, so the value items belong to neither factor.</li>
+<li>Keep 3 factors, as parallel analysis said. Forcing two scores throws the value quality away. Here the fix lies in the number of factors, and no item is deleted.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-efa-next" class="level2">
+<h2 class="anchored" data-anchor-id="sec-efa-next">EFA and the next chapter</h2>
+<p>EFA finds a structure from the data. For a new or adapted questionnaire, EFA comes first. For an established, published scale, or once an EFA has suggested a structure, we fix the groups in advance and test how well they fit with a <strong>confirmatory factor analysis</strong>, the subject of chapter 14. JASP’s Factor menu also lists Principal Component Analysis. It squeezes items into summary scores and keeps each item’s unique part, while EFA keeps only what the items share, so EFA’s factors stand for qualities. This module uses EFA.</p>
+</section>
+<section id="section-summary" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-summary">Section summary</h2>
+<p>Exploratory factor analysis finds a small number of unobserved factors that explain the correlations among a larger set of survey items. We run it in six steps. Step 1 looks for blocks of items that correlate at .30 or more, and the 12 event items form three clear blocks. Step 2 checks suitability: KMO = .82, above .60, and Bartlett’s test, <span class="math inline">\(\chi^2(66) = 1438.32\)</span>, <span class="math inline">\(p &lt; .001\)</span>, shows the correlations are above zero. Step 3 chooses the number of factors with parallel analysis, which keeps a factor while its real eigenvalue beats chance, and three factors pass. Step 4 runs the EFA with minimum residual and promax. Step 5 reads the loadings: an item belongs with .50 or more on one factor and below .30 elsewhere, and a communality of .40 or more. Every event item loads .77 or above on its own factor, and the three factors explain 68.6% of the variation. We delete an item only when the number of factors is right and both its figures and its meaning fail, one item at a time, keeping at least 3 per factor. Step 6 names the factors, content, network and value, and reports them, so the manager can report three scores in place of 12 answers.</p>
+</section>
+<section id="references-and-further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references-and-further-reading">References and further reading</h2>
+<p>Bartlett, M. S. (1950). Tests of significance in factor analysis. <em>British Journal of Statistical Psychology, 3</em>(2), 77-85. <a href="https://doi.org/10.1111/j.2044-8317.1950.tb00285.x" class="uri">https://doi.org/10.1111/j.2044-8317.1950.tb00285.x</a></p>
+<p>Costello, A. B., &amp; Osborne, J. W. (2005). Best practices in exploratory factor analysis: Four recommendations for getting the most from your analysis. <em>Practical Assessment, Research, and Evaluation, 10</em>, Article 7. <a href="https://doi.org/10.7275/jyj1-4868" class="uri">https://doi.org/10.7275/jyj1-4868</a></p>
+<p>Horn, J. L. (1965). A rationale and test for the number of factors in factor analysis. <em>Psychometrika, 30</em>(2), 179-185. <a href="https://doi.org/10.1007/BF02289447" class="uri">https://doi.org/10.1007/BF02289447</a></p>
+<p>Kaiser, H. F. (1974). An index of factorial simplicity. <em>Psychometrika, 39</em>(1), 31-36. <a href="https://doi.org/10.1007/BF02291575" class="uri">https://doi.org/10.1007/BF02291575</a></p>
+<p>Tabachnick, B. G., &amp; Fidell, L. S. (2019). <em>Using multivariate statistics</em> (7th ed.). Pearson.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mohammedalisharafuddin\.github\.io\/dmm-textbook");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../weeks/week12.html" class="pagination-link" aria-label="Data preparation for factor modelling">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Data preparation for factor modelling</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../revision-question-bank.html" class="pagination-link" aria-label="Revision Question Bank">
+        <span class="nav-page-text"><span class="chapter-title">Revision Question Bank</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
