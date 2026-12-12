@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="keywords" content="confirmatory factor analysis, structural equation modelling, PLS-SEM, average variance extracted, model fit, survey scores">
+<meta name="description" content="Chapter 14. Confirmatory factor analysis, SEM and PLS-SEM for managers: fit indices, AVE, reliability and a funding decision from survey scores in JASP.">
+
+<title>Confirmatory factor analysis and structural equation modelling – Decision Making for Management</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../lecture-slides.html" rel="next">
+<link href="../weeks/week13.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d9ba4417da1a30e293bc69403693b164.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!-- Structured data for search and answer engines. The book is CC BY, so a
+     model that cites it can say so. DefinedTermSet mirrors the Key terms
+     section, whose entries carry the section ids these URLs point at. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Book",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book",
+      "name": "Decision Making for Management",
+      "alternateName": "A Student Textbook for Data-Informed Managerial Judgement",
+      "inLanguage": "en-GB",
+      "learningResourceType": "textbook",
+      "educationalLevel": "undergraduate",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammed Ali Sharafuddin",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Qasim Ibrahim School of Business, Villa College"
+        }
+      },
+      "educationalUse": ["instruction", "self study"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "about": [
+        "Business statistics",
+        "Descriptive statistics",
+        "Data-informed decision making"
+      ]
+    },
+    {
+      "@type": ["Chapter", "LearningResource"],
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#chapter",
+      "name": "Data, Measurement Scales, and Descriptive Statistics",
+      "position": 1,
+      "isPartOf": { "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book" },
+      "inLanguage": "en-GB",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "educationalLevel": "undergraduate",
+      "learningResourceType": "chapter",
+      "timeRequired": "PT9H",
+      "educationalUse": ["instruction", "self study"],
+      "assessmentType": ["formative exit check", "checkpoint quiz", "tutorial upload"],
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "targetName": "Descriptive statistics for management decisions"
+      },
+      "teaches": [
+        "Distinguish a sample statistic from a population parameter",
+        "Classify a variable by its measurement scale",
+        "Interpret a frequency table and its cumulative column",
+        "Select a graph that suits a variable's type",
+        "Calculate measures of centre and spread for a variable",
+        "Interpret a descriptive summary for a manager"
+      ]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#key-terms",
+      "name": "Key terms, Chapter 1",
+      "hasDefinedTerm": [
+        { "@type": "DefinedTerm", "name": "Case", "description": "The unit the data describe.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-cases" },
+        { "@type": "DefinedTerm", "name": "Variable", "description": "A characteristic measured on each case.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-cases" },
+        { "@type": "DefinedTerm", "name": "Population", "description": "Every case of interest.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Sample", "description": "The subset of the population actually measured.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Parameter", "description": "A number describing a population.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Statistic", "description": "A number describing a sample.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01.html#sec-population" },
+        { "@type": "DefinedTerm", "name": "Nominal", "description": "Named categories with no order. You may count them, find the mode and take proportions.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Ordinal", "description": "Ordered categories where the size of the gaps between them is unknown.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Interval", "description": "Numeric with equal gaps and a zero placed by convention, so ratios have no meaning.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Ratio", "description": "Numeric with equal gaps and a true zero, so ratios are meaningful.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part2.html#sec-scales" },
+        { "@type": "DefinedTerm", "name": "Mean", "description": "The sum of all values divided by how many there are.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-centre" },
+        { "@type": "DefinedTerm", "name": "Median", "description": "The middle value once the data are in order.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-centre" },
+        { "@type": "DefinedTerm", "name": "Mode", "description": "The value that occurs most often, read off a frequency table.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-centre" },
+        { "@type": "DefinedTerm", "name": "Standard deviation", "description": "The square root of the variance, in the original units of the data.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-spread" },
+        { "@type": "DefinedTerm", "name": "Interquartile range", "description": "The third quartile minus the first, the spread of the middle half.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-quartiles" },
+        { "@type": "DefinedTerm", "name": "Outlier", "description": "A value beyond 1.5 times the interquartile range from the nearer quartile.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week01-part3.html#sec-shape" }
+      ]
+    },
+    {
+      "@type": ["Chapter", "LearningResource"],
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#chapter",
+      "name": "Introduction to JASP and the Normal Distribution",
+      "position": 2,
+      "isPartOf": { "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book" },
+      "inLanguage": "en-GB",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "educationalLevel": "undergraduate",
+      "learningResourceType": "chapter",
+      "timeRequired": "PT9H",
+      "educationalUse": ["instruction", "self study"],
+      "assessmentType": ["formative exit check", "checkpoint quiz", "tutorial upload"],
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "targetName": "The normal distribution and z-scores for management decisions"
+      },
+      "teaches": [
+        "Describe the shape of a distribution from a histogram and a boxplot",
+        "Interpret skewness and kurtosis against their standard errors",
+        "Apply the empirical rule to estimate the share of cases near the mean",
+        "Calculate a z-score to compare values measured in different units",
+        "Calculate shares and percentiles from the standard normal table",
+        "Assess whether a variable is close enough to normal in JASP or PocketStat"
+      ]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#key-terms",
+      "name": "Key terms, Chapter 2",
+      "hasDefinedTerm": [
+        { "@type": "DefinedTerm", "name": "Distribution", "description": "The values a variable takes, and how often each occurs.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-position" },
+        { "@type": "DefinedTerm", "name": "Ceiling effect", "description": "Cases piled up at the highest value a scale allows, which cuts off the right tail.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-shape-reading" },
+        { "@type": "DefinedTerm", "name": "Skewness", "description": "How far a distribution leans to one side. Positive for a longer right tail, negative for a longer left tail.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-skewness" },
+        { "@type": "DefinedTerm", "name": "Standard error", "description": "How much a statistic would typically vary from one sample to the next.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-skewness" },
+        { "@type": "DefinedTerm", "name": "Kurtosis", "description": "How heavy the tails of a distribution are compared with a normal distribution, reported as excess kurtosis with 0 for normal.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02.html#sec-kurtosis" },
+        { "@type": "DefinedTerm", "name": "Normal distribution", "description": "A symmetric bell-shaped model fixed by its mean and standard deviation, whose areas are shares of cases.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-normal" },
+        { "@type": "DefinedTerm", "name": "Empirical rule", "description": "In a normal distribution about 68, 95 and 99.7 per cent of cases lie within one, two and three standard deviations of the mean.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-empirical" },
+        { "@type": "DefinedTerm", "name": "Chebyshev's rule", "description": "For any distribution, at least 1 minus 1 over k squared of the cases lie within k standard deviations of the mean.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-chebyshev" },
+        { "@type": "DefinedTerm", "name": "z-score", "description": "How many standard deviations a value lies above or below the mean.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part2.html#sec-zscores" },
+        { "@type": "DefinedTerm", "name": "Standard normal distribution", "description": "The normal distribution with a mean of 0 and a standard deviation of 1.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part3.html#sec-standard-normal" },
+        { "@type": "DefinedTerm", "name": "Q-Q plot", "description": "A plot of sorted data against the values a normal distribution predicts for each position. Normal data lie on a straight line.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part3.html#sec-normality" },
+        { "@type": "DefinedTerm", "name": "Shapiro-Wilk test", "description": "A test of how closely data follow the pattern a normal distribution would produce. Its verdict depends heavily on sample size.", "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week02-part3.html#sec-normality" }
+      ]
+    },
+    {
+      "@type": ["Chapter", "LearningResource"],
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#chapter",
+      "name": "Decision Processes, Decision Trees, CPA/CPM, Gantt Charts, and Basics of Probability",
+      "position": 3,
+      "isPartOf": {
+        "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/#book"
+      },
+      "inLanguage": "en-GB",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "educationalLevel": "undergraduate",
+      "learningResourceType": "chapter",
+      "timeRequired": "PT9H",
+      "educationalUse": ["instruction", "self study"],
+      "assessmentType": ["formative exit check", "checkpoint quiz", "tutorial upload"],
+      "usageInfo": "https://mohammedalisharafuddin.github.io/dmm-textbook/front-matter/ai-use.html",
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "targetName": "Probability, expected value and project scheduling for management decisions"
+      },
+      "teaches": ["Calculate joint, marginal and conditional probabilities from a contingency table", "Apply the addition and multiplication rules to combined events", "Evaluate options by rolling back a decision tree", "Determine the critical path of a project network", "Estimate the probability of completing a project by a deadline", "Construct a Gantt chart from a project schedule"]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#key-terms",
+      "name": "Key terms, Chapter 3",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "Probability",
+          "description": "A number from 0 to 1 stating how likely an event is. From records, the count of cases in the event divided by the number of cases the question is about.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-probability"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Contingency table",
+          "description": "A table counting the cases in each combination of two categorical variables.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-contingency"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Joint probability",
+          "description": "The probability that two events happen together.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-contingency"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Conditional probability",
+          "description": "The probability of one event among the cases where a second event has happened.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-conditional"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Addition rule",
+          "description": "P(A or B) equals P(A) plus P(B) minus P(A and B).",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-addition"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Independent events",
+          "description": "Events where knowing that one happened leaves the probability of the other unchanged.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-independence"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Probability tree",
+          "description": "A diagram of uncertain events in the order they happen, with a probability on each branch.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03.html#sec-probability-tree"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Expected value",
+          "description": "The average of a random variable's possible values, each weighted by its probability.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part2.html#sec-expected-value"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Decision tree",
+          "description": "A diagram of options, chance events and payoffs, rolled back from right to left to choose an option.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part2.html#sec-decision-trees"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Binomial model",
+          "description": "The probability distribution of the number of successes in a fixed number of independent trials with the same probability of success.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part2.html#sec-binomial"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "PERT",
+          "description": "An expected task duration, (O + 4M + P) / 6, and a variance from optimistic, most likely and pessimistic estimates.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-pert"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Slack",
+          "description": "The number of days a task can slip without moving the project's finishing date. Also called float.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-backward-pass"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Critical path",
+          "description": "The chain of zero-slack tasks that sets a project's finishing date.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-backward-pass"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Gantt chart",
+          "description": "A project schedule drawn as horizontal bars against a calendar.",
+          "url": "https://mohammedalisharafuddin.github.io/dmm-textbook/weeks/week03-part3.html#sec-gantt"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/typography.css">
+<link rel="stylesheet" href="../assets/css/student-book.css">
+<meta property="og:title" content="Confirmatory factor analysis and structural equation modelling – Decision Making for Management">
+<meta property="og:description" content="A CC BY undergraduate textbook that teaches descriptive and inferential statistics through management decisions, using JASP and PocketStat.">
+<meta property="og:image" content="https://mohammedalisharafuddin.github.io/dmm-textbook/assets/images/slides/chapter14/three-models.png">
+<meta property="og:site_name" content="Decision Making for Management">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:alt" content="Three path diagrams side by side, each with two factor circles, F1 and F2, above six item squares, Q1 to Q6. EFA: every factor has an arrow to every item, the arrows to the other factor's items dotted. CFA: F1 has arrows only to Q1 to Q3, F2 only to Q4 to Q6, and a curved double arrow joins F1 and F2. SEM: the CFA picture plus two thick gold arrows from F1 and F2 up to a box labelled Satisfaction.">
+<meta property="og:image:height" content="760">
+<meta property="og:image:width" content="2400">
+<meta name="twitter:title" content="Confirmatory factor analysis and structural equation modelling – Decision Making for Management">
+<meta name="twitter:description" content="A CC BY undergraduate textbook that teaches descriptive and inferential statistics through management decisions, using JASP and PocketStat.">
+<meta name="twitter:image" content="https://mohammedalisharafuddin.github.io/dmm-textbook/assets/images/slides/chapter14/three-models.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Three path diagrams side by side, each with two factor circles, F1 and F2, above six item squares, Q1 to Q6. EFA: every factor has an arrow to every item, the arrows to the other factor's items dotted. CFA: F1 has arrows only to Q1 to Q3, F2 only to Q4 to Q6, and a curved double arrow joins F1 and F2. SEM: the CFA picture plus two thick gold arrows from F1 and F2 up to a box labelled Satisfaction.">
+<meta name="twitter:image-height" content="760">
+<meta name="twitter:image-width" content="2400">
+<meta name="dmm-crossref-renumbered" content="1"></head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../weeks/week14.html">Chapter 14: Confirmatory Factor Analysis and Structural Equation Modelling</a></li><li class="breadcrumb-item"><a href="../weeks/week14.html"><span class="chapter-title">Confirmatory factor analysis and structural equation modelling</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Decision Making for Management</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Decision Making for Management</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/copyright.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Copyright and Attribution</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/ai-use.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Using AI on This Module</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/how-to-use-this-book.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Use This Book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/software-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Software Guide</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../front-matter/dataset-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dataset Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 1: Data, Measurement Scales, and Descriptive Statistics</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 1: Foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-part2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 2: Variables and displays</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-part3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 3: Centre and spread</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-reference.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running the analysis, and chapter reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-tutorial.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorial: First descriptive statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week01-independent-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Independent study</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 2: Introduction to JASP and the Normal Distribution</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 1: The shape of a distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-part2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 2: The normal curve and z-scores</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-part3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 3: Areas, percentiles and checking normality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-reference.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running the analysis, and chapter reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-tutorial.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorial: JASP setup, normality, and z-scores</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week02-independent-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Independent study</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 3: Decision Processes, Decision Trees, CPA/CPM, Gantt Charts, and Basics of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 1: Probability from records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-part2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 2: Expected value and decision trees</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-part3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Part 3: Project time, the critical path and Gantt charts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-reference.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running the analysis, and chapter reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-tutorial.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tutorial: Decision trees, CPA/CPM, and Gantt practice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week03-independent-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Independent study</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 4: Single-sample Tests</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">One mean against a benchmark</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 5: Comparing Groups</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparing two groups and paired data</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 6: External Factors for Decision Making</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porter’s Five Forces and the Strategic Options Matrix</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 7: Internal Factors for Decision Making</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">RBV, VRIO and dynamic capabilities</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 8: Ethical Decision Making</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ethical decision making</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 9: Correlation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Correlation: Pearson and Spearman</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 10: Chi-squared Tests</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chi-squared: goodness of fit and association</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 11: Simple Linear Regression</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Simple linear regression</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 12: Data Preparation for Factor Modelling</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data preparation for factor modelling</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 13: Exploratory Factor Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exploratory factor analysis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapter 14: Confirmatory Factor Analysis and Structural Equation Modelling</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../weeks/week14.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Confirmatory factor analysis and structural equation modelling</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lecture-slides.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#chapter-14-confirmatory-factor-analysis-and-structural-equation-modelling" id="toc-chapter-14-confirmatory-factor-analysis-and-structural-equation-modelling" class="nav-link active" data-scroll-target="#chapter-14-confirmatory-factor-analysis-and-structural-equation-modelling">Chapter 14: Confirmatory Factor Analysis and Structural Equation Modelling</a>
+  <ul class="collapse">
+  <li><a href="#this-chapters-lecture" id="toc-this-chapters-lecture" class="nav-link" data-scroll-target="#this-chapters-lecture">This chapter’s lecture</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
+  <li><a href="#sec-three-scores" id="toc-sec-three-scores" class="nav-link" data-scroll-target="#sec-three-scores">Three scores before a spending decision</a></li>
+  <li><a href="#sec-what-cfa" id="toc-sec-what-cfa" class="nav-link" data-scroll-target="#sec-what-cfa">From EFA to CFA</a></li>
+  <li><a href="#sec-fit" id="toc-sec-fit" class="nav-link" data-scroll-target="#sec-fit">Does the model fit?</a>
+  <ul class="collapse">
+  <li><a href="#sec-run-cfa" id="toc-sec-run-cfa" class="nav-link" data-scroll-target="#sec-run-cfa">Running the CFA in JASP</a></li>
+  <li><a href="#sec-fit-too-good" id="toc-sec-fit-too-good" class="nav-link" data-scroll-target="#sec-fit-too-good">When the fit looks too good</a></li>
+  </ul></li>
+  <li><a href="#sec-checks" id="toc-sec-checks" class="nav-link" data-scroll-target="#sec-checks">Is each score good enough to act on?</a></li>
+  <li><a href="#sec-merge" id="toc-sec-merge" class="nav-link" data-scroll-target="#sec-merge">Keep three scores, or merge two?</a></li>
+  <li><a href="#section-summary" id="toc-section-summary" class="nav-link" data-scroll-target="#section-summary">Section summary</a></li>
+  <li><a href="#sec-chain" id="toc-sec-chain" class="nav-link" data-scroll-target="#sec-chain">From three scores to a chain of effects</a>
+  <ul class="collapse">
+  <li><a href="#sec-run-med" id="toc-sec-run-med" class="nav-link" data-scroll-target="#sec-run-med">Regression and mediation in JASP</a></li>
+  </ul></li>
+  <li><a href="#sec-limits" id="toc-sec-limits" class="nav-link" data-scroll-target="#sec-limits">Where regression falls short</a></li>
+  <li><a href="#sec-sem" id="toc-sec-sem" class="nav-link" data-scroll-target="#sec-sem">Structural equation modelling</a>
+  <ul class="collapse">
+  <li><a href="#sec-run-sem" id="toc-sec-run-sem" class="nav-link" data-scroll-target="#sec-run-sem">Running the SEM in JASP</a></li>
+  </ul></li>
+  <li><a href="#sec-pls" id="toc-sec-pls" class="nav-link" data-scroll-target="#sec-pls">The same chain with PLS-SEM</a>
+  <ul class="collapse">
+  <li><a href="#sec-run-pls" id="toc-sec-run-pls" class="nav-link" data-scroll-target="#sec-run-pls">Running PLS-SEM in JASP</a></li>
+  </ul></li>
+  <li><a href="#sec-decision" id="toc-sec-decision" class="nav-link" data-scroll-target="#sec-decision">The funding decision</a></li>
+  <li><a href="#sec-choose" id="toc-sec-choose" class="nav-link" data-scroll-target="#sec-choose">Regression, SEM or PLS-SEM?</a></li>
+  <li><a href="#section-summary-1" id="toc-section-summary-1" class="nav-link" data-scroll-target="#section-summary-1">Section summary</a></li>
+  <li><a href="#references-and-further-reading" id="toc-references-and-further-reading" class="nav-link" data-scroll-target="#references-and-further-reading">References and further reading</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../weeks/week14.html">Chapter 14: Confirmatory Factor Analysis and Structural Equation Modelling</a></li><li class="breadcrumb-item"><a href="../weeks/week14.html"><span class="chapter-title">Confirmatory factor analysis and structural equation modelling</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Confirmatory factor analysis and structural equation modelling</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>confirmatory factor analysis, structural equation modelling, PLS-SEM, average variance extracted, model fit, survey scores</p>
+  </div>
+</div>
+
+</header>
+
+
+<section id="chapter-14-confirmatory-factor-analysis-and-structural-equation-modelling" class="level1 unnumbered">
+<h1 class="unnumbered">Chapter 14: Confirmatory Factor Analysis and Structural Equation Modelling</h1>
+<div class="callout callout-style-default callout-note callout-titled" title="The decision question for this chapter">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>The decision question for this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The events organiser can fund one improvement for next year’s event: the content of the talks, value for money or the chance to network. Chapter 13 found these three qualities in the 12 survey answers. The question is: <strong>can we trust the three scores, which quality should get the money, and will it bring customers back?</strong> We answer with a confirmatory factor analysis, then a regression with a mediator, a structural equation model and a PLS-SEM model, all in JASP.</p>
+<p>This chapter uses <code>DMM_Teaching_Data_Full.csv</code>, the same 200 customer records as chapters 1 to 13. Every figure quoted from it comes from that file, run in JASP 0.98 and checked in R. The hotel and start-up examples use illustrative figures, and each one is marked.</p>
+</div>
+</div>
+<section id="this-chapters-lecture" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="this-chapters-lecture">This chapter’s lecture</h2>
+<div class="lp-header lecture">
+<p><span class="lp-type">Class</span> <strong>From three scores to a funding decision</strong> <span class="lp-meta">1 hour 35 minutes · 3 activities</span></p>
+</div>
+<div class="lp-grid lp-3">
+<div class="lp-card lecture">
+<p><span class="badge bg-acquisition">Acquisition</span></p>
+<p><strong><span class="act-num">1</span> Understanding CFA</strong></p>
+<p><span class="act-time">⏱ 30 min</span></p>
+<p>Can we trust the three scores? Fit and the checks on each score.</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-investigation">Investigation</span></p>
+<p><strong><span class="act-num">2</span> Run or inspect the CFA</strong></p>
+<p><span class="act-time">⏱ 35 min</span></p>
+<p>The three-factor event model in JASP: keep three scores or merge two?</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-investigation">Investigation</span></p>
+<p><strong><span class="act-num">3</span> Introducing SEM</strong></p>
+<p><span class="act-time">⏱ 30 min</span></p>
+<p>Where should the money go, and will customers come back? Regression and mediation, then SEM and PLS-SEM in JASP.</p>
+</div>
+</div>
+</section>
+<section id="learning-objectives" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you should be able to:</p>
+<ol type="1">
+<li>Explain how a confirmatory factor analysis differs from an exploratory one. <span class="clo-tag">CLO 5</span></li>
+<li>Interpret a CFA’s fit indices against their thresholds. <span class="clo-tag">CLO 5</span></li>
+<li>Run a confirmatory factor analysis of the three-factor event model in JASP. <span class="clo-tag">CLO 5</span></li>
+<li>Calculate a factor’s average variance extracted from its standardised loadings by hand. <span class="clo-tag">CLO 5</span></li>
+<li>Examine which factors drive satisfaction and return intention with regression, mediation, covariance-based SEM and PLS-SEM. <span class="clo-tag">CLO 5</span></li>
+<li>Assess a factor’s convergent validity from its average variance extracted and composite reliability. <span class="clo-tag">CLO 5</span></li>
+</ol>
+<p>The tag after each objective names the <a href="../index.html#learning-outcomes">course learning outcome</a> it serves.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="How to use this chapter">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to use this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This chapter is taught in one 3-hour class, with two 10-minute breaks. Put your self-study time into the worked examples and the Try It exercises first, with the dataset open in JASP.</p>
+<p>This chapter builds on the factors found in <a href="week13.html">chapter 13</a>, on Pearson’s r from <a href="week09.html">chapter 9</a> and on regression, R² and the standardised slope from <a href="week11.html">chapter 11</a>. Each part ends in a decision the organiser can act on.</p>
+<p>You are permitted to use Google NotebookLM to brainstorm the concepts. Complete the worked examples and the Try It exercises yourself, with no AI assistance. The full policy is on the <a href="../front-matter/ai-use.html">Using AI on This Module</a> page.</p>
+</div>
+</div>
+<p>In chapter 13 the data showed us three groups of survey items. In this chapter we write those groups down in advance, test them and then use the tested scores to make a spending decision.</p>
+</section>
+<section id="sec-three-scores" class="level2">
+<h2 class="anchored" data-anchor-id="sec-three-scores">Three scores before a spending decision</h2>
+<p>The event survey asks each customer 12 questions on a 1 to 5 scale, four each about content, value for money and networking. The exploratory factor analysis of chapter 13 found three factors, with every item loading .77 or above on its own factor.</p>
+<p>The organiser now wants to act on those scores. Next year’s budget pays for one improvement, and a board will ask why that one. Before money follows a score, two questions need an answer:</p>
+<ul>
+<li><strong>Can we trust the scores?</strong> Each score has to measure one quality consistently, and the three qualities have to be separate. This is the job of a confirmatory factor analysis.</li>
+<li><strong>Which quality matters for satisfaction, and for return visits?</strong> A quality that drives satisfaction, and through it brings customers back, is the one to fund. Regression gives a first answer, and a structural equation model tests it.</li>
+</ul>
+<p>An EFA was free to find any grouping, so it can fit the quirks of one sample. A model written down in advance and then tested makes a stronger claim. In this chapter we test the structure on the same 200 customers, which checks that it holds as a fixed model. A new sample of customers would be the stronger test, and a real study would collect one.</p>
+</section>
+<section id="sec-what-cfa" class="level2">
+<h2 class="anchored" data-anchor-id="sec-what-cfa">From EFA to CFA</h2>
+<p><strong>Confirmatory factor analysis (CFA)</strong> tests whether survey answers group the way we expected before we looked at the data. We state in advance which questions measure which quality, and every other loading is fixed at zero. The CFA then checks how well the data match that plan. The structure comes from an earlier EFA, as here, or from a published scale.</p>
+<p><a href="#fig-ch14-models" class="quarto-xref">Figure&nbsp;<span>14.1</span></a> draws the three models of chapters 13 and 14 on a small example with two factors and six items. A circle is a factor, a square is an item and an arrow is a loading or a path.</p>
+<div id="fig-ch14-models" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three path diagrams side by side, each with two factor circles, F1 and F2, above six item squares, Q1 to Q6. EFA: every factor has an arrow to every item, the arrows to the other factor's items dotted. CFA: F1 has arrows only to Q1 to Q3, F2 only to Q4 to Q6, and a curved double arrow joins F1 and F2. SEM: the CFA picture plus two thick gold arrows from F1 and F2 up to a box labelled Satisfaction.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/three-models.png" class="img-fluid figure-img" alt="Three path diagrams side by side, each with two factor circles, F1 and F2, above six item squares, Q1 to Q6. EFA: every factor has an arrow to every item, the arrows to the other factor's items dotted. CFA: F1 has arrows only to Q1 to Q3, F2 only to Q4 to Q6, and a curved double arrow joins F1 and F2. SEM: the CFA picture plus two thick gold arrows from F1 and F2 up to a box labelled Satisfaction.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.1: EFA, CFA and SEM drawn as path diagrams
+</figcaption>
+</figure>
+</div>
+<p>In the EFA, each factor has an arrow to every item, and the data decides which arrows are large. The CFA drops the arrows from each factor to the other factor’s items, so it claims that each item measures one factor only. The curved double arrow is a correlation between the factors. The SEM keeps the CFA and adds paths from the factors to an outcome, as a regression does.</p>
+<p>Our CFA has three factors: <code>Content_Q1</code> to <code>Content_Q4</code> on Content, <code>Value_Q1</code> to <code>Value_Q4</code> on Value and <code>Network_Q1</code> to <code>Network_Q4</code> on Network, with the three factors free to correlate. A factor needs at least 3 items, and 4 is better, so that a single weak item leaves the factor standing.</p>
+<p>A CFA is the right step under three conditions:</p>
+<ul>
+<li>the groups of items are known in advance, from an earlier EFA, a published scale or theory</li>
+<li>the scores will be reported or acted on</li>
+<li>an SEM will use the factors.</li>
+</ul>
+<p>When the groups are still unknown, run an EFA first, as in chapter 13. A quality measured by one item, or by fewer than three, has no structure to test, and a survey that only describes customers with no decision resting on its scores can skip the step. A CFA also wants about 200 respondents or more. The event survey meets all of these conditions.</p>
+</section>
+<section id="sec-fit" class="level2">
+<h2 class="anchored" data-anchor-id="sec-fit">Does the model fit?</h2>
+<p>A CFA model implies a correlation for every pair of items. With 12 items there are 66 pairs, as in chapter 13. <strong>Model fit</strong> is how close the implied correlations are to the correlations we observed.</p>
+<p>The <strong>chi-squared test of fit</strong> tests the hypothesis that the model reproduces the population correlations exactly:</p>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: the model fits the population</li>
+<li><span class="math inline">\(H_1\)</span>: the model leaves some correlation unexplained.</li>
+</ul>
+<p>This test runs the other way round from the tests in chapters 4 to 10. Here the null hypothesis is the one we hope to keep, so <span class="math inline">\(p\)</span> above .05 is good news. With 200 or more customers the test flags even small misfit, so we read four <strong>fit indices</strong> alongside it:</p>
+<div id="tbl-ch14-fit-indices" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch14-fit-indices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.1: Fit indices and the thresholds used in this module
+</figcaption>
+<div aria-describedby="tbl-ch14-fit-indices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Index</th>
+<th>Full name</th>
+<th>Good fit</th>
+<th>Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CFI</td>
+<td>Comparative fit index</td>
+<td>.90 or above</td>
+<td>Gain over a model with no correlations</td>
+</tr>
+<tr class="even">
+<td>TLI</td>
+<td>Tucker-Lewis index</td>
+<td>.90 or above</td>
+<td>CFI with a penalty for complexity</td>
+</tr>
+<tr class="odd">
+<td>RMSEA</td>
+<td>Root mean square error of approximation</td>
+<td>.08 or below</td>
+<td>Misfit per degree of freedom</td>
+</tr>
+<tr class="even">
+<td>SRMR</td>
+<td>Standardised root mean square residual</td>
+<td>.08 or below</td>
+<td>Average gap in the correlations</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>CFI and TLI run towards 1, RMSEA and SRMR towards 0. Published research often uses the stricter cut-offs of CFI .95 and RMSEA .06 (Hu &amp; Bentler, 1999). We read the four together:</p>
+<div id="tbl-ch14-fit-rule" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch14-fit-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.2: Decision rule for model fit
+</figcaption>
+<div aria-describedby="tbl-ch14-fit-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If</th>
+<th>Decision</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CFI and TLI .90 or above, RMSEA and SRMR .08 or below</td>
+<td>Accept</td>
+<td>The model fits the data</td>
+</tr>
+<tr class="even">
+<td>One or two indices miss</td>
+<td>Inspect</td>
+<td>The fit is mixed: read the loadings</td>
+</tr>
+<tr class="odd">
+<td>Most indices miss</td>
+<td>Reject</td>
+<td>The model fits badly: rethink the groups</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="sec-run-cfa" class="level3">
+<h3 class="anchored" data-anchor-id="sec-run-cfa">Running the CFA in JASP</h3>
+<p>Choose <strong>Factor → Confirmatory Factor Analysis</strong>. Click <code>Content_Q1</code>, Shift-click <code>Content_Q4</code>, and press the arrow beside Factor 1. Click the factor name and rename it Content. Press the green <strong>+</strong> for Factor 2 and Factor 3, and fill them with the value and network items.</p>
+<div id="fig-ch14-cfa-panel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP Confirmatory Factor Analysis panel, annotated. Box 1 marks the first factor, renamed Content, holding Content_Q1 to Q4. Box 2 marks the second factor, Value, holding Value_Q1 to Q4. Box 3 marks the third factor, Network, holding Network_Q1 to Q4. Box 4, teal, marks the green plus button that adds a factor.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-cfa-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/cfa-panel.png" class="img-fluid figure-img" alt="The JASP Confirmatory Factor Analysis panel, annotated. Box 1 marks the first factor, renamed Content, holding Content_Q1 to Q4. Box 2 marks the second factor, Value, holding Value_Q1 to Q4. Box 3 marks the third factor, Network, holding Network_Q1 to Q4. Box 4, teal, marks the green plus button that adds a factor.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-cfa-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.2: The JASP Confirmatory Factor Analysis panel with the three factors
+</figcaption>
+</figure>
+</div>
+<p>Under the output sections, tick <strong>Additional fit measures</strong>, <strong>Average variance extracted (AVE)</strong> and <strong>Reliability</strong>, then set <strong>Advanced → Standardization</strong> to <strong>All</strong>, so the loadings sit on the correlation scale and compare with the EFA.</p>
+<div id="fig-ch14-cfa-options" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Additional Output, Plots and Advanced sections, annotated. Box 5 marks Additional fit measures, ticked. Box 6 marks Average variance extracted (AVE), ticked. Box 7 marks Reliability, ticked. Box 8, teal, marks Model plot, ticked. Box 9, teal, marks Standardized under Show parameter estimates, ticked. Box 10 marks All under Standardization in Advanced, selected.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-cfa-options-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/cfa-options.png" class="img-fluid figure-img" alt="JASP Additional Output, Plots and Advanced sections, annotated. Box 5 marks Additional fit measures, ticked. Box 6 marks Average variance extracted (AVE), ticked. Box 7 marks Reliability, ticked. Box 8, teal, marks Model plot, ticked. Box 9, teal, marks Standardized under Show parameter estimates, ticked. Box 10 marks All under Standardization in Advanced, selected.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-cfa-options-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.3: The CFA output options to tick
+</figcaption>
+</figure>
+</div>
+<p>JASP reads the 1 to 5 ratings as ordinal, so it fits the CFA by diagonally weighted least squares (DWLS) with a scaled test, as the note under its chi-squared table says. Keep that default. A single 1 to 5 item is ordinal, and the CFA respects that.</p>
+<div id="fig-ch14-chisq" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Chi-square test table trimmed to the header and the Factor model row. Teal boxes mark chi-squared, 51.014, and df, 51. A gold box marks p, .473.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-chisq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/cfa-chisq.png" class="img-fluid figure-img" alt="JASP Chi-square test table trimmed to the header and the Factor model row. Teal boxes mark chi-squared, 51.014, and df, 51. A gold box marks p, .473.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-chisq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.4: Chi-squared test of fit for the three-factor model
+</figcaption>
+</figure>
+</div>
+<div id="fig-ch14-fit" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Fit indices and Other fit measures, trimmed. Gold boxes mark CFI 1.000, TLI 1.000, RMSEA 0.001 and SRMR 0.045.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/cfa-fit.png" class="img-fluid figure-img" alt="JASP Fit indices and Other fit measures, trimmed. Gold boxes mark CFI 1.000, TLI 1.000, RMSEA 0.001 and SRMR 0.045.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.5: Fit indices for the three-factor model
+</figcaption>
+</figure>
+</div>
+<div class="worked-example">
+<p><span class="we-label">Worked example 14.1</span></p>
+<section id="can-the-organiser-trust-the-three-factor-structure" class="level3">
+<h3 class="anchored" data-anchor-id="can-the-organiser-trust-the-three-factor-structure">Can the organiser trust the three-factor structure?</h3>
+<div class="we-problem">
+<p>Use <a href="#fig-ch14-chisq" class="quarto-xref">Figure&nbsp;<span>14.4</span></a> and <a href="#fig-ch14-fit" class="quarto-xref">Figure&nbsp;<span>14.5</span></a>.</p>
+<p>Read the chi-squared test and the four fit indices. Decide with <a href="#tbl-ch14-fit-rule" class="quarto-xref">Table&nbsp;<span>14.2</span></a> whether the three-factor model fits, and state what the decision means for the organiser.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, chi-squared:</strong> <span class="math inline">\(\chi^2(51) = 51.01\)</span>, <span class="math inline">\(p = .473\)</span>. The <span class="math inline">\(p\)</span> value is above .05, so we keep <span class="math inline">\(H_0\)</span>: the correlations the model implies match the 66 observed correlations within chance. The 51 degrees of freedom are the 66 item correlations less 15 estimates, 12 loadings and 3 factor correlations.</p>
+<p><strong>Step 2, the indices:</strong> CFI = 1.000 and TLI = 1.000, both above .90. RMSEA = .001 and SRMR = .045, both below .08. Every index passes.</p>
+<p><strong>Step 3, the decision:</strong> accept. The model fits the data. A CFI and TLI of 1.000 are rare in real surveys, so before the organiser relies on them we screen the data (<a href="#sec-fit-too-good" class="quarto-xref"><span>When the fit looks too good</span></a>).</p>
+<p><strong>Step 4, for the organiser:</strong> the three qualities the EFA found hold up as a fixed model, so the survey measures content, value and networking as three separate scores.</p>
+</div>
+</section>
+</div>
+<div id="tryit-14-1" class="callout callout-style-default callout-tip callout-titled" title="Try It 14.1: Two models for a hotel">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 14.1: Two models for a hotel
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A hotel compares two models of its guest survey. The figures are illustrative.</p>
+<div id="tbl-ch14-hotel" class="tbl-apa quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch14-hotel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.3: Fit indices for two hotel models, illustrative figures
+</figcaption>
+<div aria-describedby="tbl-ch14-hotel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-apa caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th><span class="math inline">\(\chi^2\)</span> <span class="math inline">\(p\)</span></th>
+<th>CFI</th>
+<th>TLI</th>
+<th>RMSEA</th>
+<th>SRMR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A: service, value</td>
+<td>.031</td>
+<td>.96</td>
+<td>.95</td>
+<td>.05</td>
+<td>.04</td>
+</tr>
+<tr class="even">
+<td>B: one overall score</td>
+<td>&lt; .001</td>
+<td>.84</td>
+<td>.80</td>
+<td>.12</td>
+<td>.10</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<ol type="1">
+<li>Interpret the fit of each model with <a href="#tbl-ch14-fit-rule" class="quarto-xref">Table&nbsp;<span>14.2</span></a>.</li>
+<li>Choose the model the hotel should report, and say what it reports.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Model A fits. CFI .96 and TLI .95 are above .90, and RMSEA .05 and SRMR .04 are below .08. Its chi-squared <span class="math inline">\(p\)</span> of .031 is below .05, which at a large sample is normal for a model that fits. Model B fits badly, since all four indices miss.</li>
+<li>Choose model A. The hotel reports a service score and a value score.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-fit-too-good" class="level3">
+<h3 class="anchored" data-anchor-id="sec-fit-too-good">When the fit looks too good</h3>
+<p>A CFI and TLI of 1.000 pass every threshold, and they are also rare with real customers. A fit this close comes either from clean data and a well-built survey or from bad responses, such as customers who clicked the same rating down the page. The organiser settles which by screening the data with the preparation log of chapter 12, plus one new column: the standard deviation of each customer’s 12 ratings, <code>=STDEV.S(I2:T2)</code> filled down, which marks near straight lines below 0.5.</p>
+<div id="tbl-ch14-screen" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch14-screen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.4: Screening the 12 items before the fit is trusted
+</figcaption>
+<div aria-describedby="tbl-ch14-screen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Result</th>
+<th>Fit without those rows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Empty cells and ratings outside 1 to 5</td>
+<td>0 of 2,400</td>
+<td>No change</td>
+</tr>
+<tr class="even">
+<td>Duplicate customers</td>
+<td>0</td>
+<td>No change</td>
+</tr>
+<tr class="odd">
+<td>Straight lines: one rating for all 12 items</td>
+<td>0 of 200</td>
+<td>No change</td>
+</tr>
+<tr class="even">
+<td>Near straight lines: SD of the 12 ratings below 0.5</td>
+<td>4 customers (162, 178, 188, 193)</td>
+<td>CFI 1.000, RMSEA .007</td>
+</tr>
+<tr class="odd">
+<td>Extreme ratings: customer 29, two ratings of 1</td>
+<td>1 customer</td>
+<td>CFI .999, RMSEA .014</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><a href="#tbl-ch14-screen" class="quarto-xref">Table&nbsp;<span>14.4</span></a> shows clean data, and the fit holds when the doubtful rows are left out, so the organiser keeps all 200 customers. The close fit belongs to the data as a whole.</p>
+<p>The next temptation is to delete an item until the fit looks ordinary. <a href="#tbl-ch14-drop" class="quarto-xref">Table&nbsp;<span>14.5</span></a> refits the model without each of the two network items in turn.</p>
+<div id="tbl-ch14-drop" class="tbl-apa quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch14-drop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.5: Fit after deleting one network item
+</figcaption>
+<div aria-describedby="tbl-ch14-drop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-apa caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th><span class="math inline">\(\chi^2\)</span> <span class="math inline">\(p\)</span></th>
+<th>CFI</th>
+<th>RMSEA</th>
+<th>Network AVE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All 12 items</td>
+<td>.473</td>
+<td>1.000</td>
+<td>.001</td>
+<td>.666</td>
+</tr>
+<tr class="even">
+<td>Without <code>Network_Q3</code></td>
+<td>.314</td>
+<td>.998</td>
+<td>.022</td>
+<td>.672</td>
+</tr>
+<tr class="odd">
+<td>Without <code>Network_Q4</code></td>
+<td>.506</td>
+<td>1.000</td>
+<td>.000</td>
+<td>.660</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Almost nothing moves. Both items load above .80 and neither has a wording fault, so both stay. An item is dropped for a loading below .50 or a wording fault, and the fit is a result we report as it comes out.</p>
+<p>What the organiser does next:</p>
+<ol type="1">
+<li><strong>Report</strong> the fit as it is, together with the screening log.</li>
+<li><strong>Confirm</strong> the model on next year’s event survey, with the same 12 items, before the budget is committed a second time.</li>
+</ol>
+<p>No new data collection is needed to act this year. When a fit fails, the steps run the other way: fix or drop any item that loads below .50, move an item whose wording belongs to another factor, and if most indices still miss, return to the EFA and rethink the groups. <a href="#sec-merge" class="quarto-xref"><span>Keep three scores, or merge two?</span></a> shows a model that fails.</p>
+<div id="tryit-14-2" class="callout callout-style-default callout-tip callout-titled" title="Try It 14.2: Should the network item go?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 14.2: Should the network item go?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A colleague proposes deleting <code>Network_Q3</code> because “a CFI of 1.000 looks fake”. Use <a href="#tbl-ch14-screen" class="quarto-xref">Table&nbsp;<span>14.4</span></a> and <a href="#tbl-ch14-drop" class="quarto-xref">Table&nbsp;<span>14.5</span></a>.</p>
+<ol type="1">
+<li>Say whether the screening log points to bad responses.</li>
+<li>State what deleting <code>Network_Q3</code> does to the fit and to the network AVE.</li>
+<li>Decide whether to delete the item, and give the rule you used.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>No.&nbsp;The log finds no empty cells, duplicates or straight lines, and the fit stays at CFI .999 or above without the 4 near straight lines or customer 29.</li>
+<li>CFI moves from 1.000 to .998, RMSEA from .001 to .022, and the network AVE from .666 to .672. The change is too small to matter.</li>
+<li>Keep the item. <code>Network_Q3</code> loads .807, above .50, and its wording is sound, so it has no reason to go.</li>
+</ol>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="sec-checks" class="level2">
+<h2 class="anchored" data-anchor-id="sec-checks">Is each score good enough to act on?</h2>
+<p>A model can fit while one of its scores is weak. Each factor becomes a <strong>score</strong>: one number per customer that stands in for the factor’s four answers, such as the content score. Before the board funds a quality on its score, the score has to pass two tests.</p>
+<ul>
+<li><strong>Reliability:</strong> the items answer consistently, so the score would come out the same if the survey were repeated. Composite reliability (ω) measures it.</li>
+<li><strong>Convergent validity:</strong> the items measure the same quality, so the content score measures content. The average variance extracted (AVE) measures it.</li>
+</ul>
+<p>A score can be reliable and still miss its target, as a scale that always reads 2 kg heavy is consistent and wrong. A score that fails either test sends the budget to the wrong place. Three checks on each factor, the loadings, AVE and ω, decide whether its score is safe to act on.</p>
+<p>The <strong>standardised loading</strong> is an item’s correlation with its own factor. In a CFA each item has one loading, so the squared loading is the share of that item’s variation its factor explains, the item’s R² in the sense of chapter 11. A loading of .50 or more means the item measures its factor. At .70, the factor explains about half of the item, since <span class="math inline">\(.70 \times .70 = .49\)</span>.</p>
+<p>The <strong>average variance extracted (AVE)</strong> is the mean of the squared standardised loadings of one factor (Fornell &amp; Larcker, 1981):</p>
+<p><span class="math display">\[
+\text{AVE} = \frac{\lambda_1^2 + \lambda_2^2 + \dots + \lambda_k^2}{k}
+\]</span></p>
+<p>where <span class="math inline">\(\lambda\)</span> is a standardised loading and <span class="math inline">\(k\)</span> is the number of items. An AVE of .50 or above means the factor explains more than half of its items’ variation. This is <strong>convergent validity</strong>: the items agree on what they measure.</p>
+<p><strong>Composite reliability</strong>, written ω (omega), measures how consistently the items measure their factor. It runs from 0 to 1, like Cronbach’s α from chapter 12, and .70 or above is reliable enough to report a score. Omega uses each item’s own loading. Alpha assumes every item loads equally, so the two differ when the loadings differ. JASP prints both.</p>
+<div id="tbl-ch14-validity-rule" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch14-validity-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.6: Decision rule for AVE and composite reliability
+</figcaption>
+<div aria-describedby="tbl-ch14-validity-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If</th>
+<th>Decision</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AVE .50 or above and ω .70 or above</td>
+<td>Valid</td>
+<td>The items measure their factor well</td>
+</tr>
+<tr class="even">
+<td>AVE below .50, ω .70 or above</td>
+<td>Weak</td>
+<td>Reliable, with the factor explaining under half the variation</td>
+</tr>
+<tr class="odd">
+<td>ω below .70</td>
+<td>Unreliable</td>
+<td>Hold the score back until the items are fixed</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A low AVE usually points to one weak item. Drop or reword the item with the lowest loading, then run the CFA again.</p>
+<div id="fig-ch14-loadings" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Factor loadings with standardised estimates. Gold boxes mark three blocks: Content_Q1 to Q4 load 0.820, 0.886, 0.883 and 0.827. Value_Q1 to Q4 load 0.775, 0.784, 0.787 and 0.867. Network_Q1 to Q4 load 0.807, 0.829, 0.807 and 0.820. Every p is below .001.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-loadings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/cfa-loadings.png" class="img-fluid figure-img" alt="JASP Factor loadings with standardised estimates. Gold boxes mark three blocks: Content_Q1 to Q4 load 0.820, 0.886, 0.883 and 0.827. Value_Q1 to Q4 load 0.775, 0.784, 0.787 and 0.867. Network_Q1 to Q4 load 0.807, 0.829, 0.807 and 0.820. Every p is below .001.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-loadings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.6: Standardised loadings for the three-factor model
+</figcaption>
+</figure>
+</div>
+<div id="fig-ch14-ave" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Average variance extracted and Reliability tables. Gold boxes mark AVE 0.730 for Content, 0.647 for Value and 0.666 for Network, and coefficient omega 0.876, 0.848 and 0.865. Coefficient alpha reads 0.874, 0.845 and 0.864.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-ave-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/cfa-ave-omega.png" class="img-fluid figure-img" alt="JASP Average variance extracted and Reliability tables. Gold boxes mark AVE 0.730 for Content, 0.647 for Value and 0.666 for Network, and coefficient omega 0.876, 0.848 and 0.865. Coefficient alpha reads 0.874, 0.845 and 0.864.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-ave-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.7: AVE and reliability for the three factors
+</figcaption>
+</figure>
+</div>
+<p>The factor correlations show whether the three scores carry separate information. JASP prints them as <strong>Factor Covariances</strong>, and with standardised estimates a covariance reads like Pearson’s from −1 to +1 (<a href="#fig-ch14-factor-cor" class="quarto-xref">Figure&nbsp;<span>14.8</span></a>). Content with value is −.015, content with network −.069 and value with network −.045, all close to zero with every .05. A customer who rates content highly is no more likely to rate value or networking highly. A correlation above about .85 would mean two factors measure one quality (Kline, 2023).</p>
+<div id="fig-ch14-factor-cor" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Factor Covariances with standardised estimates. Gold boxes mark Content with Value −0.015, Content with Network −0.069, and Value with Network −0.045. The p values are .847, .385 and .564.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-factor-cor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/cfa-factor-correlations.png" class="img-fluid figure-img" alt="JASP Factor Covariances with standardised estimates. Gold boxes mark Content with Value −0.015, Content with Network −0.069, and Value with Network −0.045. The p values are .847, .385 and .564.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-factor-cor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.8: Factor correlations for the three-factor model
+</figcaption>
+</figure>
+</div>
+<p>JASP also draws the model. Under <strong>Plots</strong>, tick <strong>Model plot</strong>, <strong>Show parameter estimates</strong> and <strong>Standardized</strong>, then <strong>Rotate plot</strong> so the 12 items line up down the right (<a href="#fig-ch14-cfa-plot" class="quarto-xref">Figure&nbsp;<span>14.9</span></a>). Circles are factors, boxes are items, the numbers on the arrows are the standardised loadings and the curved arrows carry the factor correlations.</p>
+<div id="fig-ch14-cfa-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The rotated JASP CFA model plot. Three factor circles, Ntw, Val and Cnt, each with arrows to its four items, labelled N_Q1 to N_Q4, V_Q1 to V_Q4 and C_Q1 to C_Q4. The loadings sit on the arrows, .78 to .89. A gold box marks the content loadings .83, .88, .89 and .82. Curved arrows between the circles carry the factor correlations −0.04, −0.07 and −0.01.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-cfa-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/cfa-plot.png" class="img-fluid figure-img" alt="The rotated JASP CFA model plot. Three factor circles, Ntw, Val and Cnt, each with arrows to its four items, labelled N_Q1 to N_Q4, V_Q1 to V_Q4 and C_Q1 to C_Q4. The loadings sit on the arrows, .78 to .89. A gold box marks the content loadings .83, .88, .89 and .82. Curved arrows between the circles carry the factor correlations −0.04, −0.07 and −0.01.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-cfa-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.9: JASP’s model plot of the three-factor CFA
+</figcaption>
+</figure>
+</div>
+<div class="worked-example">
+<p><span class="we-label">Worked example 14.2</span></p>
+<section id="is-the-content-score-safe-to-act-on" class="level3">
+<h3 class="anchored" data-anchor-id="is-the-content-score-safe-to-act-on">Is the content score safe to act on?</h3>
+<div class="we-problem">
+<p>Use <a href="#fig-ch14-loadings" class="quarto-xref">Figure&nbsp;<span>14.6</span></a> and <a href="#fig-ch14-ave" class="quarto-xref">Figure&nbsp;<span>14.7</span></a>.</p>
+<p>Calculate the AVE of the content factor by hand from its four standardised loadings, check it against JASP, and decide with 1 whether the organiser can act on the content score.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, square each loading:</strong></p>
+<div id="tbl-ch14-ave-content" class="tbl-calc quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch14-ave-content-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.7: Squared loadings for the content factor
+</figcaption>
+<div aria-describedby="tbl-ch14-ave-content-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-calc caption-top table">
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Loading</th>
+<th>Squared</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Content_Q1</code></td>
+<td>0.820</td>
+<td>0.672</td>
+</tr>
+<tr class="even">
+<td><code>Content_Q2</code></td>
+<td>0.886</td>
+<td>0.785</td>
+</tr>
+<tr class="odd">
+<td><code>Content_Q3</code></td>
+<td>0.883</td>
+<td>0.780</td>
+</tr>
+<tr class="even">
+<td><code>Content_Q4</code></td>
+<td>0.827</td>
+<td>0.684</td>
+</tr>
+<tr class="odd">
+<td><strong>Sum</strong></td>
+<td></td>
+<td><strong>2.921</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Step 2, divide by the number of items:</strong> <span class="math inline">\(\text{AVE} = 2.921 \div 4 = 0.730\)</span>, the figure JASP prints.</p>
+<p><strong>Step 3, reliability:</strong> JASP gives ω = .876 for content.</p>
+<p><strong>Step 4, the decision:</strong> AVE .730 is above .50 and ω .876 is above .70, so the content factor is valid. The content factor explains 73% of its items’ variation, and the organiser can act on the content score.</p>
+</div>
+</section>
+</div>
+<div id="tryit-14-3" class="callout callout-style-default callout-tip callout-titled" title="Try It 14.3: AVE for value and networking">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 14.3: AVE for value and networking
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Use <a href="#fig-ch14-loadings" class="quarto-xref">Figure&nbsp;<span>14.6</span></a>.</p>
+<ol type="1">
+<li>Calculate the AVE of the value factor and of the network factor by hand.</li>
+<li>Assess the convergent validity of all three factors with <a href="#fig-ch14-ave" class="quarto-xref">Figure&nbsp;<span>14.7</span></a> and
+<ol class="example" type="1">
+<li></li>
+</ol></li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Value: <span class="math inline">\(0.775^2 + 0.784^2 + 0.787^2 + 0.867^2 = 0.601 + 0.615 + 0.619 + 0.752 = 2.587\)</span>, and <span class="math inline">\(2.587 \div 4 = 0.647\)</span>. Network: <span class="math inline">\(0.807^2 + 0.829^2 + 0.807^2 + 0.820^2 = 0.651 + 0.687 + 0.651 +
+0.672 = 2.661\)</span>, and <span class="math inline">\(2.661 \div 4 = 0.665\)</span>. JASP prints 0.666, since it squares the unrounded loadings.</li>
+<li>AVE runs from .647 to .730, all above .50, and ω from .848 to .876, all above .70. All three factors are valid, so each of the three scores is fit to act on.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-merge" class="level2">
+<h2 class="anchored" data-anchor-id="sec-merge">Keep three scores, or merge two?</h2>
+<p>A manager who wants fewer scores may ask whether content and value can be one quality, since both concern what the customer received. A CFA answers by testing the merged model. In JASP, move <code>Value_Q1</code> to <code>Value_Q4</code> into the Content factor and leave the Value factor empty. JASP ignores an empty factor, so the model now has two factors, Content with 8 items and Network with 4.</p>
+<div id="fig-ch14-merged" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP output for the two-factor model, trimmed. A teal box marks chi-squared, 636.251, with df 53. A gold box marks p, less than .001. Gold boxes mark CFI 0.728, TLI 0.662, RMSEA 0.235 and SRMR 0.230.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-merged-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/yourturn-two-factor-fit.png" class="img-fluid figure-img" alt="JASP output for the two-factor model, trimmed. A teal box marks chi-squared, 636.251, with df 53. A gold box marks p, less than .001. Gold boxes mark CFI 0.728, TLI 0.662, RMSEA 0.235 and SRMR 0.230.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-merged-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.10: Fit of the two-factor model with content and value merged
+</figcaption>
+</figure>
+</div>
+<div class="worked-example">
+<p><span class="we-label">Worked example 14.3</span></p>
+<section id="can-content-and-value-share-one-score" class="level3">
+<h3 class="anchored" data-anchor-id="can-content-and-value-share-one-score">Can content and value share one score?</h3>
+<div class="we-problem">
+<p>Use <a href="#fig-ch14-merged" class="quarto-xref">Figure&nbsp;<span>14.10</span></a>.</p>
+<p>Interpret the fit of the two-factor model, and decide how many scores the organiser should report.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, chi-squared:</strong> <span class="math inline">\(\chi^2(53) = 636.25\)</span>, <span class="math inline">\(p &lt; .001\)</span>, against <span class="math inline">\(\chi^2(51) = 51.01\)</span> for the three-factor model.</p>
+<p><strong>Step 2, the indices:</strong> CFI = .728 and TLI = .662 are well below .90. RMSEA = .235 and SRMR = .230 are far above .08. Every index misses.</p>
+<p><strong>Step 3, the decision:</strong> reject the merged model. It fits badly.</p>
+<p><strong>Step 4, for the organiser:</strong> report three scores. Forced into one factor with the content items, the four value items load at about −.6, pulling the opposite way, so a merged score would blur two separate qualities.</p>
+</div>
+</section>
+</div>
+<p>The CFA report gives the model and the estimator, then <span class="math inline">\(\chi^2(df)\)</span>, <span class="math inline">\(p\)</span>, CFI, TLI, RMSEA and SRMR, then the loadings, AVE and ω. APA style drops the zero before the decimal point for the indices and the loadings, since none of them exceeds 1.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Report sentence for the three-factor event model">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Report sentence for the three-factor event model
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A confirmatory factor analysis of the three-factor model (DWLS, ordinal items) fitted well, <span class="math inline">\(\chi^2(51) = 51.01\)</span>, <span class="math inline">\(p = .473\)</span>, CFI = 1.00, TLI = 1.00, RMSEA = .00, SRMR = .05. Standardised loadings ranged from .78 to .89. AVE ranged from .65 to .73 and ω from .85 to .88, so each factor showed convergent validity.</p>
+</div>
+</div>
+</section>
+<section id="section-summary" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-summary">Section summary</h2>
+<p>A confirmatory factor analysis names each item’s factor in advance and tests whether the data agrees. We judge fit with the chi-squared test and four indices: CFI and TLI .90 or above, RMSEA and SRMR .08 or below. The three-factor event model fits, <span class="math inline">\(\chi^2(51) = 51.01\)</span>, <span class="math inline">\(p = .473\)</span>, CFI = 1.00. Each score then passes three checks: loadings of .50 or more, AVE of .50 or above and ω of .70 or above. All three event factors pass, with AVE from .65 to .73. Merging content and value fails every index, so the organiser reports three separate scores and can act on each.</p>
+<hr>
+</section>
+<section id="sec-chain" class="level2">
+<h2 class="anchored" data-anchor-id="sec-chain">From three scores to a chain of effects</h2>
+<p>The three scores can be trusted. The organiser now asks two more questions: which quality raises satisfaction, and does a happier customer come back next year? <code>Satisfaction</code> is each customer’s overall score, running from 1.58 to 5.00 across the 200 customers, with a mean of 3.81 and a standard deviation of 0.74. <code>Return_Intention</code> is a single 1 to 5 rating of how likely the customer is to attend again, with a mean of 3.65 and a standard deviation of 1.06.</p>
+<p>The two questions form one chain: content, value and networking raise satisfaction, and satisfaction raises the intention to return.</p>
+<p><span class="math display">\[\text{Content, Value, Network} \rightarrow \text{Satisfaction} \rightarrow \text{Return intention}\]</span></p>
+<p>We estimate the chain three ways, each one building on the last: regression with a mediator, then covariance-based SEM, then PLS-SEM. Regression is the method you already know from chapter 11, so it comes first.</p>
+<p><strong>Regression</strong> estimates how much an outcome changes when one predictor rises by one unit while the other predictors stay the same. <strong>Mediation</strong> traces the route an effect takes. The predictor raises a middle variable, the <strong>mediator</strong>, and the mediator raises the outcome. Here satisfaction is the mediator.</p>
+<ul>
+<li>The <strong>indirect effect</strong> is the part of an effect that travels through the mediator. It equals path <em>a</em>, from the predictor to the mediator, times path <em>b</em>, from the mediator to the outcome.</li>
+<li>The <strong>direct effect</strong> is the part of the predictor’s effect left once the mediator is in the model.</li>
+<li>When the indirect effect is clear of zero and the direct effect is not, the mediator carries the whole effect. This is <strong>full mediation</strong>.</li>
+</ul>
+<p>JASP’s <strong>Mediation Analysis</strong> runs the two regressions at once: satisfaction on the three qualities, and return intention on satisfaction and the three qualities. It then multiplies the paths to give each indirect effect.</p>
+<section id="sec-run-med" class="level3">
+<h3 class="anchored" data-anchor-id="sec-run-med">Regression and mediation in JASP</h3>
+<p>Follow these steps with the dataset open.</p>
+<ol type="1">
+<li><p><strong>Set the ratings to Scale.</strong> JASP imports any column with 10 or fewer distinct values as Ordinal, so the 12 items and <code>Return_Intention</code> arrive as Ordinal. Mediation Analysis accepts only Scale or binary predictors, and with ordinal columns it stops with the message “Not all exogenous variables are admissible”. Click <strong>Edit Data</strong>, then the icon in the <code>Content_Q1</code> header, and choose <strong>Scale</strong>. Repeat for the other 11 items and <code>Return_Intention</code>, then return to <strong>Analyses</strong>. Run the CFA of the first part before this step, since its output changes once the items are Scale.</p>
+<div id="fig-ch14-set-scale" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP data view, annotated. Box 1, teal, marks the ordinal icon in the Content_Q1 column header. Box 2 marks Scale in the menu that opens, above Ordinal and Nominal.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-set-scale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/set-scale.png" class="img-fluid figure-img" alt="The JASP data view, annotated. Box 1, teal, marks the ordinal icon in the Content_Q1 column header. Box 2 marks Scale in the menu that opens, above Ordinal and Nominal.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-set-scale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.11: Setting an item to Scale in the JASP data view
+</figcaption>
+</figure>
+</div>
+<p>As Scale, the models are fitted by maximum likelihood (ML), the approach most introductory texts take with 5-point ratings. A report names the choice: “ML, with the ratings treated as scale”.</p></li>
+<li><p><strong>Make one score per quality.</strong> Click <strong>+</strong> after the last column, name it <code>Content_Score</code>, choose <strong>R</strong> and <strong>Scale</strong>, and click <strong>Create Column</strong> (<a href="#fig-ch14-compute-dialog" class="quarto-xref">Figure&nbsp;<span>14.12</span></a>). Type the average of the four items and click <strong>Compute column</strong> (<a href="#fig-ch14-compute-code" class="quarto-xref">Figure&nbsp;<span>14.13</span></a>).</p>
+<pre><code>(Content_Q1 + Content_Q2 + Content_Q3 + Content_Q4) / 4
+(Value_Q1 + Value_Q2 + Value_Q3 + Value_Q4) / 4
+(Network_Q1 + Network_Q2 + Network_Q3 + Network_Q4) / 4</code></pre>
+<p>Repeat for <code>Value_Score</code> and <code>Network_Score</code>. The names end in <code>_Score</code> because the SEM later names its qualities Content, Value and Network, and two things with one name cause a warning.</p>
+<div id="fig-ch14-compute-dialog" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP Create Computed Column dialog, annotated. Box 1 marks the Name field, holding Content_Score. Box 2 marks the R button. Box 3, teal, marks Scale, selected.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-compute-dialog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/compute-dialog.png" class="img-fluid figure-img" alt="The JASP Create Computed Column dialog, annotated. Box 1 marks the Name field, holding Content_Score. Box 2 marks the R button. Box 3, teal, marks Scale, selected.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-compute-dialog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.12: Creating the computed column
+</figcaption>
+</figure>
+</div>
+<div id="fig-ch14-compute-code" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP computed column editor, annotated. Box 4 marks the R code, open bracket Content_Q1 plus Content_Q2 plus Content_Q3 plus Content_Q4 close bracket divided by 4. Box 5 marks the Compute column button.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-compute-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/compute-code.png" class="img-fluid figure-img" alt="The JASP computed column editor, annotated. Box 4 marks the R code, open bracket Content_Q1 plus Content_Q2 plus Content_Q3 plus Content_Q4 close bracket divided by 4. Box 5 marks the Compute column button.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-compute-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.13: Typing the average and computing the column
+</figcaption>
+</figure>
+</div>
+<p>Customer 1 checks the work: the content items read 4, 3, 4 and 3, which average 3.5 (<a href="#fig-ch14-compute-scores" class="quarto-xref">Figure&nbsp;<span>14.14</span></a>).</p>
+<div id="fig-ch14-compute-scores" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP data view with three new columns boxed: Content_Score, Value_Score and Network_Score. The first row reads 3.5, 3.25 and 4.75.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-compute-scores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/compute-scores.png" class="img-fluid figure-img" alt="The JASP data view with three new columns boxed: Content_Score, Value_Score and Network_Score. The first row reads 3.5, 3.25 and 4.75.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-compute-scores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.14: The three new score columns
+</figcaption>
+</figure>
+</div></li>
+<li><p><strong>Open SEM → Mediation Analysis.</strong> Move the three scores to <strong>Predictors</strong>, <code>Satisfaction</code> to <strong>Mediators</strong> and <code>Return_Intention</code> to <strong>Outcome</strong>. Leave Background confounders empty. If the “not admissible” message appears, a predictor is still Ordinal, or the items sit in Predictors where the scores belong.</p>
+<div id="fig-ch14-med-panel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP Mediation Analysis panel, annotated. Box 1 marks Predictors, holding Content_Score, Value_Score and Network_Score. Box 2 marks Mediators, holding Satisfaction. Box 3 marks Outcome, holding Return_Intention. Background confounders is empty.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-med-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/med-panel.png" class="img-fluid figure-img" alt="The JASP Mediation Analysis panel, annotated. Box 1 marks Predictors, holding Content_Score, Value_Score and Network_Score. Box 2 marks Mediators, holding Satisfaction. Box 3 marks Outcome, holding Return_Intention. Background confounders is empty.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-med-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.15: The Mediation Analysis panel
+</figcaption>
+</figure>
+</div></li>
+<li><p><strong>Set the options</strong>, numbered as in <a href="#fig-ch14-med-options" class="quarto-xref">Figure&nbsp;<span>14.16</span></a>: (1) <strong>Standardized estimates</strong>, All,</p>
+<ol start="2" type="1">
+<li><strong>R-squared</strong>, (3) Method <strong>Standard</strong>, and under Plots (4) <strong>Model plot</strong>, (5) <strong>Parameter estimates</strong> and (6) <strong>Legend</strong>. The panel also offers bootstrap intervals, the usual choice for an indirect effect in a published report. It has no seed, so each bootstrap differs in the last decimal, and this chapter uses Standard intervals so every reader sees the same figures.</li>
+</ol>
+<div id="fig-ch14-med-options" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Options and Plots sections of the JASP Mediation Analysis panel, annotated. Box 1 marks Standardized estimates, ticked, with All selected. Box 2 marks R-squared, ticked. Box 3, teal, marks Standard under Method. Box 4 marks Model plot, box 5 Parameter estimates and box 6 Legend, all ticked.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-med-options-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/med-options.png" class="img-fluid figure-img" alt="The Options and Plots sections of the JASP Mediation Analysis panel, annotated. Box 1 marks Standardized estimates, ticked, with All selected. Box 2 marks R-squared, ticked. Box 3, teal, marks Standard under Method. Box 4 marks Model plot, box 5 Parameter estimates and box 6 Legend, all ticked.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-med-options-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.16: The Mediation Analysis options to tick
+</figcaption>
+</figure>
+</div></li>
+<li><p><strong>Read the paths and the effects.</strong> The bottom three rows of the Path coefficients table are the regression of satisfaction on the three scores (<a href="#fig-ch14-med-paths" class="quarto-xref">Figure&nbsp;<span>14.17</span></a>). The Direct effects and Indirect effects tables split each quality’s effect on return intention (<a href="#fig-ch14-med-effects" class="quarto-xref">Figure&nbsp;<span>14.18</span></a>).</p>
+<div id="fig-ch14-med-paths" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Mediation Analysis Path coefficients table. A gold box marks the standardised estimates Content_Score to Satisfaction 0.520 and Value_Score to Satisfaction 0.492. A teal box marks p for Network_Score to Satisfaction, .268.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-med-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/med-paths.png" class="img-fluid figure-img" alt="JASP Mediation Analysis Path coefficients table. A gold box marks the standardised estimates Content_Score to Satisfaction 0.520 and Value_Score to Satisfaction 0.492. A teal box marks p for Network_Score to Satisfaction, .268.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-med-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.17: Path coefficients from the mediation analysis
+</figcaption>
+</figure>
+</div>
+<div id="fig-ch14-med-effects" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP Mediation Analysis Direct effects and Indirect effects tables. A teal box marks the direct-effect p values .096, .442 and .584. Gold boxes mark the indirect standardised estimates, Content_Score 0.326 and Value_Score 0.308, and their 95% intervals, 0.241 to 0.411 and 0.223 to 0.393.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-med-effects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/med-effects.png" class="img-fluid figure-img" alt="JASP Mediation Analysis Direct effects and Indirect effects tables. A teal box marks the direct-effect p values .096, .442 and .584. Gold boxes mark the indirect standardised estimates, Content_Score 0.326 and Value_Score 0.308, and their 95% intervals, 0.241 to 0.411 and 0.223 to 0.393.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-med-effects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.18: Direct and indirect effects on return intention
+</figcaption>
+</figure>
+</div></li>
+</ol>
+<div class="worked-example">
+<p><span class="we-label">Worked example 14.4</span></p>
+<section id="which-qualities-drive-satisfaction-and-do-customers-come-back" class="level3">
+<h3 class="anchored" data-anchor-id="which-qualities-drive-satisfaction-and-do-customers-come-back">Which qualities drive satisfaction, and do customers come back?</h3>
+<div class="we-problem">
+<p>Use <a href="#fig-ch14-med-paths" class="quarto-xref">Figure&nbsp;<span>14.17</span></a> and <a href="#fig-ch14-med-effects" class="quarto-xref">Figure&nbsp;<span>14.18</span></a>.</p>
+<p>Name the qualities that drive satisfaction. Then decide how each quality reaches return intention.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, the paths to satisfaction:</strong> content β = .520 and value β = .492, both <span class="math inline">\(p &lt; .001\)</span>. Networking β = −.055, <span class="math inline">\(p = .268\)</span>, above .05.</p>
+<p><strong>Step 2, the indirect effects:</strong> content .326, 95% interval .241 to .411, and value .308, interval .223 to .393. Both intervals lie above zero. Networking’s indirect effect, −.034, has an interval from −.095 to .027 that spans zero.</p>
+<p><strong>Step 3, the direct effects:</strong> .109 (<span class="math inline">\(p = .096\)</span>), −.050 (<span class="math inline">\(p = .442\)</span>) and .029 (<span class="math inline">\(p = .584\)</span>). None is significant, so the qualities raise return intention only by raising satisfaction. This is full mediation.</p>
+<p><strong>Step 4, for the organiser:</strong> money spent on content or value pays twice, in happier customers now and in more of them returning next year. Networking has no route to either.</p>
+</div>
+</section>
+</div>
+<p>The <strong>Model plot</strong> draws the same model (<a href="#fig-ch14-med-plot" class="quarto-xref">Figure&nbsp;<span>14.19</span></a>). JASP shortens the names and the legend spells them out. The path from Sts to R_I, .63, prints on top of satisfaction’s residual variance, .48, so read .627 from the Path coefficients table.</p>
+<div id="fig-ch14-med-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP mediation path plot with its legend. Boxes C_S, V_S and N_S for the three scores on the left, Sts for satisfaction in the middle, R_I for return intention on the right. Paths read 0.52 from C_S and 0.49 from V_S to Sts, −0.05 from N_S to Sts, and 0.11, −0.05 and 0.03 straight to R_I. The path from Sts to R_I prints under the label 0.48.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-med-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/med-plot.png" class="img-fluid figure-img" alt="The JASP mediation path plot with its legend. Boxes C_S, V_S and N_S for the three scores on the left, Sts for satisfaction in the middle, R_I for return intention on the right. Paths read 0.52 from C_S and 0.49 from V_S to Sts, −0.05 from N_S to Sts, and 0.11, −0.05 and 0.03 straight to R_I. The path from Sts to R_I prints under the label 0.48.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-med-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.19: JASP’s path plot of the mediation model
+</figcaption>
+</figure>
+</div>
+<div id="tryit-14-4" class="callout callout-style-default callout-tip callout-titled" title="Try It 14.4: An indirect effect by hand">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 14.4: An indirect effect by hand
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The Path coefficients table gives Satisfaction → Return_Intention β = .627.</p>
+<ol type="1">
+<li>Calculate the indirect effect of value on return intention from <a href="#fig-ch14-med-paths" class="quarto-xref">Figure&nbsp;<span>14.17</span></a>.</li>
+<li>JASP’s Total Effects table gives content a total effect of .435 on return intention. Use the direct effect, .109, to check JASP’s indirect effect.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(a \times b = .492 \times .627 = .308\)</span>, the figure in the Indirect effects table.</li>
+<li>Total minus direct: <span class="math inline">\(.435 - .109 = .326\)</span>, the indirect effect JASP reports for content.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-limits" class="level2">
+<h2 class="anchored" data-anchor-id="sec-limits">Where regression falls short</h2>
+<p>The regression gives a clear answer, and it rests on three simplifications.</p>
+<div id="tbl-ch14-limits" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch14-limits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.8: Three limits of regression on averaged scores
+</figcaption>
+<div aria-describedby="tbl-ch14-limits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Limitation</th>
+<th>Why it matters</th>
+<th>What fixes it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Each score is an average, treated as free of error</td>
+<td>Measurement error shrinks the paths: content .52 here, .56 in the SEM</td>
+<td>SEM measures each quality from its items</td>
+</tr>
+<tr class="even">
+<td>The two regressions are fitted separately</td>
+<td>Nothing tests whether the whole chain fits the data</td>
+<td>SEM reports <span class="math inline">\(\chi^2\)</span>, CFI, TLI, RMSEA and SRMR</td>
+</tr>
+<tr class="odd">
+<td>Every item counts equally in the average</td>
+<td>A weak item weighs as much as a strong one</td>
+<td>CFA loadings or PLS-SEM weights</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The shrinkage is small here because the scores are reliable, with ω from .85 to .88. With ω near .70 it grows, and a regression on averages can miss a real driver. Regression stays the right first step: it is fast, easy to explain and close to the SEM when measurement is good. It is enough when the scores are highly reliable (ω .90 or above) or are single measures such as spending, and a quick answer will do. Move to SEM when the scores carry error, the model has a chain of effects or a reviewer asks whether the model fits.</p>
+</section>
+<section id="sec-sem" class="level2">
+<h2 class="anchored" data-anchor-id="sec-sem">Structural equation modelling</h2>
+<p><strong>Structural equation modelling (SEM)</strong> joins the two halves of this chapter in one model. The <strong>measurement model</strong> is the CFA, which builds each quality from its items. The <strong>structural model</strong> is the set of regression paths between the qualities and the outcomes. SEM estimates both together and tests how well the whole model fits the data. Because each quality is measured by its items, the paths connect the qualities themselves, with each item’s unique part set aside.</p>
+<p>This kind of SEM is called <strong>covariance-based SEM</strong>, since it fits the model by reproducing the covariances between all the variables. Its fit indices are the ones from <a href="#tbl-ch14-fit-indices" class="quarto-xref">Table&nbsp;<span>14.1</span></a>. A <strong>standardised path</strong>, written β, reads like a standardised regression slope: one standard deviation more of the quality goes with β standard deviations more of the outcome.</p>
+<section id="sec-run-sem" class="level3">
+<h3 class="anchored" data-anchor-id="sec-run-sem">Running the SEM in JASP</h3>
+<p>Keep the 12 ratings and <code>Return_Intention</code> as Scale from the mediation steps.</p>
+<ol type="1">
+<li><p><strong>Open SEM → Structural Equation Modeling</strong> and type the model, one line each:</p>
+<pre><code>Content =~ Content_Q1 + Content_Q2 + Content_Q3 + Content_Q4
+Value =~ Value_Q1 + Value_Q2 + Value_Q3 + Value_Q4
+Network =~ Network_Q1 + Network_Q2 + Network_Q3 + Network_Q4
+Satisfaction ~ c*Content + v*Value + n*Network
+Return_Intention ~ s*Satisfaction + Content + Value + Network
+Content_indirect := c*s
+Value_indirect := v*s
+Network_indirect := n*s</code></pre>
+<p><code>=~</code> reads “is measured by”, <code>~</code> reads “is predicted by” and <code>:=</code> defines a new figure. The first three lines are the CFA, and lines 4 and 5 are the two regressions of the mediation model. The letters <code>c</code>, <code>v</code>, <code>n</code> and <code>s</code> name four paths so that the last three lines can multiply them: content’s indirect effect is <code>c*s</code>.</p>
+<div id="fig-ch14-sem-syntax" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP Structural Equation Modeling panel, Model 1 tab. A gold box marks eight typed lines: Content, Value and Network each measured by their four items, Satisfaction predicted by c times Content plus v times Value plus n times Network, Return_Intention predicted by s times Satisfaction plus Content plus Value plus Network, and three defined lines, Content_indirect equals c times s, Value_indirect equals v times s and Network_indirect equals n times s.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-sem-syntax-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/chain-sem-syntax.png" class="img-fluid figure-img" alt="The JASP Structural Equation Modeling panel, Model 1 tab. A gold box marks eight typed lines: Content, Value and Network each measured by their four items, Satisfaction predicted by c times Content plus v times Value plus n times Network, Return_Intention predicted by s times Satisfaction plus Content plus Value plus Network, and three defined lines, Content_indirect equals c times s, Value_indirect equals v times s and Network_indirect equals n times s.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-sem-syntax-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.20: The chain model typed into JASP
+</figcaption>
+</figure>
+</div></li>
+<li><p><strong>Press Ctrl + Enter</strong> to apply the model. Leave the estimation defaults.</p></li>
+<li><p><strong>Tick the output options:</strong> Additional fit measures, R-squared, Standardized estimates and Path diagram.</p>
+<div id="fig-ch14-sem-panel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP SEM Output Options, annotated. Box 1 marks Additional fit measures, box 2 R-squared, box 3 Standardized estimates, box 4 Path diagram, all ticked. Box 5, teal, marks Standardized under the path diagram options, ticked.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-sem-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/sem-panel.png" class="img-fluid figure-img" alt="JASP SEM Output Options, annotated. Box 1 marks Additional fit measures, box 2 R-squared, box 3 Standardized estimates, box 4 Path diagram, all ticked. Box 5, teal, marks Standardized under the path diagram options, ticked.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-sem-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.21: The SEM output options to tick
+</figcaption>
+</figure>
+</div></li>
+<li><p><strong>Read the fit</strong> against <a href="#tbl-ch14-fit-rule" class="quarto-xref">Table&nbsp;<span>14.2</span></a>. JASP heads the model’s chi-squared columns “Baseline test”.</p>
+<div id="fig-ch14-sem-fit" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP SEM Model Fit and Fit Indices. A teal box marks chi-squared, 94.842, under a header JASP labels Baseline test, with df 69.000. A gold box marks p, .021. Gold boxes mark CFI 0.981, TLI 0.975, RMSEA 0.043 and SRMR 0.044.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-sem-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/chain-sem-fit.png" class="img-fluid figure-img" alt="JASP SEM Model Fit and Fit Indices. A teal box marks chi-squared, 94.842, under a header JASP labels Baseline test, with df 69.000. A gold box marks p, .021. Gold boxes mark CFI 0.981, TLI 0.975, RMSEA 0.043 and SRMR 0.044.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-sem-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.22: Fit of the chain model
+</figcaption>
+</figure>
+</div></li>
+<li><p><strong>Read the paths and the indirect effects.</strong> The standardised paths sit in the Regression Coefficients table and the indirect effects in Defined Parameters.</p>
+<div id="fig-ch14-sem-paths" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP SEM Regression Coefficients table. A teal box marks Satisfaction to Return_Intention, standardised 0.627. A gold box marks Content to Satisfaction 0.557 and Value to Satisfaction 0.529.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-sem-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/chain-sem-paths.png" class="img-fluid figure-img" alt="JASP SEM Regression Coefficients table. A teal box marks Satisfaction to Return_Intention, standardised 0.627. A gold box marks Content to Satisfaction 0.557 and Value to Satisfaction 0.529.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-sem-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.23: Standardised paths of the chain model
+</figcaption>
+</figure>
+</div>
+<div id="fig-ch14-sem-indirect" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP SEM Defined Parameters table. Gold boxes mark the standardised indirect effects, Content_indirect 0.349 and Value_indirect 0.332, and their 95% intervals, 0.239 to 0.459 and 0.221 to 0.443. Network_indirect reads −0.033, p .334.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-sem-indirect-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/chain-sem-indirect.png" class="img-fluid figure-img" alt="JASP SEM Defined Parameters table. Gold boxes mark the standardised indirect effects, Content_indirect 0.349 and Value_indirect 0.332, and their 95% intervals, 0.239 to 0.459 and 0.221 to 0.443. Network_indirect reads −0.033, p .334.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-sem-indirect-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.24: Indirect effects of the chain model
+</figcaption>
+</figure>
+</div></li>
+</ol>
+<p>JASP’s <strong>Path diagram</strong> draws the same figures, and it places the two outcomes in one spot, which hides the path between them. <a href="#fig-ch14-sem-diagram" class="quarto-xref">Figure&nbsp;<span>14.25</span></a> draws the model with semPlot, the R package behind JASP’s diagram, with the layout set by hand.</p>
+<div id="fig-ch14-sem-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="SEM path diagram drawn with semPlot. Twelve item boxes on the left, C_Q1 to N_Q4, with loadings from 0.73 to 0.85 to three circles, Content, Value and Network. Thick arrows run from Content, 0.56, and Value, 0.53, to a Satisfaction box, and a thick arrow, 0.63, from Satisfaction to a Return Intention box. Thin arrows carry the direct paths to Return Intention, 0.11, −0.06 and 0.03, and Network to Satisfaction, −0.05.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-sem-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/chain-sem-diagram.png" class="img-fluid figure-img" alt="SEM path diagram drawn with semPlot. Twelve item boxes on the left, C_Q1 to N_Q4, with loadings from 0.73 to 0.85 to three circles, Content, Value and Network. Thick arrows run from Content, 0.56, and Value, 0.53, to a Satisfaction box, and a thick arrow, 0.63, from Satisfaction to a Return Intention box. Thin arrows carry the direct paths to Return Intention, 0.11, −0.06 and 0.03, and Network to Satisfaction, −0.05.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-sem-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.25: The chain model as a path diagram, drawn with semPlot
+</figcaption>
+</figure>
+</div>
+<div class="worked-example">
+<p><span class="we-label">Worked example 14.5</span></p>
+<section id="what-does-sem-change" class="level3">
+<h3 class="anchored" data-anchor-id="what-does-sem-change">What does SEM change?</h3>
+<div class="we-problem">
+<p>Use <a href="#fig-ch14-sem-fit" class="quarto-xref">Figure&nbsp;<span>14.22</span></a>, <a href="#fig-ch14-sem-paths" class="quarto-xref">Figure&nbsp;<span>14.23</span></a> and <a href="#fig-ch14-sem-indirect" class="quarto-xref">Figure&nbsp;<span>14.24</span></a>.</p>
+<p>Decide whether the SEM fits. Then compare its paths and indirect effects with the regression of worked example 14.4, and explain the difference.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, the fit:</strong> <span class="math inline">\(\chi^2(69) = 94.84\)</span>, <span class="math inline">\(p = .021\)</span>, is significant, so the chi-squared test alone would reject the model. The indices pass: CFI .981 and TLI .975 are above .90, and RMSEA .043 and SRMR .044 are below .08. With 200 customers the indices decide, so we accept the model.</p>
+<p><strong>Step 2, the paths:</strong> content β = .557 and value β = .529, both <span class="math inline">\(p &lt; .001\)</span>, against .520 and .492 in the regression. Networking β = −.052, <span class="math inline">\(p = .329\)</span>. Satisfaction → return intention is .627 in both models, since satisfaction is a single observed score in each.</p>
+<p><strong>Step 3, the indirect effects:</strong> content .349 (.239 to .459) and value .332 (.221 to .443), against .326 and .308. The direct paths stay non-significant: .112 (<span class="math inline">\(p = .162\)</span>), −.056 (<span class="math inline">\(p = .483\)</span>) and .031 (<span class="math inline">\(p = .583\)</span>).</p>
+<p><strong>Step 4, the reading:</strong> every SEM figure is a little larger, because its qualities carry no measurement error. The ranking and the decision stay the same: content, then value, with networking out. SEM gives the truer size of each effect, so it is the figure to report.</p>
+</div>
+</section>
+</div>
+<div id="tryit-14-5" class="callout callout-style-default callout-tip callout-titled" title="Try It 14.5: What the three qualities leave out">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 14.5: What the three qualities leave out
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In the SEM, R² is .598 for satisfaction and .446 for return intention.</p>
+<ol type="1">
+<li>Calculate the share of satisfaction the three qualities leave unexplained.</li>
+<li>Name two things outside the survey that could account for that share.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(1 - 0.598 = 0.402\)</span>, about 40%. The three qualities explain 60% of the variation in satisfaction, against 52% (R² = .515) in the regression on averages.</li>
+<li>Any two from the dataset or the event itself, for example the waiting time, the ticket price paid or the venue.</li>
+</ol>
+</div>
+</div>
+</div>
+<p>The SEM report gives the estimator, the fit, each standardised path with its <span class="math inline">\(p\)</span> value, each indirect effect with its interval and R² for the outcomes.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Report sentence for the chain model">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Report sentence for the chain model
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A structural equation model (ML, with the ratings treated as scale) fitted well, <span class="math inline">\(\chi^2(69) = 94.84\)</span>, <span class="math inline">\(p = .021\)</span>, CFI = .981, TLI = .975, RMSEA = .043, SRMR = .044. Content (β = .56, <span class="math inline">\(p &lt; .001\)</span>) and value (β = .53, <span class="math inline">\(p &lt; .001\)</span>) predicted satisfaction, and networking showed no effect (β = −.05, <span class="math inline">\(p = .329\)</span>). Satisfaction predicted return intention (β = .63, <span class="math inline">\(p &lt; .001\)</span>). Content and value raised return intention through satisfaction, indirect β = .35, 95% CI [.24, .46], and β = .33, 95% CI [.22, .44], with no significant direct effects. The model explained 60% of the variance in satisfaction and 45% in return intention.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-pls" class="level2">
+<h2 class="anchored" data-anchor-id="sec-pls">The same chain with PLS-SEM</h2>
+<p>A spending decision is safer when two methods agree. <strong>Partial least squares SEM (PLS-SEM)</strong> fits the same kind of model by another route. It builds each quality as a weighted score of its items, a <strong>composite</strong>, then estimates the paths as a chain of regressions, aiming to predict the outcomes as well as it can (Hair et al., 2022). It gives no overall fit test. In place of fit it reports R², the reliability of each composite and the paths. Its weighted scores sit between the plain averages of the regression and the measured qualities of the SEM.</p>
+<p>PLS-SEM tests each path by <strong>bootstrapping</strong>: JASP draws 1,000 new samples of 200 customers from the 200 we have, with replacement, refits the model on each and reads the spread of each path across the 1,000 fits. The middle 95% of that spread is the path’s <strong>95% confidence interval</strong>. An interval that excludes zero means the path is real at the 5% level.</p>
+<section id="sec-run-pls" class="level3">
+<h3 class="anchored" data-anchor-id="sec-run-pls">Running PLS-SEM in JASP</h3>
+<p>Keep the ratings as Scale.</p>
+<ol type="1">
+<li><p><strong>Open SEM → Partial Least Squares SEM.</strong></p>
+<div id="fig-ch14-pls-menu" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP SEM menu opened from the ribbon. A gold box marks Partial Least Squares SEM, second in the list below Structural Equation Modeling and above Mediation Analysis, MIMIC Model, Latent Growth and MNLFA.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-pls-menu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/pls-menu.png" class="img-fluid figure-img" alt="The JASP SEM menu opened from the ribbon. A gold box marks Partial Least Squares SEM, second in the list below Structural Equation Modeling and above Mediation Analysis, MIMIC Model, Latent Growth and MNLFA.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-pls-menu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.26: Partial Least Squares SEM in the JASP SEM menu
+</figcaption>
+</figure>
+</div></li>
+<li><p><strong>Type the model and press Ctrl + Enter:</strong></p>
+<pre><code>Content =~ Content_Q1 + Content_Q2 + Content_Q3 + Content_Q4
+Value =~ Value_Q1 + Value_Q2 + Value_Q3 + Value_Q4
+Network =~ Network_Q1 + Network_Q2 + Network_Q3 + Network_Q4
+Satisfied =~ Satisfaction
+Returns =~ Return_Intention
+Satisfied ~ Content + Value + Network
+Returns ~ Satisfied + Content + Value + Network</code></pre>
+<p>PLS-SEM needs every variable in a path to be a construct, so each single score becomes a one-item construct. They are named <code>Satisfied</code> and <code>Returns</code> so the names differ from the columns.</p>
+<div id="fig-ch14-pls-syntax" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The JASP Partial Least Squares SEM panel, Model tab. A gold box marks seven typed lines: Content, Value and Network each measured by their four items, Satisfied measured by Satisfaction, Returns measured by Return_Intention, Satisfied predicted by Content, Value and Network, and Returns predicted by Satisfied, Content, Value and Network.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-pls-syntax-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/chain-pls-syntax.png" class="img-fluid figure-img" alt="The JASP Partial Least Squares SEM panel, Model tab. A gold box marks seven typed lines: Content, Value and Network each measured by their four items, Satisfied measured by Satisfaction, Returns measured by Return_Intention, Satisfied predicted by Content, Value and Network, and Returns predicted by Satisfied, Content, Value and Network.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-pls-syntax-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.27: The chain model typed into the PLS-SEM panel
+</figcaption>
+</figure>
+</div></li>
+<li><p><strong>Set the estimation and output options</strong>, numbered as in <a href="#fig-ch14-pls-panel" class="quarto-xref">Figure&nbsp;<span>14.28</span></a>:</p>
+<ol type="1">
+<li>untick <strong>Consistent partial least squares</strong>, (2) choose <strong>Bootstrap</strong> with <strong>1000</strong> samples,</li>
+<li>tick <strong>Set seed</strong> and type <strong>2111</strong>, so your bootstrap matches this chapter, and (4) tick <strong>R-squared</strong> and <strong>Reliability measures</strong>.</li>
+</ol>
+<div id="fig-ch14-pls-panel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Estimation and Output sections of the JASP Partial Least Squares SEM panel, annotated. Box 1 marks Consistent partial least squares, unticked. Box 2 marks Bootstrap under Error calculation method, with Samples set to 1000. Box 3, teal, marks Set seed, ticked, with 2111. Two boxes numbered 4 mark R-squared and Reliability measures under Output, both ticked.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-pls-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/pls-panel.png" class="img-fluid figure-img" alt="The Estimation and Output sections of the JASP Partial Least Squares SEM panel, annotated. Box 1 marks Consistent partial least squares, unticked. Box 2 marks Bootstrap under Error calculation method, with Samples set to 1000. Box 3, teal, marks Set seed, ticked, with 2111. Two boxes numbered 4 mark R-squared and Reliability measures under Output, both ticked.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-pls-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.28: The PLS-SEM estimation and output options
+</figcaption>
+</figure>
+</div>
+<p>Consistent PLS is JASP’s default. On these data it returns a loading above 1 for <code>Network_Q3</code>, and a standardised loading above 1 is impossible. Standard PLS, the version most published studies report, gives admissible results.</p></li>
+<li><p><strong>Read the reliability and R².</strong> Jöreskog’s ρ is the composite reliability, read against .70 as ω was. The two single-score constructs show 1.000 by definition.</p>
+<div id="fig-ch14-pls-quality" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP PLS-SEM R-Squared and Reliability Measures tables. A gold box marks R squared, Satisfied 0.533 and Returns 0.444. A gold box marks Jöreskog's rho for Content 0.914, Value 0.895 and Network 0.879. Cronbach's alpha reads 0.875, 0.845 and 0.864.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-pls-quality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/chain-pls-quality.png" class="img-fluid figure-img" alt="JASP PLS-SEM R-Squared and Reliability Measures tables. A gold box marks R squared, Satisfied 0.533 and Returns 0.444. A gold box marks Jöreskog's rho for Content 0.914, Value 0.895 and Network 0.879. Cronbach's alpha reads 0.875, 0.845 and 0.864.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-pls-quality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.29: PLS-SEM R-squared and reliability for the chain model
+</figcaption>
+</figure>
+</div></li>
+<li><p><strong>Read each path’s 95% interval</strong> in the Regression Coefficients table, and each total effect in Total Effects. Decide from the interval. Under bootstrapping, JASP’s <em>Estimate</em> column shows the mean of the 1,000 bootstrap paths, and its <span class="math inline">\(p\)</span> column is one-sided, so the interval is the figure to use. JASP’s PLS-SEM prints no indirect-effect table: the indirect effect is the total minus the direct.</p>
+<div id="fig-ch14-pls-paths" class="quarto-float quarto-figure quarto-figure-center anchored" alt="JASP PLS-SEM Regression Coefficients and Total Effects tables. A gold box marks the intervals for Content to Satisfied, 0.432 to 0.604, and Value to Satisfied, 0.405 to 0.595. A teal box marks the interval for Content to Returns, −0.019 to 0.248. A gold box marks the total effects on Returns: Content 0.321 to 0.535 and Value 0.122 to 0.397.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-pls-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/chain-pls-paths.png" class="img-fluid figure-img" alt="JASP PLS-SEM Regression Coefficients and Total Effects tables. A gold box marks the intervals for Content to Satisfied, 0.432 to 0.604, and Value to Satisfied, 0.405 to 0.595. A teal box marks the interval for Content to Returns, −0.019 to 0.248. A gold box marks the total effects on Returns: Content 0.321 to 0.535 and Value 0.122 to 0.397.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-pls-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.30: PLS-SEM paths and total effects with bootstrap intervals
+</figcaption>
+</figure>
+</div>
+<p>JASP’s PLS-SEM has no plot option. <a href="#fig-ch14-pls-diagram" class="quarto-xref">Figure&nbsp;<span>14.31</span></a> estimates the same model with the seminr package in R and draws it as a path diagram. A star marks a path whose interval excludes zero, and red dashes mark a negative path. seminr labels the original estimates and JASP the bootstrap means, so the figures differ in the second decimal and give the same decision.</p>
+<div id="fig-ch14-pls-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="PLS-SEM path diagram drawn by the seminr package. Value, Content and Network hexagons on the left, each with arrows out to its four item boxes. Navy arrows run to a Satisfied hexagon, R squared 0.53, from Value, beta 0.5, and Content, beta 0.52, both with three stars. A thick navy arrow runs from Satisfied to a Returns hexagon, beta 0.62, three stars, R squared 0.44. Direct arrows to Returns read 0.11 from Content, −0.05 from Value in red dashes, and 0 from Network, none starred. Network to Satisfied reads −0.08 in red dashes.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch14-pls-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../assets/images/slides/chapter14/pls-diagram.png" class="img-fluid figure-img" alt="PLS-SEM path diagram drawn by the seminr package. Value, Content and Network hexagons on the left, each with arrows out to its four item boxes. Navy arrows run to a Satisfied hexagon, R squared 0.53, from Value, beta 0.5, and Content, beta 0.52, both with three stars. A thick navy arrow runs from Satisfied to a Returns hexagon, beta 0.62, three stars, R squared 0.44. Direct arrows to Returns read 0.11 from Content, −0.05 from Value in red dashes, and 0 from Network, none starred. Network to Satisfied reads −0.08 in red dashes.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch14-pls-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.31: PLS-SEM results as a path diagram, drawn with seminr
+</figcaption>
+</figure>
+</div></li>
+</ol>
+<div class="worked-example">
+<p><span class="we-label">Worked example 14.6</span></p>
+<section id="do-the-two-methods-point-to-the-same-investment" class="level3">
+<h3 class="anchored" data-anchor-id="do-the-two-methods-point-to-the-same-investment">Do the two methods point to the same investment?</h3>
+<div class="we-problem">
+<p>Use <a href="#fig-ch14-pls-quality" class="quarto-xref">Figure&nbsp;<span>14.29</span></a> and <a href="#fig-ch14-pls-paths" class="quarto-xref">Figure&nbsp;<span>14.30</span></a>.</p>
+<p>Check that the three PLS composites are reliable. Then read each path’s 95% interval, and decide whether PLS-SEM agrees with the covariance-based SEM of worked example 14.5.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, reliability:</strong> Jöreskog’s ρ is .914 for content, .895 for value and .879 for networking, all above .70. Cronbach’s α (.875, .845, .864) agrees. The composites are reliable.</p>
+<p><strong>Step 2, the paths to satisfaction:</strong> content .518, interval .432 to .604, and value .500, interval .405 to .595. Both intervals lie above zero, so both paths are real. Networking −.075, interval −.171 to .077, spans zero.</p>
+<p><strong>Step 3, the route to return intention:</strong> content’s direct path to return intention, interval −.019 to .248, includes zero, while its total effect, .432 with interval .321 to .535, lies above zero. The effect runs through satisfaction: <span class="math inline">\(.432 - .113 = .319\)</span> is the indirect part. Value’s total effect runs from .122 to .397.</p>
+<p><strong>Step 4, the comparison:</strong> R² is .533 for satisfaction and .444 for return intention, close to the SEM’s .598 and .446. Both methods name content and value as the drivers, with content slightly ahead, both route the effect on return intention through satisfaction, and both leave networking at zero. The two methods agree.</p>
+</div>
+</section>
+</div>
+<div id="tryit-14-6" class="callout callout-style-default callout-tip callout-titled" title="Try It 14.6: Read a PLS reliability table">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 14.6: Read a PLS reliability table
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A cinema chain runs PLS-SEM on three qualities. The figures are illustrative.</p>
+<div id="tbl-ch14-cinema" class="tbl-apa quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch14-cinema-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.9: PLS-SEM reliability for a cinema survey, illustrative figures
+</figcaption>
+<div aria-describedby="tbl-ch14-cinema-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-apa caption-top table">
+<thead>
+<tr class="header">
+<th>Construct</th>
+<th>Cronbach’s α</th>
+<th>Jöreskog’s ρ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Comfort</td>
+<td>.82</td>
+<td>.88</td>
+</tr>
+<tr class="even">
+<td>Snacks</td>
+<td>.58</td>
+<td>.66</td>
+</tr>
+<tr class="odd">
+<td>Booking</td>
+<td>.79</td>
+<td>.86</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<ol type="1">
+<li>Decide which composites are reliable enough to act on.</li>
+<li>Name the first thing the chain should do before it reads the paths.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Comfort (ρ .88) and booking (ρ .86) are above .70 and reliable. Snacks (ρ .66) falls below .70, so its score is unreliable.</li>
+<li>Inspect the snack items for a weak one, drop or reword it and run the model again before any decision rests on the snack path.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-decision" class="level2">
+<h2 class="anchored" data-anchor-id="sec-decision">The funding decision</h2>
+<p><a href="#tbl-ch14-both" class="quarto-xref">Table&nbsp;<span>14.10</span></a> brings the three methods together.</p>
+<div id="tbl-ch14-both" class="tbl-apa quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch14-both-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.10: The paths from all three methods
+</figcaption>
+<div aria-describedby="tbl-ch14-both-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-apa caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quality</th>
+<th>Regression β</th>
+<th>SEM β</th>
+<th>PLS path, 95% interval</th>
+<th>Return intention through satisfaction (SEM)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Content</td>
+<td>.520</td>
+<td>.557</td>
+<td>.518, .432 to .604</td>
+<td>.349</td>
+</tr>
+<tr class="even">
+<td>Value</td>
+<td>.492</td>
+<td>.529</td>
+<td>.500, .405 to .595</td>
+<td>.332</td>
+</tr>
+<tr class="odd">
+<td>Networking</td>
+<td>−.055</td>
+<td>−.052</td>
+<td>−.075, −.171 to .077</td>
+<td>−.033, <span class="math inline">\(p = .334\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="worked-example">
+<p><span class="we-label">Worked example 14.7</span></p>
+<section id="which-improvement-gets-the-budget" class="level3">
+<h3 class="anchored" data-anchor-id="which-improvement-gets-the-budget">Which improvement gets the budget?</h3>
+<div class="we-problem">
+<p>Use <a href="#tbl-ch14-both" class="quarto-xref">Table&nbsp;<span>14.10</span></a>.</p>
+<p>Write a one-line recommendation to the organiser with its evidence, and state the limit of the evidence.</p>
+</div>
+<div class="we-solution">
+<p><strong>Step 1, rule out:</strong> all three methods leave networking at zero, for satisfaction and for return visits, so a networking improvement is unlikely to lift either.</p>
+<p><strong>Step 2, compare the two drivers:</strong> content has the larger path in every method. The two PLS intervals <strong>overlap</strong>, which means they share a range of values: content runs .432 to .604 and value .405 to .595, so both cover .432 to .595. Either path could be the larger one among all customers, so the data cannot separate the two.</p>
+<p><strong>Step 3, the recommendation:</strong> fund content. Every method gives it the largest path, and it brings customers back through satisfaction. If a value-for-money improvement costs less, it is an equally defensible choice, since the two effects are close.</p>
+<p><strong>Step 4, the limit:</strong> the model covers satisfaction and return intention only. Networking may still matter for sponsors, a question this model leaves open.</p>
+</div>
+</section>
+</div>
+<div id="tryit-14-7" class="callout callout-style-default callout-tip callout-titled" title="Try It 14.7: Write the recommendation">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 14.7: Write the recommendation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The board says the content improvement costs twice as much as the value improvement.</p>
+<ol type="1">
+<li>Use <a href="#tbl-ch14-both" class="quarto-xref">Table&nbsp;<span>14.10</span></a> to decide which improvement to fund.</li>
+<li>Write the recommendation in two sentences, with the evidence.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Fund value. Content and value drive satisfaction with similar strength, and their intervals overlap, so the cheaper improvement buys about the same gain.</li>
+<li>A model answer: “Value for money drives satisfaction almost as strongly as content (SEM β = .53 against .56, PLS intervals .41 to .60 against .43 to .60) and brings customers back through satisfaction, while networking shows no effect. Since the value improvement costs half as much, fund value.”</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-choose" class="level2">
+<h2 class="anchored" data-anchor-id="sec-choose">Regression, SEM or PLS-SEM?</h2>
+<p>The three methods suit different decisions.</p>
+<div id="tbl-ch14-choose" class="tbl-grid quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch14-choose-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.11: Three ways to estimate a chain of effects
+</figcaption>
+<div aria-describedby="tbl-ch14-choose-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="tbl-grid caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Regression</th>
+<th>Covariance-based SEM</th>
+<th>PLS-SEM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Goal</td>
+<td>The size of each effect, fast</td>
+<td>Test a theory: does the whole model fit?</td>
+<td>Predict the outcomes</td>
+</tr>
+<tr class="even">
+<td>Scores</td>
+<td>Averages, taken as free of error</td>
+<td>Measured qualities, error removed</td>
+<td>Weighted scores of the items</td>
+</tr>
+<tr class="odd">
+<td>Sample</td>
+<td>Small samples work</td>
+<td>Strict: about 200 or more</td>
+<td>Smaller samples work</td>
+</tr>
+<tr class="even">
+<td>Estimation</td>
+<td>One equation at a time</td>
+<td>Every parameter at once, from all the item covariances</td>
+<td>Piece by piece, one block of items or one path at a time</td>
+</tr>
+<tr class="odd">
+<td>Measurement</td>
+<td>None</td>
+<td>Reflective</td>
+<td>Reflective and formative in the same model</td>
+</tr>
+<tr class="even">
+<td>Reports</td>
+<td>β, <span class="math inline">\(p\)</span>, R²</td>
+<td><span class="math inline">\(\chi^2\)</span>, CFI, TLI, RMSEA, SRMR, β and <span class="math inline">\(p\)</span></td>
+<td>R², ρ, bootstrapped paths, no overall fit test</td>
+</tr>
+<tr class="odd">
+<td>Software</td>
+<td>JASP, R, any statistics package</td>
+<td>JASP, lavaan, AMOS</td>
+<td>JASP, SmartPLS, seminr</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The sample sizes differ because of how each method estimates. Covariance-based SEM fits every loading, path and variance together to the full matrix of item covariances, so it needs many cases for stable estimates and a trustworthy <span class="math inline">\(\chi^2\)</span> test. PLS-SEM runs a sequence of ordinary regressions: each construct score from its own items, then each path from those scores. Each step estimates only a few weights, so it reaches stable estimates with fewer cases, although the sample still has to represent the customers (Hair et al., 2022). Its bootstrap intervals need no assumption of normal data.</p>
+<p>PLS-SEM also handles two kinds of measurement in one model. In <strong>reflective</strong> measurement the quality causes the answers, so the items move together, as the four content ratings do. Every construct in this chapter is reflective. In <strong>formative</strong> measurement the items build the quality, such as a cost-of-attending index made from ticket, travel and hotel prices that need not correlate. Covariance-based SEM fits formative constructs only with extra identification constraints, while PLS-SEM estimates them directly, a common reason marketing studies choose it.</p>
+<p>The event organiser has 200 customers and a structure tested by the CFA, so all three methods suit, and running them side by side serves as a robustness check. Published PLS-SEM studies also report the <strong>heterotrait-monotrait ratio (HTMT)</strong>, a check that two constructs are separate, with values below .85 taken as separate (Henseler et al., 2015). For the event data every HTMT among the three qualities is below .06.</p>
+<div id="tryit-14-8" class="callout callout-style-default callout-tip callout-titled" title="Try It 14.8: Choose a method">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try It 14.8: Choose a method
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Choose regression, covariance-based SEM or PLS-SEM for each study, and give the reason. The studies are illustrative.</p>
+<ol type="1">
+<li>A start-up has 60 customers and wants to predict repeat purchase from 20 survey items.</li>
+<li>A university tests a published model of student engagement on 450 students, and a journal will ask whether the model fits.</li>
+<li>A café owner wants a quick reading of whether monthly spending rises with the number of visits, both taken from the till records.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>PLS-SEM, since the sample is small and the goal is prediction.</li>
+<li>Covariance-based SEM, since the goal is to test a theory and the journal asks for fit.</li>
+<li>Regression. Spending and visits are single measures with no measurement error to remove, and a quick answer will do.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="section-summary-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="section-summary-1">Section summary</h2>
+<p>The three trusted scores feed a chain: the qualities raise satisfaction, and satisfaction raises return intention. Regression with satisfaction as the mediator finds that content (β = .52) and value (β = .49) drive satisfaction, and that they raise return intention only through satisfaction, with indirect effects of .33 and .31. Regression treats each average as free of error and tests no overall fit, so covariance-based SEM measures each quality from its items and fits the whole chain: CFI .981, RMSEA .043, content β = .56, value β = .53 and indirect effects of .35 and .33. PLS-SEM builds weighted composites, checks reliability with Jöreskog’s ρ and tests each path with a bootstrap interval. It agrees with both. Networking shows no effect in any method. So the organiser funds content, or value if it costs less, since the two effects overlap. Regression suits quick answers on reliable or single measures, covariance-based SEM suits a test of theory on a larger sample, and PLS-SEM suits prediction and smaller samples.</p>
+</section>
+<section id="references-and-further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references-and-further-reading">References and further reading</h2>
+<p>Fornell, C., &amp; Larcker, D. F. (1981). Evaluating structural equation models with unobservable variables and measurement error. <em>Journal of Marketing Research, 18</em>(1), 39-50. <a href="https://doi.org/10.2307/3151312" class="uri">https://doi.org/10.2307/3151312</a></p>
+<p>Hair, J. F., Hult, G. T. M., Ringle, C. M., &amp; Sarstedt, M. (2022). <em>A primer on partial least squares structural equation modeling (PLS-SEM)</em> (3rd ed.). Sage.</p>
+<p>Henseler, J., Ringle, C. M., &amp; Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. <em>Journal of the Academy of Marketing Science, 43</em>(1), 115-135. <a href="https://doi.org/10.1007/s11747-014-0403-8" class="uri">https://doi.org/10.1007/s11747-014-0403-8</a></p>
+<p>Hu, L., &amp; Bentler, P. M. (1999). Cutoff criteria for fit indexes in covariance structure analysis: Conventional criteria versus new alternatives. <em>Structural Equation Modeling, 6</em>(1), 1-55. <a href="https://doi.org/10.1080/10705519909540118" class="uri">https://doi.org/10.1080/10705519909540118</a></p>
+<p>Kline, R. B. (2023). <em>Principles and practice of structural equation modeling</em> (5th ed.). Guilford Press.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mohammedalisharafuddin\.github\.io\/dmm-textbook");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../weeks/week13.html" class="pagination-link" aria-label="Exploratory factor analysis">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Exploratory factor analysis</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../lecture-slides.html" class="pagination-link" aria-label="Lecture slides">
+        <span class="nav-page-text"><span class="chapter-title">Lecture slides</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
