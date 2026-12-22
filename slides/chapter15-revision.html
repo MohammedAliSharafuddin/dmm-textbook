@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="chapter15-revision_files/libs/clipboard/clipboard.min.js"></script>
+<script src="chapter15-revision_files/libs/quarto-html/tabby.min.js"></script>
+<script src="chapter15-revision_files/libs/quarto-html/popper.min.js"></script>
+<script src="chapter15-revision_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="chapter15-revision_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="chapter15-revision_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="chapter15-revision_files/libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.24">
+
+  <meta name="author" content="Mohammed Ali Sharafuddin">
+  <title>Chapter 15: Revision</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="chapter15-revision_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="chapter15-revision_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="chapter15-revision_files/libs/revealjs/dist/theme/quarto-0fde88a82f0356838740f155f1088782.css">
+  <link href="chapter15-revision_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="chapter15-revision_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="chapter15-revision_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="chapter15-revision_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="chapter15-revision_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="chapter15-revision_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <style>
+    .demo-box { border: 1px solid #cfcfcf; border-radius: 12px; padding: 14px 18px; background: #fafafa; }
+    .small-note { font-size: 0.8em; }
+    .nb { display:inline-block; width:1.35em; height:1.35em; line-height:1.35em; border-radius:50%;
+          background:#D9A441; color:#23415A; text-align:center; font-weight:700; margin-right:0.3em; font-size:0.85em; }
+    .nb.t { background:#2A7F7F; color:#fff; } .nb.g { background:#8A97A3; color:#fff; }
+    .shot { display:block; margin:0 auto; max-width:100%; max-height:450px; border:1px solid #cfcfcf; border-radius:8px; }
+    .reveal { font-size: 38px; }   /* week 1 standard (owner, 2026-11-20) */
+    .reveal table { font-size: 0.85em; }
+    .reveal .slides section div.callout { font-size: 1em; }   /* div matches Quarto's own 0.7em rule, which wins otherwise */
+    .reveal .slides section div.callout .callout-body-container { font-size: 1em; }
+    .reveal ul li, .reveal ol li { margin-bottom: 0.15em; }
+    /* Activity-card opener, as in the Digital Marketing decks */
+    .reveal .lp-grid { display:grid; gap:0.6rem; }
+    .reveal .lp-grid.lp-5 { grid-template-columns:repeat(5,1fr); margin:1rem auto 0; }
+    .reveal .lp-card { background:#fff; border:1px solid #d1d9e6; border-top:5px solid #0063b2; border-radius:4px;
+                       padding:0.6rem 0.7rem; font-size:0.62em; line-height:1.4; text-align:left; }
+    .reveal .lp-card p { margin:0 0 0.3em; }
+    .reveal .badge { display:inline-block; font-size:0.75em; font-weight:700; padding:0.1em 0.45em; border-radius:3px;
+                     text-transform:uppercase; letter-spacing:0.04em; }
+    .reveal .bg-discussion { background:#fcd34d; color:#78350f; } .reveal .bg-acquisition { background:#34d399; color:#064e3b; }
+    .reveal .bg-practice { background:#60a5fa; color:#1e3a8a; } .reveal .bg-assessment { background:#f87171; color:#7f1d1d; }
+    .reveal .bg-investigation { background:#22d3ee; color:#164e63; } .reveal .bg-production { background:#fb923c; color:#7c2d12; }
+    .reveal .act-num { display:inline-flex; align-items:center; justify-content:center; width:1.5em; height:1.5em; border-radius:50%;
+                       background:#0063b2; color:#fff; font-weight:800; font-size:0.8em; margin-right:0.25em; }
+    .reveal .act-time { font-size:0.85em; color:#555f70; font-weight:600; }
+    /* Chapter decks (2026-11-19): 4-card lecture grid, CLO and objective tags, module arc, title slide. */
+    .reveal .lp-grid.lp-4 { grid-template-columns:repeat(4,1fr); margin:1rem auto 0; }
+    .reveal .clo-tag { display:inline-block; margin-left:0.35em; padding:0.02em 0.45em; border-radius:0.7em;
+                       background:#2A7F7F; color:#fff; font-weight:700; font-size:0.62em; vertical-align:0.12em; white-space:nowrap; }
+    .reveal .obj-tag { display:inline-block; padding:0.05em 0.5em; border-radius:3px; background:#eef3f2;
+                       color:#1F3347; border-left:4px solid #2A7F7F; font-size:0.6em; font-weight:700; }
+    .reveal .arc { display:flex; gap:0.3rem; margin:0.6rem 0 1rem; }
+    .reveal .arc > div { flex:1; background:#f4f6f9; color:#23415A; border:2px solid #d1d9e6; border-radius:8px;
+                         padding:0.45em 0.3em; font-size:0.6em; line-height:1.3; text-align:center; }
+    .reveal .arc > div.here { background:#2A7F7F; color:#fff; border-color:#2A7F7F; font-weight:700; }
+    /* Text-only slides (SLIDE_STYLE.md section 2), added 2026-11-19 for session 2. */
+    .reveal .slides section.big > p, .reveal .slides section.big ul, .reveal .slides section.big ol { font-size: 1.2em; }
+    .reveal .slides section.big table { font-size: 1.1em; }
+    .reveal .slides section.big div.callout { font-size: 1.25em; }
+    .reveal .work-time { font-size:1.6em; font-weight:800; color:#2A7F7F; text-align:center; margin:0.2em 0; }
+    /* Phone scroll view: show every bullet at once in place of stepping through them. */
+    .reveal-scroll .reveal .fragment { opacity: 1 !important; visibility: inherit !important; transform: none !important; }
+  </style>
+  <script>
+    // Reveal's template blocks pinch-zoom (user-scalable=no). Students reading a
+    // deck on a phone need to zoom into tables and screenshots, so allow it.
+    document.addEventListener("DOMContentLoaded", function () {
+      var m = document.querySelector('meta[name="viewport"]');
+      if (m) m.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes");
+    });
+  </script>
+  <!-- slides/_chapter-style.html: chapter decks only (week*-slides.qmd), included after _session-style.html.
+       The chapter deck standard from slides/SLIDE_STYLE.md, approved by the owner on 2026-11-19 with the
+       chapter 1 decks. The session decks never include this file. -->
+  <style>
+    /* Title over the dark book cover, in the empty band at the top right. */
+    .reveal .slides section#title-slide { text-align:left; top:14px !important; }
+    .reveal #title-slide h1, .reveal #title-slide p, .reveal #title-slide .quarto-title-author-name { text-shadow:0 1px 3px rgba(0,0,0,0.6); }
+    .reveal #title-slide .title, .reveal #title-slide .subtitle,
+    .reveal #title-slide .quarto-title-author-name, .reveal #title-slide .quarto-title-affiliation { color:#fff; }
+    .reveal #title-slide .title { font-size:1.05em; line-height:1.15; margin:0 0 0.15em 49%; }
+    .reveal #title-slide .subtitle { font-size:0.62em; margin:0 0 0.1em 49%; color:#D9E8F5; }
+    .reveal #title-slide .quarto-title-author-name { font-size:0.55em; }
+    .reveal #title-slide .quarto-title-authors { margin-left:48%; justify-content:flex-start; }
+
+    /* Type sizes. */
+    .reveal { font-size: 38px; }
+    .reveal .lp-card { font-size: 0.72em; }
+    .reveal table { font-size: 0.85em; }
+    .reveal .slides section .callout { font-size: 1em; }
+    .reveal .slides section .callout .callout-body-container { font-size: 1em; }
+    .reveal .obj-tag { font-size: 0.55em; }
+    .reveal pre { font-size: 0.8em; }
+
+    /* Module arc: the current block is three times wider than the others. */
+    .reveal .arc { align-items: stretch; margin-top: 0; }
+    .reveal .arc > div { font-size: 0.55em; display: flex; align-items: center; justify-content: center; }
+    .reveal .arc > div.here { flex: 3; font-size: 1.1em; padding: 0.6em 0.4em; }
+
+    /* Text-only slides (class big): larger body text to fill the slide. Headings unchanged. */
+    .reveal .slides section.big > p, .reveal .slides section.big ul, .reveal .slides section.big ol { font-size: 1.2em; }
+    .reveal .slides section.big table { font-size: 1.1em; }
+    .reveal .slides section.big .callout { font-size: 1.25em; }
+    .reveal .slides section.big > p .obj-tag { font-size: 0.5em; }
+    /* Answer column beside a JASP table (chapter 14, change C28). */
+    .reveal .column.small80 { font-size: 0.8em; }
+  </style>
+  <!-- slides/_answer-fields.html
+       Interactive practice for the class decks, used on the public deck by students on their own
+       laptop or phone (owner, 2026-11-20).
+       1. Every "Your answer:" callout: each ____ blank becomes a text field, a "Managerial decision"
+          box is added (unless the template already asks for the manager), and a Copy answer button
+          puts the filled-in write-up on the clipboard for a Word file or a Moodle forum post.
+          A callout holding ::: {.af-key answers="a | b/c | d"} gets a Check button: answers follow
+          the order of the blanks, "/" separates accepted alternatives, and data-unordered="0,1"
+          accepts those blanks in either order. A callout holding ::: {.af-model} gets a Sample
+          decision button that shows or hides it (added 2026-11-25). label="Sample answer" on the
+          .af-model renames that button (2026-12-02).
+       2. Every .check-table: inputs carry data-a (answer), data-tol (tolerance) and data-abs (sign
+          ignored), and a select is right when its value equals data-a. Check marks cells green or
+          red, Clear empties them, Copy copies the table as text. An optional
+          .ct-show button fills in the answers (data-show, or data-a) (2026-12-02).
+       Entries are kept in the browser (localStorage) so a reload keeps them. -->
+  <style>
+    .reveal .af-key { display: none; }
+    .reveal .af-model { display: none; position: absolute; left: 0; right: 0; top: 0; z-index: 30;
+      padding: 0.4em 0.7em; font-size: 0.62em; text-align: left; cursor: pointer;
+      border-left: 6px solid #2A7F7F; background: #eef6f5; box-shadow: 0 3px 10px rgba(0,0,0,0.18); }
+    .reveal .af-model.af-show { display: block; }
+    .reveal .af-model.af-inline { position: static; box-shadow: none; margin-top: 0.3em; }
+    .reveal .af-model p { margin: 0; }
+    .reveal .af-blank.ct-ok { background: #e3f2f1; border-bottom-color: #2A7F7F; }
+    .reveal .af-blank.ct-no { background: #fbeaea; border-bottom-color: #b03a2e; }
+    .reveal .check-table select { font: inherit; font-size: 0.85em; padding: 0.05em 0.2em;
+      border: 2px solid #9aa6b2; border-radius: 6px; background: #fff; width: 100%; box-sizing: border-box; }
+    .reveal .check-table select.ct-ok { border-color: #2A7F7F; background: #e3f2f1; }
+    .reveal .check-table select.ct-no { border-color: #b03a2e; background: #fbeaea; }
+    .reveal .check-table input.ct-num { width: 2.4em; }
+    .reveal .check-table td.ct-left { text-align: left; }
+    .reveal .af-blank { font: inherit; width: 5em; padding: 0 0.2em; margin: 0 0.1em; text-align: center;
+      border: 0; border-bottom: 2px solid #23415A; background: #f3f6f9; border-radius: 4px 4px 0 0; }
+    .reveal .af-blank:focus, .reveal .af-manager:focus, .reveal .check-table input:focus { outline: 3px solid #D9A441; }
+    .reveal .af-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em; margin-top: 0.3em; font-size: 0.72em; }
+    .reveal .af-row label { font-family: Inter, sans-serif; font-weight: 600; color: #23415A; white-space: nowrap; }
+    .reveal .af-manager { font: inherit; flex: 1; min-width: 6em; box-sizing: border-box; padding: 0.1em 0.4em; height: 1.7em;
+      border: 2px solid #9aa6b2; border-radius: 6px; resize: vertical; }
+    .reveal .ct-bar { margin-top: 0.3em; font-size: 0.8em; }
+    .reveal .af-row button, .reveal .ct-bar button { font: inherit; padding: 0.08em 0.7em; margin-right: 0;
+      border: 2px solid #23415A; white-space: nowrap; border-radius: 6px; background: #23415A; color: #fff; cursor: pointer; }
+    .reveal .af-row button.af-alt, .reveal .ct-bar button.af-alt { background: #fff; color: #23415A; }
+    .reveal .af-msg, .reveal .ct-msg { margin-left: 0.4em; font-weight: 600; color: #23415A; }
+    .reveal .check-table { font-size: 0.95em; }
+    .reveal .check-table table { border-collapse: collapse; margin: 0 0 0.2em 0; }
+    .reveal .check-table th, .reveal .check-table td { padding: 0.12em 0.7em; border-bottom: 1px solid #cfd6dd; text-align: center; }
+    .reveal .check-table th { font-family: Inter, sans-serif; font-weight: 600; border-bottom: 2px solid #23415A; }
+    .reveal .check-table input { width: 4.2em; font: inherit; text-align: center; padding: 0.05em 0.2em;
+      border: 2px solid #9aa6b2; border-radius: 6px; background: #fff; }
+    .reveal .check-table input.ct-ok { border-color: #2A7F7F; background: #e3f2f1; }
+    .reveal .check-table input.ct-no { border-color: #b03a2e; background: #fbeaea; }
+  </style>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var store = {
+      key: function (el, i) { var s = el.closest("section"); return "dmm:" + location.pathname + ":" + (s ? s.id : "") + ":" + i; },
+      get: function (k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
+      set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+    function num(s) { s = String(s).trim().replace(/−/g, "-").replace(/,/g, "."); return s === "" ? NaN : Number(s); }
+    // Answer-box matching: case, spaces and a leading zero are ignored; numbers allow ±0.005.
+    function norm(s) { return String(s).toLowerCase().replace(/−/g, "-").replace(/\s+/g, "").replace(/(^|[^0-9])0\./g, "$1."); }
+    function matches(v, alts) {
+      if (v === "") return false;
+      return alts.some(function (a) {
+        if (a === "*" || v === a) return true;   // "*" accepts any answer (free-text blank)
+        var x = Number(v), y = Number(a);
+        return !isNaN(x) && !isNaN(y) && Math.abs(x - y) <= 0.005;
+      });
+    }
+    function copy(text, msg) {
+      function done(ok) { msg.textContent = ok ? "Copied" : "Select the text and copy it by hand"; }
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); return; }
+      var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); done(ok);
+    }
+    function button(label, cls) { var b = document.createElement("button"); b.type = "button"; b.textContent = label; if (cls) b.className = cls; return b; }
+    function heading(el) { var s = el.closest("section"), h = s && s.querySelector("h2"); return h ? h.textContent.trim() : ""; }
+
+    // 1. "Your answer:" boxes
+    var n = 0;
+    document.querySelectorAll(".reveal .callout-note p").forEach(function (p) {
+      var lead = p.querySelector("strong");
+      if (!lead || lead.textContent.trim() !== "Your answer:") return;
+      var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [];
+      while (walker.nextNode()) if (/_{3,}/.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        var parts = node.nodeValue.split(/(_{3,})/), frag = document.createDocumentFragment();
+        parts.forEach(function (part) {
+          if (/^_{3,}$/.test(part)) {
+            var inp = document.createElement("input"); inp.className = "af-blank"; inp.setAttribute("aria-label", "answer blank");
+            // Fixed width: a blank that grows while typing re-wraps the sentence and pushes the slide down.
+            frag.appendChild(inp);
+          } else if (part) frag.appendChild(document.createTextNode(part));
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+      var box = p.parentNode, inputs = p.querySelectorAll(".af-blank"), id = n++;
+      var area = null, bar = document.createElement("div"); bar.className = "af-row";
+      if (!/manager/i.test(p.textContent)) {
+        var lab = document.createElement("label"); lab.textContent = "Managerial decision";
+        area = document.createElement("textarea"); area.className = "af-manager"; area.rows = 1;
+        area.setAttribute("aria-label", "managerial decision"); area.placeholder = "What should the manager do, and why?";
+        bar.appendChild(lab); bar.appendChild(area);
+      }
+      var callout = p.closest(".callout") || box;
+      var key = callout.querySelector(".af-key"), model = callout.querySelector(".af-model");
+      var cp = button("Copy answer"), cl = button("Clear", "af-alt"), msg = document.createElement("span"); msg.className = "af-msg";
+      var ck = key ? button("Check") : null, sm = model ? button(model.dataset.label || model.getAttribute("label") || "Sample decision", "af-alt") : null;
+      if (ck) bar.appendChild(ck);
+      bar.appendChild(cp); bar.appendChild(cl); if (sm) bar.appendChild(sm); bar.appendChild(msg); box.appendChild(bar);
+      // The sample sits over the top of the slide (the title), clear of the answer box and its buttons, so opening it never pushes the slide content down.
+      if (model) { model.title = "Click to close"; model.addEventListener("click", function () { model.classList.remove("af-show"); }); }
+      var fields = Array.prototype.slice.call(inputs); if (area) fields.push(area);
+      fields.forEach(function (f, i) { var k = store.key(p, id + "." + i); f.value = store.get(k); f.dispatchEvent(new Event("input"));
+        f.addEventListener("input", function () { store.set(k, f.value); msg.textContent = ""; f.classList.remove("ct-ok", "ct-no"); }); });
+      if (ck) ck.addEventListener("click", function () {
+        var keys = key.dataset.answers.split("|").map(function (s) { return s.split("/").map(norm); });
+        var vals = Array.prototype.map.call(inputs, function (el) { return norm(el.value); });
+        var good = vals.map(function (v, i) { return keys[i] ? matches(v, keys[i]) : true; });
+        if (key.dataset.unordered) {
+          var ix = key.dataset.unordered.split(",").map(Number), a = ix[0], b = ix[1];
+          if (matches(vals[a], keys[b]) && matches(vals[b], keys[a])) { good[a] = true; good[b] = true; }
+        }
+        var ok = 0;
+        Array.prototype.forEach.call(inputs, function (el, i) { el.classList.toggle("ct-ok", good[i]); el.classList.toggle("ct-no", !good[i]); if (good[i]) ok++; });
+        msg.textContent = ok === inputs.length ? "All " + ok + " correct" : ok + " of " + inputs.length + " correct: fix the red blanks";
+      });
+      if (sm) sm.addEventListener("click", function () {
+        // Slide mode: overlay on the slide stage. Phone scroll view: inline under the box, where scrolling is natural.
+        var scroll = window.Reveal && Reveal.isScrollView && Reveal.isScrollView();
+        var stage = scroll ? box : (document.querySelector(".reveal .slides") || box);
+        if (model.parentNode !== stage) stage.appendChild(model);
+        model.classList.toggle("af-inline", !!scroll);
+        model.classList.toggle("af-show");
+      });
+      function text() {
+        var c = p.cloneNode(true), src = p.querySelectorAll(".af-blank");
+        c.querySelectorAll(".af-blank").forEach(function (inp, i) { inp.replaceWith(document.createTextNode(src[i].value.trim() || "____")); });
+        var s = c.textContent.replace(/^\s*Your answer:\s*/, "").replace(/\s+/g, " ").trim();
+        var out = heading(p) + "\n" + s;
+        if (area && area.value.trim()) out += "\nManagerial decision: " + area.value.trim();
+        return out;
+      }
+      p.dataset.afText = "";
+      cp.addEventListener("click", function () { p.dataset.afText = text(); copy(p.dataset.afText, msg); });
+      cl.addEventListener("click", function () { fields.forEach(function (f) { f.value = ""; f.dispatchEvent(new Event("input")); }); });
+    });
+
+    // 2. Self-checking tables
+    document.querySelectorAll(".reveal .check-table").forEach(function (box, t) {
+      var inputs = box.querySelectorAll("input, select"), msg = box.querySelector(".ct-msg");
+      inputs.forEach(function (el, i) { var k = store.key(box, "t" + t + "." + i); var s = store.get(k); if (s || el.tagName !== "SELECT") el.value = s;
+        function save() { store.set(k, el.value); el.classList.remove("ct-ok", "ct-no"); }
+        el.addEventListener("input", save); el.addEventListener("change", save); });
+      box.querySelector(".ct-check").addEventListener("click", function () {
+        var ok = 0;
+        inputs.forEach(function (el) {
+          var good;
+          if (el.tagName === "SELECT") good = el.value !== "" && el.value === el.dataset.a;
+          else {
+            var v = num(el.value), a = Number(el.dataset.a), tol = Number(el.dataset.tol || 0);
+            good = !isNaN(v) && (el.dataset.abs ? Math.abs(Math.abs(v) - Math.abs(a)) <= tol : Math.abs(v - a) <= tol);
+          }
+          el.classList.toggle("ct-ok", good); el.classList.toggle("ct-no", !good); if (good) ok++;
+        });
+        msg.textContent = ok === inputs.length ? "All " + ok + " correct" : ok + " of " + inputs.length + " correct: fix the red cells";
+      });
+      box.querySelector(".ct-clear").addEventListener("click", function () {
+        inputs.forEach(function (el) { el.value = ""; el.dispatchEvent(new Event("input")); }); msg.textContent = "";
+      });
+      var sh = box.querySelector(".ct-show");
+      if (sh) sh.addEventListener("click", function () {
+        inputs.forEach(function (el) { el.value = el.dataset.show || el.dataset.a; el.dispatchEvent(new Event("input")); });
+        box.querySelector(".ct-check").click(); msg.textContent = "Answers shown";
+      });
+      box.querySelector(".ct-copy").addEventListener("click", function () {
+        var lines = [heading(box)];
+        box.querySelectorAll("tr").forEach(function (tr) {
+          lines.push(Array.prototype.map.call(tr.children, function (c) {
+            var i = c.querySelector("input, select");
+            if (!i) return c.textContent.trim();
+            if (i.tagName === "SELECT") return i.value ? i.options[i.selectedIndex].text : "____";
+            return i.value.trim() || "____";
+          }).join("\t"));
+        });
+        box.querySelectorAll(".ct-line").forEach(function (l) {
+          var c = l.cloneNode(true); c.querySelectorAll("input").forEach(function (i, k) { i.replaceWith(document.createTextNode(l.querySelectorAll("input")[k].value.trim() || "____")); });
+          lines.push(c.textContent.replace(/\s+/g, " ").trim());
+        });
+        box.dataset.ctText = lines.join("\n"); copy(box.dataset.ctText, msg);
+      });
+    });
+    if (window.Reveal && Reveal.on) Reveal.on("slidechanged", function () { document.querySelectorAll(".reveal .af-model.af-show").forEach(function (m) { m.classList.remove("af-show"); }); });
+  });
+  </script>
+  <!-- slides/_reading-tips.html
+       Style for ::: {.read-tip}, the one-rule reading tip at the foot of each practice slide in
+       chapter15-revision.qmd (owner, 2026-12-22). -->
+  <style>
+    .reveal .read-tip { font-size: 0.58em; text-align: left; margin-top: 0.7em; padding: 0.35em 0.8em;
+      border-left: 6px solid #D9A441; background: #fdf7ea; }
+    .reveal .read-tip p { margin: 0; }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-color="#15263A" data-background-image="../assets/images/cover-landscape.png" data-background-position="center" data-background-size="contain" class="quarto-title-block center">
+  <h1 class="title">Chapter 15: Revision</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Mohammed Ali Sharafuddin 
+</div>
+</div>
+</div>
+
+</section>
+<section id="where-this-chapter-sits" class="slide level2 unnumbered center">
+<h2></h2>
+<div class="arc">
+<div>
+<p>Chapters 1 and 2<br>Describing data</p>
+</div>
+<div>
+<p>Chapter 3<br>Decision tools</p>
+</div>
+<div>
+<p>Chapters 4 and 5<br>Testing differences</p>
+</div>
+<div>
+<p>Chapters 6 to 8<br>Strategy and ethics</p>
+</div>
+<div>
+<p>Chapters 9 to 12<br>Relationships</p>
+</div>
+<div>
+<p>Chapters 13 and 14<br>Measurement models</p>
+</div>
+<div class="here">
+<p>Chapter 15<br>Revision</p>
+</div>
+</div>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>The decision question</strong></p>
+</div>
+<div class="callout-content">
+<p>The final examination gives 2 hours for 50 marks. In Section A you complete three of five manager’s notes, and in Section B you answer four of six decision questions. <strong>Which readings and judgements earn those marks, and can you make each one at 2.4 minutes per mark?</strong></p>
+</div>
+</div>
+</div>
+</section>
+<section id="class-activities" class="slide level2 unnumbered center">
+<h2>Class activities</h2>
+<div class="lp-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 92%; margin: 1rem auto 0">
+<div class="lp-card lecture">
+<p><span class="badge bg-acquisition">Acquisition</span></p>
+<p><strong><span class="act-num">1</span> Section A: results into decisions</strong></p>
+<p><span class="act-time">⏱ 40 min</span></p>
+<p>Descriptives, the normal curve, t-tests, Mann-Whitney and chi-squared, read as a manager’s note</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-acquisition">Acquisition</span></p>
+<p><strong><span class="act-num">2</span> Decision tools and Section B</strong></p>
+<p><span class="act-time">⏱ 40 min</span></p>
+<p>Decision trees, critical path, Five Forces, the options matrix, VRIO, dynamic capabilities and ethics</p>
+</div>
+<div class="lp-card lecture">
+<p><span class="badge bg-assessment">Assessment</span></p>
+<p><strong><span class="act-num">3</span> Mock paper</strong></p>
+<p><span class="act-time">⏱ 90 min</span></p>
+<p>Two Section A notes and two Section B questions, timed, then self-marked</p>
+</div>
+</div>
+</section>
+<section id="learning-objectives" class="slide level2 unnumbered center">
+<h2>Learning objectives</h2>
+<p>After studying this chapter you should be able to:</p>
+<div style="font-size: 0.86em">
+<ol type="1">
+<li>Interpret descriptive statistics and the normal distribution in a manager’s note. <span class="clo-tag">CLO 1</span></li>
+<li>Interpret a t-test, Mann-Whitney U, chi-squared or Spearman result as a decision. <span class="clo-tag">CLO 4</span></li>
+<li>Evaluate options with expected value, a decision tree and the critical path. <span class="clo-tag">CLO 3</span></li>
+<li>Classify markets, options and resources with Five Forces, the options matrix and VRIO. <span class="clo-tag">CLO 3</span></li>
+<li>Evaluate a decision with the ethical lenses and accurate reporting of evidence. <span class="clo-tag">CLO 6</span></li>
+<li>Write a recommendation that combines evidence with managerial judgement. <span class="clo-tag">CLO 6</span></li>
+</ol>
+</div>
+</section>
+<section>
+<section id="activity-1-section-a-results-into-decisions" class="title-slide slide level1 center">
+<h1>Activity 1: Section A, results into decisions</h1>
+
+</section>
+<section id="how-the-final-examination-is-set-out" class="slide level2 unnumbered center">
+<h2>How the final examination is set out</h2>
+<div style="font-size: 0.6em">
+<table class="tbl-grid caption-top">
+<caption>The final examination, 2 hours, 50 marks, written in the answer booklet</caption>
+<colgroup>
+<col style="width: 10%">
+<col style="width: 36%">
+<col style="width: 12%">
+<col style="width: 31%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Questions</th>
+<th>You answer</th>
+<th>Each question</th>
+<th>Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Q1 descriptives, normal curve<br>Q2 t-tests<br>Q3 Mann-Whitney, chi-squared<br>Q4 decision trees, probability<br>Q5 critical path, Spearman</td>
+<td>Any 3</td>
+<td>Scenario, results and a manager’s note: 5 blanks × 2 marks</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Q6 Five Forces<br>Q7 options matrix, Q8 VRIO<br>Q9 dynamic capabilities<br>Q10 ethical lenses<br>Q11 ethics in reporting</td>
+<td>Any 4</td>
+<td>Parts (a) 2, (b) 2, (c) 1</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Time:</strong> 120 ÷ 50 = <strong>2.4 minutes per mark</strong>: about <strong>24 minutes</strong> for a Section A question and <strong>12 minutes</strong> for a Section B question</p>
+</div>
+</div>
+</div>
+</section>
+<section id="how-a-blank-earns-its-2-marks" class="slide level2 unnumbered center">
+<h2>How a blank earns its 2 marks</h2>
+<ul>
+<li class="fragment"><strong>1 mark</strong> for reading the result correctly, <strong>1 mark</strong> for the decision or the reason</li>
+<li class="fragment">Repeating a figure without saying what to do earns <strong>nothing</strong></li>
+<li class="fragment">Different decisions can earn the mark when the <strong>results support</strong> them</li>
+</ul>
+<div style="font-size: 0.85em">
+<table class="tbl-grid caption-top">
+<caption>Three answers to one blank</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Blank: “The manager should ____”</th>
+<th>Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“p = .012”</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>“act, because the result is significant”</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>“add staff to the two slowest desks first, because waits sit significantly above the 20-minute target”</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="which-three-which-four" class="slide level2 unnumbered center">
+<h2>Which three, which four?</h2>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Question for the room</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>You are strongest in statistics and weakest in strategy. Which three Section A questions and which four Section B questions do you choose, and what must you still revise?</strong></p>
+</div>
+</div>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> in Section A I choose ____. In Section B I still answer ____ questions, so I revise ____.</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> in Section A, <strong>Q1, Q2 and Q3</strong>, the three statistics questions. Section B is all strategy and ethics, and I must answer <strong>four</strong> of six, so I revise <strong>four frameworks</strong> well, for example Five Forces, the options matrix, VRIO and the ethical lenses.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="practice-note-1-speaker-expense-claims" class="slide level2 unnumbered center">
+<h2>Practice note 1: speaker expense claims</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<div style="font-size: 0.72em">
+<p><strong>Tool:</strong> descriptive statistics, illustrative figures</p>
+<p>An events company promises that a typical speaker’s expense claim is paid within 14 days. The finance manager recorded the payment time of 90 claims over a season and ran descriptive statistics in JASP.</p>
+<p><strong>Results:</strong> n = 90, mean = 19.5 days, median = 11.0 days, standard deviation = 14.2 days, skewness = 1.7, minimum = 3 days, maximum = 75 days.</p>
+<p>12 claims took more than 45 days. 10 of these 12 arrived without receipts.</p>
+</div>
+</div><div class="column" style="width:58%;">
+<div style="font-size: 0.72em">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong><br>
+(a) The skew is ____, so the manager reports the typical claim with the ____.<br>
+(b) Judged by the typical time, the company ____ its 14-day promise.<br>
+(c) The mean is 8.5 days longer than the median because ____.<br>
+(d) The problem to target is ____.<br>
+(e) One decision for next season is ____, because ____.</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>(a)</strong> <strong>Positive</strong>, so the <strong>median</strong>, 11 days. <strong>(b)</strong> <strong>Meets</strong> it: the typical claim is paid in 11 days. <strong>(c)</strong> A <strong>few very slow claims</strong>, up to 75 days, pull the mean up. <strong>(d)</strong> The <strong>claims without receipts</strong>: 10 of the 12 slowest. <strong>(e)</strong> <strong>Ask for receipts when the claim is submitted</strong>, because missing receipts cause most of the long waits.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<div class="read-tip">
+<p><strong>Tip, skewness:</strong> above 0 is <strong>positive</strong>, with a long tail of high values. Below 0 is <strong>negative</strong>, with a long tail of low values. Between −0.5 and 0.5, treat the shape as <strong>symmetric</strong>. Skewed data: report the <strong>median</strong>. Symmetric data: report the <strong>mean</strong>.</p>
+</div>
+</section>
+<section id="the-normal-curve-how-many-transfers-arrive-late" class="slide level2 unnumbered center">
+<h2>The normal curve: how many transfers arrive late?</h2>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Question for the room</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Coach transfers from the airport to the venue follow a normal distribution with a mean of 35 minutes and a standard deviation of 5. The timetable allows 40 minutes. What share arrive late, and what should the scheduler do?</strong></p>
+</div>
+</div>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> z = ____, so about ____% of transfers arrive late. The scheduler should ____.</p>
+<div class="af-key" data-answers="1 | 15.9/15.87/16">
+
+</div>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> z = (40 − 35) ÷ 5 = <strong>1.00</strong>. By the empirical rule, about 68% of transfers lie within 1 standard deviation of the mean. That leaves 32% outside, and half of those are late: 32 ÷ 2 = <strong>16%</strong>, roughly one transfer in six. The scheduler should <strong>allow 45 minutes</strong>: z = (45 − 35) ÷ 5 = 2.00. About 5% lie outside 2 standard deviations, so late arrivals fall to 5 ÷ 2 = 2.5%.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="read-tip">
+<p><strong>Tip, empirical rule (the 68-95-99.7 rule):</strong> z = (limit − mean) ÷ standard deviation. In a normal distribution about <strong>68%</strong> of cases lie within 1 standard deviation of the mean, <strong>95%</strong> within 2 and <strong>99.7%</strong> within 3. Halve what is left over to get one tail.</p>
+</div>
+</section>
+<section id="the-coach-transfers-step-by-step" class="slide level2 unnumbered center">
+<h2>The coach transfers, step by step</h2>
+<div style="font-size: 0.66em">
+<p><strong>Step 1 - find each range:</strong> The mean is <strong>35</strong> minutes and 1 standard deviation (SD) is <strong>5</strong> minutes. Start at the mean and step out in both directions.</p>
+<table class="tbl-grid caption-top">
+<caption>The empirical rule (68-95-99.7) applied to the coaches</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Distance from the mean</th>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Lower limit</th>
+<th style="text-align: left;">Upper limit</th>
+<th style="text-align: left;">Share inside</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Within 1 SD</td>
+<td style="text-align: left;">1 × 5 = 5</td>
+<td style="text-align: left;">35 − 5 = <strong>30</strong></td>
+<td style="text-align: left;">35 + 5 = <strong>40</strong></td>
+<td style="text-align: left;">about <strong>68%</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Within 2 SD</td>
+<td style="text-align: left;">2 × 5 = 10</td>
+<td style="text-align: left;">35 − 10 = <strong>25</strong></td>
+<td style="text-align: left;">35 + 10 = <strong>45</strong></td>
+<td style="text-align: left;">about <strong>95%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Within 3 SD</td>
+<td style="text-align: left;">3 × 5 = 15</td>
+<td style="text-align: left;">35 − 15 = <strong>20</strong></td>
+<td style="text-align: left;">35 + 15 = <strong>50</strong></td>
+<td style="text-align: left;">about <strong>99.7%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2 - find the share that arrive late:</strong> Late coaches are above the upper limit only.</p>
+<table class="tbl-grid caption-top">
+<caption>From the range to the late share</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Timetable</th>
+<th style="text-align: left;">z-score</th>
+<th style="text-align: left;">Outside the range</th>
+<th style="text-align: left;">Half are late</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>40 minutes</strong></td>
+<td style="text-align: left;">(40 − 35) ÷ 5 = <strong>1.00</strong></td>
+<td style="text-align: left;">100 − 68 = 32%</td>
+<td style="text-align: left;">32 ÷ 2 = <strong>16%</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>45 minutes</strong></td>
+<td style="text-align: left;">(45 − 35) ÷ 5 = <strong>2.00</strong></td>
+<td style="text-align: left;">100 − 95 = 5%</td>
+<td style="text-align: left;">5 ÷ 2 = <strong>2.5%</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="read-tip">
+<p><strong>Tip:</strong> the minutes come from this mean and SD. The 68%, 95% and 99.7% are the same for every normal distribution, so learn them.</p>
+</div>
+</section>
+<section id="practice-note-2-satisfaction-against-the-target" class="slide level2 unnumbered center">
+<h2>Practice note 2: satisfaction against the target</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<div style="font-size: 0.72em">
+<p><strong>Tool:</strong> one-sample t-test, event dataset</p>
+<p>The organiser sets a target of 4.0 for mean satisfaction on a 1 to 5 scale. The analyst compared the ratings of 200 customers with that target.</p>
+<p><strong>Results:</strong> n = 200, mean = 3.81, standard deviation = 0.74, t(199) = −3.56, <em>p</em> &lt; .001, mean difference = −0.19, 95% confidence interval of the mean [3.71, 3.92], <em>d</em> = −0.25.</p>
+</div>
+</div><div class="column" style="width:58%;">
+<div style="font-size: 0.72em">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong><br>
+(a) The null hypothesis states that mean satisfaction ____ 4.0.<br>
+(b) The <em>p</em>-value is ____ .05, so the manager ____ the null hypothesis.<br>
+(c) One plain sentence for the board: ____.<br>
+(d) At <em>d</em> = −0.25, the gap is ____.<br>
+(e) Before next year’s event, the manager should ____.</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>(a)</strong> <strong>Equals</strong> 4.0. <strong>(b)</strong> <strong>Below</strong> .05, so the manager <strong>rejects</strong> it. <strong>(c)</strong> <strong>Customers rate the event below the target</strong>, at 3.81, and the whole interval, 3.71 to 3.92, sits below 4.0. <strong>(d)</strong> <strong>Small</strong>: real, and modest. <strong>(e)</strong> <strong>Find the customer groups pulling the mean down</strong>, for example by ticket type, before spending on a large fix.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<div class="read-tip">
+<p><strong>Tip, <em>p</em>:</strong> below .05, reject the null hypothesis. At .05 or above, keep it. <strong>Tip, <em>d</em>:</strong> ignore the sign for size: about 0.2 is small, 0.5 medium and 0.8 large. The sign gives the direction: minus means below the target.</p>
+</div>
+</section>
+<section id="the-same-customers-twice" class="slide level2 unnumbered center">
+<h2>The same customers twice</h2>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Question for the room</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>The 200 customers rated satisfaction before and after the event: mean 3.77, then 4.14. Paired t(199) = 13.76, <em>p</em> &lt; .001, mean change 0.37, 95% CI [0.31, 0.42], <em>d</em> = 0.97. What should the organiser tell sponsors?</strong></p>
+</div>
+</div>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> satisfaction ____ after the event, and the change is ____. The organiser can tell sponsors that ____.</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> satisfaction <strong>rose</strong> after the event, and the change is <strong>large</strong> (<em>d</em> = 0.97) and unlikely to be chance. The organiser can tell sponsors that <strong>the same customers left more satisfied than they arrived</strong>, by about 0.4 on the 5-point scale.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="read-tip">
+<p><strong>Tip, confidence interval of a change:</strong> if it leaves out 0, the change is significant. <strong>Tip, <em>d</em>:</strong> about 0.2 is small, 0.5 medium and 0.8 large.</p>
+</div>
+</section>
+<section id="practice-note-3-value-for-money-in-two-groups" class="slide level2 unnumbered center">
+<h2>Practice note 3: value for money in two groups</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<div style="font-size: 0.72em">
+<p><strong>Tool:</strong> Mann-Whitney U test, event dataset</p>
+<p>The organiser compared value-for-money ratings, from 1 to 5, between two customer groups with a Mann-Whitney U test.</p>
+<p><strong>Results:</strong> Group A, n = 114, median = 4. Group B, n = 86, median = 4.</p>
+<p>U = 5,549, z = −1.68, <em>p</em> = .092, effect size <em>r</em> = 0.12.</p>
+</div>
+</div><div class="column" style="width:58%;">
+<div style="font-size: 0.72em">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong><br>
+(a) The manager chose the Mann-Whitney U test because ____.<br>
+(b) The <em>p</em>-value is ____ .05, so the data show ____.<br>
+(c) At <em>r</em> = 0.12, the difference is ____.<br>
+(d) The two groups should ____, because ____.<br>
+(e) One step that would give a clearer answer next time is ____.</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>(a)</strong> The rating is <strong>ordinal</strong> and the two groups hold <strong>different customers</strong>. <strong>(b)</strong> <strong>Above</strong> .05, so <strong>no clear difference</strong> in value for money. <strong>(c)</strong> <strong>Small</strong>, too small to act on. <strong>(d)</strong> <strong>Keep one pricing policy</strong>, because both groups rate value the same (median 4). <strong>(e)</strong> <strong>Survey more customers</strong>, or ask about value with three or four items and use the average.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<div class="read-tip">
+<p><strong>Tip, choosing the test:</strong> check whether the scores are ordinal or scale, and whether the groups hold the same people or different people. <strong>Tip, <em>r</em>:</strong> about .10 is small, .30 medium and .50 large.</p>
+</div>
+</section>
+<section id="who-stays-away" class="slide level2 unnumbered center">
+<h2>Who stays away?</h2>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Question for the room</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Registered customers who stayed away, by ticket: Standard 21 of 124 (17%), Student 2 of 46 (4%), VIP 7 of 30 (23%). χ²(2) = 6.09, <em>p</em> = .048, Cramér’s V = 0.17. Where should reminder calls go?</strong></p>
+</div>
+</div>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> attendance ____ with ticket type. The reminders go first to ____ holders, because ____.</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> attendance is <strong>associated</strong> with ticket type (<em>p</em> &lt; .05), a <strong>small</strong> association. The reminders go first to <strong>VIP</strong> holders, because <strong>nearly a quarter of them stay away</strong> and each empty VIP seat loses the most revenue.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="read-tip">
+<p><strong>Tip, chi-squared:</strong> <em>p</em> below .05 means the two variables are associated. <strong>Tip, Cramér’s V:</strong> about .10 is small, .30 medium and .50 large. Compare the percentages, because the groups differ in size.</p>
+</div>
+</section>
+<section id="what-loses-marks-in-section-a" class="slide level2 unnumbered center">
+<h2>What loses marks in Section A</h2>
+<ul>
+<li class="fragment">A <strong>number with no decision</strong>: “<em>p</em> = .092” alone earns nothing</li>
+<li class="fragment"><strong>“Significant”</strong> with no direction: say <strong>above or below</strong> the target, <strong>higher or lower</strong> in which group</li>
+<li class="fragment"><strong>Significance read as size</strong>: a small <em>p</em> with <em>d</em> = 0.25 is a <strong>small</strong> gap</li>
+<li class="fragment"><strong>Mean</strong> reported for skewed data: report the <strong>median</strong></li>
+<li class="fragment">A <strong>decision with no reason</strong>: add “because” and the evidence</li>
+</ul>
+</section>
+<section id="break" class="slide level2 unnumbered big center">
+<h2>Break</h2>
+<p>10 minutes</p>
+</section></section>
+<section>
+<section id="activity-2-decision-tools-and-section-b" class="title-slide slide level1 center">
+<h1>Activity 2: Decision tools and Section B</h1>
+
+</section>
+<section id="practice-note-4-which-tour-boat" class="slide level2 unnumbered center">
+<h2>Practice note 4: which tour boat?</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<div style="font-size: 0.72em">
+<p><strong>Tool:</strong> decision tree, illustrative figures</p>
+<p>A tour operator must charter one boat for the whole season. The probability of a busy season is 0.70.</p>
+<p><strong>Large boat:</strong> busy season, profit USD 48,000. Quiet season, loss USD 12,000. Expected value USD 30,000.</p>
+<p><strong>Small boat:</strong> busy season, profit USD 28,000. Quiet season, profit USD 8,000. Expected value USD 22,000.</p>
+<p>The boats break even with each other at a 0.50 chance of a busy season.</p>
+</div>
+</div><div class="column" style="width:58%;">
+<div style="font-size: 0.72em">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong><br>
+(a) On expected value alone, the operator should charter the ____.<br>
+(b) What could go wrong with that choice is ____.<br>
+(c) An operator with no savings to cover a loss should charter the ____, because ____.<br>
+(d) If early bookings cut the chance of a busy season to 0.45, the operator would ____, because ____.<br>
+(e) Before signing, the operator should ____.</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>(a)</strong> <strong>Large boat</strong>, USD 30,000 against 22,000. <strong>(b)</strong> A <strong>USD 12,000 loss</strong> in a quiet season, a 30% chance. <strong>(c)</strong> <strong>Small boat</strong>, because it <strong>makes a profit in both seasons</strong>. <strong>(d)</strong> <strong>Switch to the small boat</strong>, because 0.45 is <strong>below the 0.50 break-even</strong>: USD 17,000 against 15,000. <strong>(e)</strong> <strong>Take early bookings</strong>, or ask for a contract that lets the operator move to the smaller boat.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<div class="read-tip">
+<p><strong>Tip, break-even probability:</strong> above it, the option with the bigger win and the bigger loss has the higher expected value. Below it, the safer option does. Expected value = each result × its probability, added up.</p>
+</div>
+</section>
+<section id="the-tour-boats-step-by-step" class="slide level2 unnumbered center">
+<h2>The tour boats, step by step</h2>
+<div style="font-size: 0.64em">
+<p><strong>Expected value</strong> is the average profit a season if the same choice were repeated many times.</p>
+<p><strong>Step 1 - multiply each result by its probability, then add:</strong> a busy season has a 0.70 chance, so a quiet season has 1 − 0.70 = 0.30.</p>
+<table class="tbl-grid caption-top">
+<caption>Expected value at a 0.70 chance of a busy season</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Boat</th>
+<th style="text-align: left;">Busy season</th>
+<th style="text-align: left;">Quiet season</th>
+<th style="text-align: left;">Expected value (USD)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Large</strong></td>
+<td style="text-align: left;">0.70 × 48,000 = 33,600</td>
+<td style="text-align: left;">0.30 × (−12,000) = −3,600</td>
+<td style="text-align: left;">33,600 − 3,600 = <strong>30,000</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Small</strong></td>
+<td style="text-align: left;">0.70 × 28,000 = 19,600</td>
+<td style="text-align: left;">0.30 × 8,000 = 2,400</td>
+<td style="text-align: left;">19,600 + 2,400 = <strong>22,000</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2 - repeat with the new probability:</strong> the chance falls to 0.45, so a quiet season has 1 − 0.45 = 0.55.</p>
+<table class="tbl-grid caption-top">
+<caption>Expected value at a 0.45 chance of a busy season</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Boat</th>
+<th style="text-align: left;">Busy season</th>
+<th style="text-align: left;">Quiet season</th>
+<th style="text-align: left;">Expected value (USD)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Large</strong></td>
+<td style="text-align: left;">0.45 × 48,000 = 21,600</td>
+<td style="text-align: left;">0.55 × (−12,000) = −6,600</td>
+<td style="text-align: left;">21,600 − 6,600 = <strong>15,000</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Small</strong></td>
+<td style="text-align: left;">0.45 × 28,000 = 12,600</td>
+<td style="text-align: left;">0.55 × 8,000 = 4,400</td>
+<td style="text-align: left;">12,600 + 4,400 = <strong>17,000</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="read-tip">
+<p><strong>Tip:</strong> expected value is an average over many seasons. In one season the large boat makes USD 48,000 or loses USD 12,000, so check that the operator can survive the loss.</p>
+</div>
+</section>
+<section id="practice-note-5-can-the-event-open-three-days-early" class="slide level2 unnumbered center">
+<h2>Practice note 5: can the event open three days early?</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<div style="font-size: 0.72em">
+<p><strong>Tool:</strong> critical path method, illustrative cost</p>
+<p>A sponsor needs the event ready in <strong>13 days</strong>.</p>
+<p><strong>Critical path:</strong> Venue Booking (5 days) → Catering (4) → AV Setup (5) → Staff Briefing (1) → Final Rehearsal (1). Project duration: 16 days.</p>
+<p>Marketing Launch has 4 days of slack. Speaker Confirmation has 6.</p>
+<p>AV Setup can be cut by up to 3 days with a second crew, at USD 350 for each day saved.</p>
+</div>
+</div><div class="column" style="width:58%;">
+<div style="font-size: 0.72em">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong><br>
+(a) The current plan ____ the sponsor’s date by ____ days.<br>
+(b) The days must be saved on tasks that sit on ____.<br>
+(c) Adding staff to Marketing Launch ____, because ____.<br>
+(d) The team can meet the date with ____, which costs ____.<br>
+(e) After the change, the manager should watch ____.</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>(a)</strong> <strong>Misses</strong> it by <strong>3</strong> days: 16 against 13. <strong>(b)</strong> The <strong>critical path</strong>: venue, catering, AV setup, briefing and rehearsal. <strong>(c)</strong> <strong>Will not help</strong>, because Marketing Launch has <strong>4 days of slack</strong>. <strong>(d)</strong> <strong>A second AV crew to cut setup by 3 days</strong>, at <strong>USD 1,050</strong>. <strong>(e)</strong> <strong>Venue booking and catering</strong>, which still have no slack: one day’s slip on either now misses the date.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<div class="read-tip">
+<p><strong>Tip, slack:</strong> a task with <strong>0 slack</strong> is on the critical path, so a day saved there can bring the finish forward. A day saved on a task with slack leaves the finish where it is. Cost = days saved × cost per day.</p>
+</div>
+</section>
+<section id="does-waiting-spoil-satisfaction" class="slide level2 unnumbered center">
+<h2>Does waiting spoil satisfaction?</h2>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Question for the room</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Spearman’s rho between waiting time and satisfaction for the 200 customers is −0.03, <em>p</em> = .708. Should the organiser spend money on shorter queues to raise satisfaction?</strong></p>
+</div>
+</div>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong> rho = −0.03 shows ____, so the organiser should ____.</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>Answer:</strong> <strong>no relationship</strong> between waiting time and satisfaction, so the organiser should <strong>spend on content or value</strong>, which chapter 14 showed drive satisfaction. Shorter queues may still serve safety or comfort.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="read-tip">
+<p><strong>Tip, rho:</strong> the sign gives the direction. For size, ignore the sign: about .10 is weak, .30 moderate and .50 or above strong. Close to 0 means no relationship.</p>
+</div>
+</section>
+<section id="how-section-b-is-marked" class="slide level2 unnumbered big center">
+<h2>How Section B is marked</h2>
+<ul>
+<li class="fragment"><strong>(a) 2 marks:</strong> a clear <strong>decision</strong>, or the framework applied</li>
+<li class="fragment"><strong>(b) 2 marks:</strong> the <strong>reason</strong>, drawn from the framework</li>
+<li class="fragment"><strong>(c) 1 mark:</strong> one realistic <strong>risk, step or limit</strong></li>
+<li class="fragment">About <strong>12 minutes</strong> each, so write five or six sentences</li>
+</ul>
+</section>
+<section id="five-forces-the-night-market" class="slide level2 unnumbered center">
+<h2>Five Forces: the night market</h2>
+<p><strong>A pop-up night market scores Rivalry 6, New Entrants 8, Suppliers 4, Buyers 7, Substitutes 3. Mean force score 5.6.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong><br>
+(a) Should a food business enter? Name the force that weighs most. ____<br>
+(b) Justify it with the forces. ____<br>
+(c) One step that weakens the strongest force. ____</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>(a)</strong> <strong>Enter with care</strong>: attractiveness 10 − 5.6 = 4.4, moderate. <strong>New entrants (8)</strong> weigh most. <strong>(b)</strong> Easy entry brings new stalls that take share, and buyers (7) compare stalls on the spot, so prices stay low. Suppliers (4) and substitutes (3) are weak. <strong>(c)</strong> <strong>Build a signature dish and a loyal following</strong>, for example a pre-order list, so a new stall cannot copy the draw.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="read-tip">
+<p><strong>Tip, force scores:</strong> 1 to 3 is low, 4 to 6 medium and 7 to 10 high. Attractiveness = 10 − mean force score, so a high mean makes a market less attractive.</p>
+</div>
+</section>
+<section id="strategic-options-matrix-four-ways-to-grow" class="slide level2 unnumbered center">
+<h2>Strategic Options Matrix: four ways to grow</h2>
+<div style="font-size: 0.62em">
+<table class="tbl-grid caption-top">
+<caption>An events company rates four options from 0 to 10, illustrative</caption>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Attractiveness</th>
+<th>Feasibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Corporate awards nights</td>
+<td>7</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>An overseas music festival</td>
+<td>8</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>School graduation photo booths</td>
+<td>3</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>Esports tournaments</td>
+<td>4</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong><br>
+(a) Place each option and name the one to pursue. ____<br>
+(b) What should the company do with the overseas festival? ____<br>
+(c) Take or skip the photo booths? ____</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>(a)</strong> Awards nights: <strong>Pursue</strong>. Festival: <strong>Build capability first</strong>. Photo booths: <strong>Quick win, limited upside</strong>. Esports: <strong>Set aside</strong>. Pursue the <strong>awards nights</strong>. <strong>(b)</strong> <strong>Build the capability first</strong>: partner with an overseas promoter for licences and crews before committing funds. <strong>(c)</strong> <strong>Take it</strong> if it is cheap and runs alongside the awards nights, <strong>skip it</strong> if it draws staff from them.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="read-tip">
+<p><strong>Tip, the line is 5 on both scales.</strong> Both 5 or above: pursue. Only attractive: build capability first. Only feasible: quick win. Both below 5: set aside.</p>
+</div>
+</section>
+<section id="the-vrio-decision-path" class="slide level2 unnumbered center">
+<h2>The VRIO decision path</h2>
+<table class="tbl-grid caption-top">
+<caption>Check the four questions in order. The first “No” gives the position</caption>
+<colgroup>
+<col style="width: 23%">
+<col style="width: 41%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">First “No”</th>
+<th style="text-align: left;">Answers, in order</th>
+<th style="text-align: left;">Competitive implication</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Valuable</strong></td>
+<td style="text-align: left;">Not valuable</td>
+<td style="text-align: left;">Competitive disadvantage</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Rare</strong></td>
+<td style="text-align: left;">Valuable, not rare</td>
+<td style="text-align: left;">Competitive parity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Costly to imitate</strong></td>
+<td style="text-align: left;">Valuable, rare, easy to imitate</td>
+<td style="text-align: left;">Temporary advantage</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Organised</strong></td>
+<td style="text-align: left;">Valuable, rare, costly to imitate, not organised</td>
+<td style="text-align: left;">Unexploited advantage</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>None</strong></td>
+<td style="text-align: left;">Yes to all four</td>
+<td style="text-align: left;">Sustained competitive advantage</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="vrio-three-resources" class="slide level2 unnumbered center">
+<h2>VRIO: three resources</h2>
+<p><strong>An events company holds: (i) 400 trained volunteer marshals, built over 10 years and run by a coordinator, (ii) a new LED stage design that rivals can copy within a season, (iii) a store of handmade costumes collected over 30 years that no one lists or hires out.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong><br>
+(a) Classify each. ____<br>
+(b) Which should management invest in first, and why? ____<br>
+(c) One risk to the marshal network. ____</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>(a)</strong> Marshals: <strong>sustained advantage</strong>. Stage design: <strong>temporary advantage</strong>. Costume store: <strong>unexploited advantage</strong>, valuable, rare and hard to copy, with no one organised to use it. <strong>(b)</strong> <strong>The costume store</strong>: a catalogue and a hire service turn it into an advantage at low cost. <strong>(c)</strong> <strong>The coordinator leaves</strong>, and the network loses the person who organises it.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="read-tip">
+<p><strong>Tip, VRIO:</strong> check Valuable, Rare, costly to Imitate, Organised, in that order. Stop at the first No and read the position from the table.</p>
+</div>
+</section>
+<section id="dynamic-capabilities" class="slide level2 unnumbered center">
+<h2>Dynamic capabilities</h2>
+<table class="tbl-grid caption-top">
+<caption>The three dynamic capabilities (Teece, 2007)</caption>
+<thead>
+<tr class="header">
+<th>Capability</th>
+<th>What the firm does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Sensing</strong></td>
+<td>Spots opportunities and threats early</td>
+</tr>
+<tr class="even">
+<td><strong>Seizing</strong></td>
+<td>Commits resources to an opportunity</td>
+</tr>
+<tr class="odd">
+<td><strong>Transforming</strong></td>
+<td>Reshapes its resources and structure</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li class="fragment">A VRIO rating is a <strong>snapshot</strong>. Dynamic capabilities <strong>renew</strong> an advantage as the market moves</li>
+</ul>
+</section>
+<section id="dynamic-capabilities-the-hot-summers" class="slide level2 unnumbered center">
+<h2>Dynamic capabilities: the hot summers</h2>
+<p><strong>Heat cancelled 6 of a company’s 20 outdoor concerts last summer. Its crew reported the trend two years ago, and the company still owns only open-air stages.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong><br>
+(a) Which capability has worked, and which is missing? ____<br>
+(b) Recommend one seizing step and one transforming step. ____<br>
+(c) One limit of this advice. ____</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>(a)</strong> <strong>Sensing</strong> worked: the crew spotted the trend early. <strong>Seizing</strong> is missing: nothing has been committed. <strong>(b)</strong> Seizing: <strong>book an indoor venue</strong> for a trial season. Transforming: <strong>move the concert calendar to the cooler months</strong> and retrain the crew for indoor stages. <strong>(c)</strong> <strong>The investment comes before demand is proven</strong>, so start with a few trial dates.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="read-tip">
+<p><strong>Tip:</strong> noticed the change is <strong>sensing</strong>, committed money or people is <strong>seizing</strong>, reorganised the firm is <strong>transforming</strong>.</p>
+</div>
+</section>
+<section id="the-four-ethical-lenses" class="slide level2 unnumbered center">
+<h2>The four ethical lenses</h2>
+<table class="tbl-grid caption-top">
+<caption>Four ethical lenses (Markkula Center, 2021)</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Lens</th>
+<th>The question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Utility</strong></td>
+<td>Which option gives the greatest net benefit for everyone affected?</td>
+</tr>
+<tr class="even">
+<td><strong>Rights</strong></td>
+<td>Does it respect what each person is owed?</td>
+</tr>
+<tr class="odd">
+<td><strong>Justice</strong></td>
+<td>Does it treat groups alike, unless a relevant reason justifies a difference?</td>
+</tr>
+<tr class="even">
+<td><strong>Care</strong></td>
+<td>Does it attend to the people in their actual circumstances?</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ethical-lenses-a-sponsor-wants-the-attendee-list" class="slide level2 unnumbered center">
+<h2>Ethical lenses: a sponsor wants the attendee list</h2>
+<p><strong>A sponsor offers USD 20,000 for the contact details of every attendee. Attendees gave their details to book the event.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong><br>
+(a) Evaluate the offer with 2 of the 4 lenses. ____<br>
+(b) Accept, change or refuse? ____<br>
+(c) One stakeholder group to consider, and why. ____</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>(a)</strong> <strong>Rights:</strong> attendees are owed the use they agreed to, booking the event, and nothing more. <strong>Utility:</strong> USD 20,000 now, against lost trust and complaints that cost more later. <strong>(b)</strong> <strong>Change it:</strong> send the sponsor’s offer to attendees who opt in, or share only totals. <strong>(c)</strong> <strong>Attendees</strong>: their trust brings them back next year.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="read-tip">
+<p><strong>Tip:</strong> for each lens, name the lens, the people affected and the effect on them in this case.</p>
+</div>
+</section>
+<section id="ethics-in-reporting-the-4.6-rating" class="slide level2 unnumbered center">
+<h2>Ethics in reporting: the 4.6 rating</h2>
+<p><strong>After the event, 35 of the 400 attendees answered the survey, with a mean rating of 4.6 out of 5. The owner wants the website to say “Attendees rate us 4.6 out of 5”.</strong></p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>Your answer:</strong><br>
+(a) What should the manager report? ____<br>
+(b) Justify it with the ethics of reporting. ____<br>
+(c) Write the sentence you would publish. ____</p>
+<div class="af-model" data-label="Sample answer">
+<p><strong>(a)</strong> <strong>The rating with its base</strong>: 35 of 400 answered. <strong>(b)</strong> <strong>9% answered</strong>, and the most pleased attendees are often the most likely to reply, so 4.6 may overstate the whole group. A claim about all attendees misleads future clients. <strong>(c)</strong> “<strong>The 35 attendees who answered our survey, 9% of 400, rated the event 4.6 out of 5.</strong>”</p>
+</div>
+</div>
+</div>
+</div>
+<div class="read-tip">
+<p><strong>Tip, response rate:</strong> answers received ÷ people asked. Report it beside every survey result.</p>
+</div>
+</section></section>
+<section>
+<section id="activity-3-mock-paper" class="title-slide slide level1 center">
+<h1>Activity 3: Mock paper</h1>
+
+</section>
+<section id="mock-paper-how-today-works" class="slide level2 unnumbered big center">
+<h2>Mock paper: how today works</h2>
+<ul>
+<li class="fragment"><strong>Section A:</strong> choose <strong>two</strong> of mock notes A1 to A3, <strong>24 minutes</strong> each</li>
+<li class="fragment"><strong>Section B:</strong> choose <strong>two</strong> of mock questions B1 to B3, <strong>12 minutes</strong> each</li>
+<li class="fragment"><strong>Self-marking</strong> against the marking points: <strong>14 minutes</strong></li>
+<li class="fragment">Write on paper, closed book, calculator allowed</li>
+</ul>
+</section>
+<section id="mock-a1-keynote-talks-overrun" class="slide level2 unnumbered center">
+<h2>Mock A1: keynote talks overrun</h2>
+<div style="font-size: 0.85em">
+<p><strong>Tool:</strong> the normal distribution, illustrative figures</p>
+<p>An events company schedules 12 keynote talks a season. Talk lengths follow a normal distribution with a mean of 44 minutes and a standard deviation of 5 minutes. Each keynote slot lasts 50 minutes, and an overrun delays every later session that day. From the normal table, 11.5% of values lie above z = 1.20.</p>
+<p><strong>Manager’s note</strong> (2 marks each)</p>
+<ol type="a">
+<li>The z-score of a 50-minute talk is ____, so about ____% of talks overrun.</li>
+<li>Over a season of 12 keynotes, the company should expect about ____ overruns.</li>
+<li>A slot that only 2.5% of talks overrun lasts about ____ minutes, because ____.</li>
+<li>Shortening the mean talk is a better fix than a longer slot when ____.</li>
+<li>The decision for next season is ____, because ____.</li>
+</ol>
+</div>
+</section>
+<section id="mock-a2-did-the-portion-guide-cut-food-waste" class="slide level2 unnumbered center">
+<h2>Mock A2: did the portion guide cut food waste?</h2>
+<div style="font-size: 0.8em">
+<p><strong>Tool:</strong> paired t-test, illustrative figures</p>
+<p>20 food stalls weighed their daily food waste in kilograms before and after they received a portion guide.</p>
+<p><strong>Results:</strong> mean before 14.0, mean after 11.6, mean change −2.4, standard deviation of the change 4.0, t(19) = −2.68, <em>p</em> = .015, 95% CI of the change [−4.27, −0.53], <em>d</em> = −0.60.</p>
+<p><strong>Manager’s note</strong> (2 marks each)</p>
+<ol type="a">
+<li>The manager used a paired test because ____.</li>
+<li>The <em>p</em>-value is ____ .05, so food waste ____.</li>
+<li>The confidence interval tells the manager that ____.</li>
+<li>An effect size of <em>d</em> = −0.60 means the change is ____.</li>
+<li>The decision on the guide for next season is ____, because ____.</li>
+</ol>
+</div>
+</section>
+<section id="mock-a3-rain-on-the-festival" class="slide level2 unnumbered center">
+<h2>Mock A3: rain on the festival</h2>
+<div style="font-size: 0.78em">
+<p><strong>Tool:</strong> decision tree and probability, illustrative figures</p>
+<p>An outdoor food festival has had rain on its weekend in 5 of the last 20 years.</p>
+<p><strong>Outdoor, no cover:</strong> no rain, profit USD 50,000. Rain, loss USD 30,000. Expected value USD 30,000. <strong>Hire a marquee:</strong> no rain, profit USD 38,000. Rain, profit USD 30,000. Expected value USD 36,000. The two options have equal expected value when the probability of rain is 0.17.</p>
+<p><strong>Manager’s note</strong> (2 marks each)</p>
+<ol type="a">
+<li>From the records, the probability of rain is ____.</li>
+<li>On expected value, the organiser should ____.</li>
+<li>If one loss would close the festival, the organiser should ____, because ____.</li>
+<li>If a long-range forecast put rain at 0.10, the decision would ____, because ____.</li>
+<li>Before signing the marquee contract, the organiser should ____.</li>
+</ol>
+</div>
+</section>
+<section id="mock-section-b-choose-two" class="slide level2 unnumbered center">
+<h2>Mock Section B: choose two</h2>
+<div style="font-size: 0.66em">
+<p><strong>B1, Five Forces:</strong> Corporate team-building on a resort island: Rivalry 4, New entrants 3, Suppliers 8 (two resorts own every venue), Buyers 5, Substitutes 6. Mean force score 5.2. (a) Should a new firm enter? Name the force that weighs most. [2] (b) Justify it with the forces. [2] (c) One step that weakens the strongest force. [1]</p>
+<p><strong>B2, Strategic Options Matrix:</strong> A wedding planner rates four options from 0 to 10 for attractiveness and feasibility: destination weddings abroad 9 and 3, local beach weddings 7 and 8, corporate dinners 5.5 and 6, hen-party packages 3 and 7. (a) Place each option and name the one to pursue. [2] (b) What should the planner do with destination weddings? [2] (c) Take or skip the hen-party packages? [1]</p>
+<p><strong>B3, Ethics in reporting the evidence:</strong> Attendance doubled from 600 to 1,200 this year. The marketing manager’s report says “Our new social media campaign doubled attendance”. This year’s event also moved from a weekday to a public holiday. (a) What should the manager report? [2] (b) Justify it with the ethics of reporting. [2] (c) Write the sentence you would publish. [1]</p>
+</div>
+</section>
+<section id="marking-points-mock-a1-and-a2" class="slide level2 unnumbered center">
+<h2>Marking points: mock A1 and A2</h2>
+<div class="columns" style="font-size: 0.66em">
+<div class="column" style="width:50%;">
+<p><strong>A1, keynote talks</strong></p>
+<ol type="a">
+<li>z = (50 − 44) ÷ 5 = 1.20, about 12% (11.5% from the table)</li>
+<li>12 × 0.115 = 1.4, about 1 overrun a season</li>
+<li>44 + 1.96 × 5 = 53.8, about 54 minutes, because 1.96 cuts off the top 2.5%</li>
+<li>When later sessions cannot move, or the speakers can be briefed to a firm length</li>
+<li>55-minute slots, or a 5-minute buffer, because one overrun delays the whole day</li>
+</ol>
+</div><div class="column" style="width:50%;">
+<p><strong>A2, portion guide</strong></p>
+<ol type="a">
+<li>The same 20 stalls are weighed twice</li>
+<li>Below .05: waste fell after the guide</li>
+<li>The true fall is between 0.53 and 4.27 kg a day, so zero is ruled out</li>
+<li>Medium, large enough to matter to costs</li>
+<li>Give the guide to every stall, because waste fell by about 2.4 kg a stall each day. Check the fall holds next season</li>
+</ol>
+</div></div>
+</section>
+<section id="marking-points-mock-a3" class="slide level2 unnumbered center">
+<h2>Marking points: mock A3</h2>
+<ul>
+<li><strong>(a)</strong> 5 ÷ 20 = <strong>0.25</strong></li>
+<li><strong>(b)</strong> <strong>Hire the marquee</strong>: USD 36,000 against 30,000</li>
+<li><strong>(c)</strong> <strong>Hire the marquee</strong>: it makes a profit whether or not it rains</li>
+<li><strong>(d)</strong> <strong>Go outdoors without cover</strong>: 0.10 is below the 0.17 break-even. USD 42,000 against 37,200</li>
+<li><strong>(e)</strong> <strong>Check the supplier’s cancellation terms</strong> and whether the marquee fits the site, or buy weather insurance</li>
+</ul>
+</section>
+<section id="marking-points-mock-section-b" class="slide level2 unnumbered center">
+<h2>Marking points: mock Section B</h2>
+<div style="font-size: 0.72em">
+<ul>
+<li><strong>B1</strong> (a) Enter only with venue contracts in place: attractiveness 10 − 5.2 = 4.8, and <strong>supplier power (8)</strong> weighs most. (b) Two resorts can raise venue prices or refuse dates, while rivalry (4) and entry (3) are mild. (c) Sign multi-year venue contracts, or add a venue off the resorts, such as a heritage site</li>
+<li><strong>B2</strong> (a) Beach weddings: Pursue. Destination weddings: Build capability first. Corporate dinners: Pursue, close to the line. Hen parties: Quick win. Pursue <strong>beach weddings</strong>. (b) Partner with a planner abroad before committing funds. (c) Take them if they fill quiet weekdays, skip them if they draw staff from the beach weddings</li>
+<li><strong>B3</strong> (a) The rise, with both changes named. (b) Two changes happened at once, so the data cannot separate the campaign from the holiday. Crediting the campaign misleads the budget. (c) “Attendance doubled to 1,200. The event also moved to a public holiday, so part of the rise may come from the date.”</li>
+</ul>
+</div>
+</section>
+<section id="recap-six-steps-for-every-exam-answer" class="slide level2 unnumbered center">
+<h2>Recap: six steps for every exam answer</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>From question to marks</strong></p>
+</div>
+<div class="callout-content">
+<ol type="1">
+<li class="fragment"><strong>Read</strong> the result: the number, its direction and its size</li>
+<li class="fragment"><strong>Name</strong> what it means in the scenario’s own words</li>
+<li class="fragment"><strong>Decide</strong>: one action a manager could take tomorrow</li>
+<li class="fragment"><strong>Justify</strong> with “because” and the evidence</li>
+<li class="fragment"><strong>Weigh</strong> one risk or limit</li>
+<li class="fragment"><strong>Write</strong> it in plain business language</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="all-the-best" class="slide level2 unnumbered big center">
+<h2>All the best</h2>
+<ul>
+<li><strong>Choose well:</strong> 3 of the 5 manager’s notes and 4 of the 6 decision questions</li>
+<li><strong>Watch the clock:</strong> about 24 minutes for each Section A note and 12 for each Section B question</li>
+<li><strong>Decide every time:</strong> read the result, make the decision and give the reason</li>
+</ul>
+<p><strong>Thank you for your work this semester. All the best in your final examination!</strong></p>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="chapter15-revision_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="chapter15-revision_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="chapter15-revision_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="chapter15-revision_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="chapter15-revision_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="chapter15-revision_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="chapter15-revision_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="chapter15-revision_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="chapter15-revision_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="chapter15-revision_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="chapter15-revision_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'scrollSnap': "proximity",
+'scrollLayout': "compact",
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true,"theme":"whiteboard","boardmarkerWidth":4,"chalkWidth":5},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: true,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 6.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
