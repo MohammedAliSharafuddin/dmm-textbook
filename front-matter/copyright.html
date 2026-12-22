@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f4b9810437ab3d39bd583d8cb295f5db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d9ba4417da1a30e293bc69403693b164.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -147,16 +147,12 @@ div.csl-indent {
         "targetName": "Descriptive statistics for management decisions"
       },
       "teaches": [
-        "Explain why a manager describes evidence before acting on it",
-        "Distinguish a case, a variable, an observation and a value in a real dataset",
-        "Separate a population from a sample, and a parameter from a statistic",
-        "Say what descriptive statistics can establish and what only inference can",
-        "Classify a variable as nominal, ordinal, interval or ratio, and as discrete or continuous",
-        "Identify which variable is independent and which is dependent in a stated question",
-        "Build and read frequency, relative frequency, grouped and cumulative frequency tables",
-        "Choose a graph that suits the variable type and the question",
-        "Calculate and interpret the mean, median, mode, range, variance, standard deviation, quartiles and the interquartile range",
-        "Recognise a misleading summary or display and say why it misleads"
+        "Distinguish a sample statistic from a population parameter",
+        "Classify a variable by its measurement scale",
+        "Interpret a frequency table and its cumulative column",
+        "Select a graph that suits a variable's type",
+        "Calculate measures of centre and spread for a variable",
+        "Interpret a descriptive summary for a manager"
       ]
     },
     {
@@ -202,16 +198,12 @@ div.csl-indent {
         "targetName": "The normal distribution and z-scores for management decisions"
       },
       "teaches": [
-        "Describe the shape of a distribution from a histogram and a boxplot, naming its peaks, its symmetry and its tails",
-        "Interpret skewness and kurtosis, and judge each against its standard error",
-        "Follow a repeatable workflow in JASP or PocketStat from loading a file to an annotated output",
-        "State the properties of the normal distribution and use the empirical rule to estimate the share of cases within one, two and three standard deviations of the mean",
-        "Apply Chebyshev's rule when the shape of a distribution is unknown or clearly non-normal",
-        "Calculate a z-score, convert a z-score back into the original units, and use z-scores to compare values measured in different units",
-        "Classify a value as typical, unusual or extreme from its z-score, and explain in plain language what that means for a manager",
-        "Use the standard normal table to find the share of cases above, below or between two values, and the value that marks a given percentile",
-        "Judge whether a variable is close enough to normal for the normal model, using a histogram, a Q-Q plot, skewness, kurtosis and the Shapiro-Wilk test",
-        "Recognise when the normal model gives impossible or distorted answers, and report the alternative"
+        "Describe the shape of a distribution from a histogram and a boxplot",
+        "Interpret skewness and kurtosis against their standard errors",
+        "Apply the empirical rule to estimate the share of cases near the mean",
+        "Calculate a z-score to compare values measured in different units",
+        "Calculate shares and percentiles from the standard normal table",
+        "Assess whether a variable is close enough to normal in JASP or PocketStat"
       ]
     },
     {
@@ -254,7 +246,7 @@ div.csl-indent {
         "alignmentType": "teaches",
         "targetName": "Probability, expected value and project scheduling for management decisions"
       },
-      "teaches": ["Calculate the probability of an event from records, using the denominator the question names, and find the probability of its complement", "Build a contingency table and read joint, marginal and conditional probabilities from it", "Apply the addition rule, and recognise events that are mutually exclusive", "Judge whether two events are independent, and apply the multiplication rule along a probability tree", "Calculate the expected value and the standard deviation of an uncertain payoff, and name the probability and size of the worst outcome", "Draw a decision tree, roll it back to choose an option and review the risk behind the expected value", "Use the binomial model to estimate how many registered people attend, and how far that number varies", "Calculate a PERT expected duration and its variance from three time estimates", "Run a forward and a backward pass to find each task's earliest and latest times, its slack and the critical path", "Estimate the probability of finishing a project by a deadline from the PERT variance of the critical path", "Build and read a Gantt chart, and check it against the critical path", "Write a decision note that joins a probability, an expected value and a schedule into one recommendation"]
+      "teaches": ["Calculate joint, marginal and conditional probabilities from a contingency table", "Apply the addition and multiplication rules to combined events", "Evaluate options by rolling back a decision tree", "Determine the critical path of a project network", "Estimate the probability of completing a project by a deadline", "Construct a Gantt chart from a project schedule"]
     },
     {
       "@type": "DefinedTermSet",
@@ -752,7 +744,7 @@ div.csl-indent {
   <ul>
   <li><a href="#this-edition" id="toc-this-edition" class="nav-link active" data-scroll-target="#this-edition">This edition</a></li>
   <li><a href="#how-to-cite" id="toc-how-to-cite" class="nav-link" data-scroll-target="#how-to-cite">How to cite</a></li>
-  <li><a href="#sources-and-alignment" id="toc-sources-and-alignment" class="nav-link" data-scroll-target="#sources-and-alignment">Sources and alignment</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
   <li><a href="#software-attribution" id="toc-software-attribution" class="nav-link" data-scroll-target="#software-attribution">Software attribution</a></li>
   <li><a href="#licence" id="toc-licence" class="nav-link" data-scroll-target="#licence">Licence</a></li>
   </ul>
@@ -783,41 +775,37 @@ div.csl-indent {
 <section id="this-edition" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="this-edition">This edition</h2>
 <div class="dmm-frontmatter-note">
-<p><strong>Decision Making for Management</strong> A Student Textbook for Data-Informed Managerial Judgement</p>
-<p>Mohammed Ali Sharafuddin Qasim Ibrahim School of Business Academic Year 2026/27</p>
-<p>DOI: to be assigned Version: 2.0, September 2026</p>
+<p><strong>Decision Making for Management</strong><br>
+A Student Textbook for Data-Informed Managerial Judgement</p>
+<p>Mohammed Ali Sharafuddin<br>
+Qasim Ibrahim School of Business<br>
+Academic Year 2026/27</p>
+<p>Version: 2.0, September 2026, revised December 2026</p>
 </div>
 </section>
 <section id="how-to-cite" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="how-to-cite">How to cite</h2>
 <p>Sharafuddin, M. A. (2026). <em>Decision Making for Management: A Student Textbook for Data-Informed Managerial Judgement</em> (Version 2.0). Qasim Ibrahim School of Business, Villa College.</p>
 </section>
-<section id="sources-and-alignment" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="sources-and-alignment">Sources and alignment</h2>
-<p>The statistical explanations are aligned with the open business statistics textbook model used in the course source pack, especially the emphasis on definitions, formulas, worked examples, practice tasks, and business interpretation <span class="citation" data-cites="openstax_business_statistics_2e">(<a href="#ref-openstax_business_statistics_2e" role="doc-biblioref">Holmes, Illowsky, and Dean 2023</a>)</span>.</p>
-<p>Source files used for course alignment include the module handbook, assignment brief, student manual, instructor manual, DMM map, generated datasets, and the DMM master script <span class="citation" data-cites="dmmhandbook2026 buss2111_assignment_2026">(<a href="#ref-dmmhandbook2026" role="doc-biblioref">Qasim Ibrahim School of Business 2026b</a>, <a href="#ref-buss2111_assignment_2026" role="doc-biblioref">2026a</a>)</span>.</p>
+<section id="sources" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sources">Sources</h2>
+<p>The statistical explanations draw on the open textbook <em>Introductory Business Statistics 2e</em> <span class="citation" data-cites="openstax_business_statistics_2e">(<a href="#ref-openstax_business_statistics_2e" role="doc-biblioref">Holmes, Illowsky, and Dean 2023</a>)</span>.</p>
 </section>
 <section id="software-attribution" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="software-attribution">Software attribution</h2>
-<p>This book teaches through two statistical environments, and both are free to use.</p>
+<p>This book teaches through two statistical environments and a spreadsheet, all free to use.</p>
 <p><strong>JASP</strong> is an open-source statistical package developed at the University of Amsterdam. It provides the menu-driven analyses used in most chapter walkthroughs.</p>
-<p><strong>PocketStat</strong> is a browser-based statistics tool that runs entirely in the reader’s own browser. It needs no installation, no licence, no account, and it keeps your data on your own machine. It runs throughout this book as a parallel route to the same analyses, so every activity stays open to a student working on a shared or borrowed machine.</p>
-<p>Selected analyses are also shown in <strong>R</strong>, as a reproducible companion for readers who want to verify a calculation or build stronger research skills.</p>
+<p><strong>PocketStat</strong> is a browser-based statistics tool that runs entirely in the reader’s own browser. It needs no installation, no licence, no account, and it keeps your data on your own machine. Chapters 1 and 2 show it beside JASP, step by step.</p>
+<p><strong>Google Sheets</strong> and <strong>LibreOffice Calc</strong> carry the decision tools and the data preparation.</p>
 </section>
 <section id="licence" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="licence">Licence</h2>
-<p>Material that is original to this teaching pack may be released under CC BY 4.0 after institutional review. Institutional documents and assessment files must be cleared before public release.</p>
+<p>Material original to this textbook is released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-openstax_business_statistics_2e" class="csl-entry" role="listitem">
 Holmes, Alexander, Barbara Illowsky, and Susan Dean. 2023. <em>Introductory Business Statistics 2e</em>. OpenStax, Rice University. <a href="https://openstax.org/details/books/introductory-business-statistics-2e">https://openstax.org/details/books/introductory-business-statistics-2e</a>.
-</div>
-<div id="ref-buss2111_assignment_2026" class="csl-entry" role="listitem">
-Qasim Ibrahim School of Business. 2026a. <span>‘BUSS2111 Decision Making for Management Assignment Brief and Dataset Guide’</span>.
-</div>
-<div id="ref-dmmhandbook2026" class="csl-entry" role="listitem">
-———. 2026b. <span>‘BUSS2111 Decision Making for Management Module Handbook 2026/27’</span>. Villa College.
 </div>
 </div>
 </section>
